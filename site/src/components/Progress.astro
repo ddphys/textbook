@@ -1,31 +1,34 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 
+interface Props { catalog?: boolean }
+const { catalog = false } = Astro.props;
 const entries = (await getCollection('razvoroty')).sort((a, b) => a.data.order - b.data.order);
-const base = import.meta.env.BASE_URL;
+const rows = await Promise.all(entries.map(async entry => {
+  const { remarkPluginFrontmatter } = await render(entry);
+  return { entry, steps: Number(remarkPluginFrontmatter.stepCount) };
+}));
 ---
-<div class="journal-wrap">
-  <table class="journal">
-    <caption>Журнал разворотов</caption>
-    <thead>
-      <tr>
-        <th>Разворот</th>
-        <th>Состояние</th>
-        <th>Подсказки</th>
-        <th>Прямые объяснения</th>
-      </tr>
-    </thead>
-    <tbody>
-      {entries.map((e) => (
-        <tr data-record={e.id}>
-          <td>
-            <a href={base + 'razvoroty/' + e.id + '/'}>{e.data.title}</a>
-          </td>
-          <td data-status>—</td>
-          <td data-count>—</td>
-          <td data-direct-count>—</td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
-</div>
+<ol class="lesson-list">
+  {rows.map(({ entry, steps }) => (
+    <li data-record={entry.id}>
+      <a class="lesson-row" href={import.meta.env.BASE_URL + 'razvoroty/' + entry.id + '/'}>
+        <span class="row-number">{String(entry.data.order).padStart(2, '0')}</span>
+        <span class="row-copy">
+          <span class="eyebrow">{entry.data.section}</span>
+          <strong>{entry.data.title}</strong>
+          <span class="row-desc">{entry.data.technique || entry.data.intro}</span>
+          {!catalog && <small>Подсказок: <b data-count>0</b> · Прямых объяснений: <b data-direct-count>0</b></small>}
+        </span>
+        <span class="row-progress">
+          <span data-status>Ещё не открыт</span>
+          {steps > 0 && <>
+            <progress max={steps} value="0" aria-label="Открытые шаги"></progress>
+            <small>Открыто шагов: <span data-opened>0</span> из {steps}</small>
+          </>}
+        </span>
+        <span class="row-arrow" aria-hidden="true">→</span>
+      </a>
+    </li>
+  ))}
+</ol>
