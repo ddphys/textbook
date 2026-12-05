@@ -18,7 +18,7 @@ const rows = await Promise.all(entries.map(async entry => {
           <span class="eyebrow">{entry.data.section}</span>
           <strong>{entry.data.title}</strong>
           <span class="row-desc">{entry.data.technique || entry.data.intro}</span>
-          {!catalog && <small>Подсказок: <b data-count>0</b> · Прямых объяснений: <b data-direct-count>0</b></small>}
+          {!catalog && <small>Подсказок: <b data-count>0</b>. Шагов по кнопке «Я не знаю»: <b data-direct-count>0</b></small>}
         </span>
         <span class="row-progress">
           <span data-status>Ещё не открыт</span>

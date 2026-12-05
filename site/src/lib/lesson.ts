@@ -39,7 +39,7 @@ function refresh(b:RecordBook){
     precedingOpen &&= Boolean(mode);
     step.querySelector<HTMLElement>('[data-explanation]')!.hidden=!mode;
     step.querySelector<HTMLButtonElement>('[data-direct]')!.hidden=Boolean(mode);
-    step.querySelector('[data-number]')!.textContent='Шаг '+(i+1)+(mode==='direct'?' · открыто по запросу':'');
+    step.querySelector('[data-number]')!.textContent='Шаг '+(i+1)+(mode==='direct'?' (вы открыли объяснение)':'');
   }
   for(const panel of select('[data-guess]')){
     const index=b.guesses[panel.dataset.guess!];
@@ -50,7 +50,7 @@ function refresh(b:RecordBook){
     const original=panel.querySelector('[data-original]');
     if(original){
       const options=JSON.parse(panel.querySelector<HTMLTemplateElement>('template')!.content.textContent!);
-      original.textContent=index===undefined?'Вы пропустили прогноз.':('Ваш прогноз — «'+options[index]+'». '+(Number(panel.dataset.correct)===index?'Он подтвердился.':'Сравните его с выводом.'));
+      original.textContent=index===undefined?'В начале вы пропустили этот вопрос.':('Вы выбрали «'+options[index]+'». '+(Number(panel.dataset.correct)===index?'Вы были правы.':'Теперь сравните свой ответ с объяснением.'));
     }
   }
   for(const panel of select('[data-hints]')){

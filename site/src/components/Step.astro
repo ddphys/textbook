@@ -11,13 +11,13 @@ const { criterion, points, ...answer } = Astro.props;
 <section class="step" data-step={answer.id} hidden>
   <div class="step-meta">
     <span data-number></span>
-    {criterion && <a href={'#criterion-' + criterion}>Критерий · {points} б.</a>}
+    {criterion && <a href={'#criterion-' + criterion}>За этот шаг — {points} б.</a>}
   </div>
 
   <Answer {...answer} />
 
   <div class="step-foot">
-    <button type="button" class="direct" data-direct>Объясни прямо</button>
+    <button type="button" class="direct" data-direct>Я не знаю</button>
   </div>
 
   <div hidden data-explanation>
