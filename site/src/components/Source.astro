@@ -1,0 +1,5 @@
+---
+type Props={kind:'author'; note?:string} | {kind:'official'; year:string; variant:string; number:string; href:string};
+const p=Astro.props;
+---
+<p class="source">{p.kind==='author' ? 'Авторская задача'+(p.note?' · '+p.note:'') : <a href={p.href}>Официальная задача · {p.year} · вариант {p.variant} · № {p.number}</a>}</p>

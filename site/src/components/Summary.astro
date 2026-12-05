@@ -1,0 +1,6 @@
+---
+type Miniature = typeof import('./Bridge.astro').default;
+interface Props { title:string; figure?:Miniature }
+const {title,figure:Figure}=Astro.props;
+---
+<section class="summary"><div><p class="overline">Идея для повторения</p><h3>{title}</h3><slot/></div>{Figure&&<div class="mini"><Figure compact/></div>}</section>

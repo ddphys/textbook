@@ -1,0 +1,5 @@
+---
+interface Props { id:string; items:string[] }
+const {id,items}=Astro.props;
+---
+<div class="hints" data-hints={id}><ol>{items.map(item=><li hidden>{item}</li>)}</ol><button type="button">Открыть подсказку</button> <small data-hint-count></small></div>

@@ -12,4 +12,4 @@
 | 04 | [Все годы в текст дословно, 2024–26 заново](04-chatgpt-tekst-let.md) | ChatGPT (Astra, High, поиск, файлы) | отложена; 2526, 2425, 2324 приняты |
 | 05 | [Независимая проверка физики 2024–26](05-gemini-fizika-2024-26.md), [ответ](05-otvet.md) | Gemini (рассуждение, код) | выполнена |
 | 06 | [Словарь идей и матрица «задачи × идеи»](06-chatgpt-slovar-idej.md) | ChatGPT (Astra, High) | выдана |
-| 07 | [Каркас сайта и общий движок](07-chatgpt-karkas-sajta.md) | ChatGPT (Astra, High, код, файлы) | выдана |
+| 07 | [Каркас сайта и общий движок](07-chatgpt-karkas-sajta.md), [ответ](07-otvet.md) | ChatGPT (Astra, High, код, файлы) | выполнена |

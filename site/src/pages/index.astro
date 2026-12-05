@@ -1,0 +1,7 @@
+---
+import Book from '../layouts/Book.astro';
+import { getCollection } from 'astro:content';
+const entries=(await getCollection('razvoroty')).sort((a,b)=>a.data.order-b.data.order);
+---
+<Book title="Оглавление"><section class="listing"><p class="overline">Физика · 11 класс</p><h1>Шаг в будущее</h1><p class="deck">Интерактивный учебник к олимпиаде МГТУ</p><h2>Развороты</h2>
+{entries.map(e=><a class="entry" href={import.meta.env.BASE_URL+'razvoroty/'+e.id+'/'}><small>{e.data.section}</small><strong>{e.data.title}</strong><span>{e.data.intro}</span><b aria-hidden="true">↗</b></a>)}</section></Book>
