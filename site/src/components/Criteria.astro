@@ -1,5 +1,21 @@
 ---
-interface Props { items:{id:string; label:string; points:number}[]; title?:string }
-const {items,title='Критерии'}=Astro.props;
+interface Props {
+  items: { id: string; label: string; points: number }[];
+  title?: string;
+}
+
+const { items, title = 'Критерии' } = Astro.props;
 ---
-<details class="criteria"><summary>{title}</summary><table><tbody>{items.map(c=><tr id={'criterion-'+c.id}><td>{c.label}</td><td>{c.points} б.</td></tr>)}</tbody></table></details>
+<details class="criteria">
+  <summary>{title}</summary>
+  <table>
+    <tbody>
+      {items.map((c) => (
+        <tr id={'criterion-' + c.id}>
+          <td>{c.label}</td>
+          <td>{c.points} б.</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</details>

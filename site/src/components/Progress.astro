@@ -1,6 +1,31 @@
 ---
-import {getCollection} from 'astro:content';
-const entries=(await getCollection('razvoroty')).sort((a,b)=>a.data.order-b.data.order);
+import { getCollection } from 'astro:content';
+
+const entries = (await getCollection('razvoroty')).sort((a, b) => a.data.order - b.data.order);
+const base = import.meta.env.BASE_URL;
 ---
-<table class="journal"><caption>Журнал разворотов</caption><thead><tr><th>Разворот</th><th>Состояние</th><th>Подсказки</th><th>Прямые объяснения</th></tr></thead><tbody>{entries.map(e=>
-<tr data-record={e.id}><td><a href={import.meta.env.BASE_URL+'razvoroty/'+e.id+'/'}>{e.data.title}</a></td><td data-status>—</td><td data-count>—</td><td data-direct-count>—</td></tr>)}</tbody></table>
+<div class="journal-wrap">
+  <table class="journal">
+    <caption>Журнал разворотов</caption>
+    <thead>
+      <tr>
+        <th>Разворот</th>
+        <th>Состояние</th>
+        <th>Подсказки</th>
+        <th>Прямые объяснения</th>
+      </tr>
+    </thead>
+    <tbody>
+      {entries.map((e) => (
+        <tr data-record={e.id}>
+          <td>
+            <a href={base + 'razvoroty/' + e.id + '/'}>{e.data.title}</a>
+          </td>
+          <td data-status>—</td>
+          <td data-count>—</td>
+          <td data-direct-count>—</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

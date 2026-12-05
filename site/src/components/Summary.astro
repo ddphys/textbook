@@ -1,6 +1,69 @@
 ---
 type Miniature = typeof import('./Bridge.astro').default;
-interface Props { title:string; figure?:Miniature }
-const {title,figure:Figure}=Astro.props;
+
+interface Callout {
+  label: string;
+  text: string;
+}
+
+interface Props {
+  title: string;
+  figure?: Miniature;
+  callouts?: Callout[];
+}
+
+const { title, figure: Figure, callouts = [] } = Astro.props;
+const hasCallouts = Boolean(Figure && callouts.length > 0);
+const splitAt = Math.ceil(callouts.length / 2);
+const leftCallouts = callouts.slice(0, splitAt);
+const rightCallouts = callouts.slice(splitAt);
 ---
-<section class="summary"><div><p class="overline">Идея для повторения</p><h3>{title}</h3><slot/></div>{Figure&&<div class="mini"><Figure compact/></div>}</section>
+<section class="summary">
+  <header class="summary-head">
+    <div>
+      <p class="overline">Общая картина · Идея для повторения</p>
+      <h3>{title}</h3>
+    </div>
+    <span class="summary-tag">Разворот-итог</span>
+  </header>
+
+  {hasCallouts ? (
+    <div class="summary-grid has-callouts">
+      <div class="summary-callouts">
+        <div class="summary-lead">
+          <slot />
+        </div>
+        {leftCallouts.map((c) => (
+          <div class="summary-callout">
+            <span class="summary-callout-label">{c.label}</span>
+            <p>{c.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="summary-mini">
+        {Figure && <Figure compact />}
+      </div>
+
+      <div class="summary-callouts">
+        {rightCallouts.map((c) => (
+          <div class="summary-callout summary-callout--right">
+            <span class="summary-callout-label">{c.label}</span>
+            <p>{c.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  ) : (
+    <div class="summary-grid">
+      <div class="summary-lead">
+        <slot />
+      </div>
+      {Figure && (
+        <div class="summary-mini">
+          <Figure compact />
+        </div>
+      )}
+    </div>
+  )}
+</section>

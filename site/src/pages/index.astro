@@ -1,7 +1,71 @@
 ---
 import Book from '../layouts/Book.astro';
 import { getCollection } from 'astro:content';
-const entries=(await getCollection('razvoroty')).sort((a,b)=>a.data.order-b.data.order);
+
+const entries = (await getCollection('razvoroty')).sort((a, b) => a.data.order - b.data.order);
+const base = import.meta.env.BASE_URL;
 ---
-<Book title="Оглавление"><section class="listing"><p class="overline">Физика · 11 класс</p><h1>Шаг в будущее</h1><p class="deck">Интерактивный учебник к олимпиаде МГТУ</p><h2>Развороты</h2>
-{entries.map(e=><a class="entry" href={import.meta.env.BASE_URL+'razvoroty/'+e.id+'/'}><small>{e.data.section}</small><strong>{e.data.title}</strong><span>{e.data.intro}</span><b aria-hidden="true">↗</b></a>)}</section></Book>
+<Book title="Оглавление">
+  <div class="catalog">
+    <header class="catalog-head">
+      <div>
+        <p class="overline">Олимпиада МГТУ · Физика · 11 класс</p>
+        <h1>Шаг в будущее</h1>
+        <p class="deck">
+          Интерактивный учебник для самостоятельной подготовки. Каждый разворот разбирает один
+          переносимый приём решения — от живого опыта до критериев оценивания.
+        </p>
+
+        <div class="vector-key" aria-label="Цветовая кодировка векторов">
+          <span class="vector-key-label">Векторы</span>
+          <span class="vk-item"><i class="vk-swatch" style="background:var(--velocity)"></i>скорость v</span>
+          <span class="vk-item"><i class="vk-swatch" style="background:var(--acceleration)"></i>ускорение a</span>
+          <span class="vk-item"><i class="vk-swatch" style="background:var(--force)"></i>сила F, mg, N</span>
+          <span class="vk-item"><i class="vk-swatch" style="background:var(--momentum)"></i>импульс p</span>
+          <span class="vk-item"><i class="vk-swatch" style="background:var(--field)"></i>поле E, B</span>
+        </div>
+      </div>
+
+      <dl class="catalog-specs">
+        <div class="spec-row">
+          <dt>Единица учебника</dt>
+          <dd>разворот · 1 идея</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Доступ к темам</dt>
+          <dd>свободный, без замков</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Сохранение прогресса</dt>
+          <dd>локально в браузере</dd>
+        </div>
+      </dl>
+    </header>
+
+    <section class="toc" aria-labelledby="toc-title">
+      <div class="toc-heading">
+        <h2 id="toc-title">Развороты</h2>
+        <span>{entries.length} {entries.length === 1 ? 'разворот' : 'разворотов'}</span>
+      </div>
+
+      <ol class="toc-list">
+        {entries.map((e) => (
+          <li data-record={e.id}>
+            <a class="toc-item" href={base + 'razvoroty/' + e.id + '/'}>
+              <span class="toc-num">{String(e.data.order).padStart(2, '0')}</span>
+              <span>
+                <span class="toc-section">{e.data.section}</span>
+                <strong class="toc-title">{e.data.title}</strong>
+                <p class="toc-intro">{e.data.intro}</p>
+              </span>
+              <span class="toc-status" data-status>Ещё не открыт</span>
+              <span class="toc-arrow" aria-hidden="true">→</span>
+              <span class="sr" data-count>0</span>
+              <span class="sr" data-direct-count>0</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+</Book>
