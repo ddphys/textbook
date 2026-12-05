@@ -25,4 +25,4 @@
 | 07 | [Каркас сайта и общий движок](07-chatgpt-karkas-sajta.md), [ответ](07-otvet.md) | ChatGPT (Astra, High, код, файлы) | выполнена |
 | 08 | [Gemini перерабатывает вид сайта](08-gemini-dizajn-sajta.md), [ответ](08-otvet.md) | Gemini (рассуждение) | выполнена; вид не принят владельцем |
 | 09 | [Вид сайта как у ddphys.ru](09-chatgpt-vid-kak-ddphys.md) | ChatGPT (Astra, High, код) | выполнена, оформление ждёт просмотра владельца |
-| 10 | [Поиск образцов: интерактивные сайты из любых областей](10-poisk-obrazcov.md) | ChatGPT и Gemini (поиск) | выдана |
+| 10 | [Поиск образцов: интерактивные сайты из любых областей](10-poisk-obrazcov.md) | ChatGPT и Gemini (поиск) | выполнена; [ответ ChatGPT](10-otvet-chatgpt.md), [ответ Gemini](10-otvet-gemini.md), отбор — в [референсах](../references.md#отбор-образцов-задача-10) |
