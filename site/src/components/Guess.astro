@@ -1,0 +1,9 @@
+---
+interface Props { id:string; question:string; options:string[]; correct:number; revisit?:boolean }
+const {id,question,options,correct,revisit=false}=Astro.props;
+---
+<section class="guess" data-guess={id} data-return={revisit || undefined} data-correct={correct}>
+<p class="overline">{revisit?'Возвращаемся к прогнозу':'Угадай сейчас'}</p><h3>{question}</h3>
+{revisit ? <><p data-original></p><div><slot/></div></> :
+<fieldset><legend class="sr">Ваш прогноз</legend>{options.map((label,i)=><label><input type="radio" name={'guess-'+id} value={i}/>{label}</label>)}</fieldset>}
+<template data-options>{JSON.stringify(options)}</template></section>

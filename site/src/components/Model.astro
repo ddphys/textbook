@@ -1,0 +1,5 @@
+---
+interface Props { title:string; caption?:string }
+const {title,caption}=Astro.props;
+---
+<figure class="instrument"><figcaption><strong>{title}</strong><span>{caption}</span></figcaption><slot/></figure>

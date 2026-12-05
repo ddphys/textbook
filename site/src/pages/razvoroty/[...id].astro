@@ -1,0 +1,12 @@
+---
+import {getCollection, render} from 'astro:content';
+import Book from '../../layouts/Book.astro';
+export async function getStaticPaths() {
+  return (await getCollection('razvoroty')).map(entry => ({ params: {id: entry.id}, props: {entry} }));
+}
+const {entry} = Astro.props;
+const {Content, headings} = await render(entry);
+---
+<Book title={entry.data.title} lesson={entry.id}>
+<div class="spread"><aside class="rail"><a href={import.meta.env.BASE_URL}>← К оглавлению</a><h2>На развороте</h2><nav aria-label="Разделы статьи">{headings.filter(h=>h.depth===2).map(h=><a href={'#'+h.slug}>{h.text}</a>)}</nav></aside>
+<article><header class="lead"><p class="overline">{entry.data.section}</p><h1>{entry.data.title}</h1><p class="deck">{entry.data.intro}</p></header><Content/></article></div></Book>

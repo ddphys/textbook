@@ -1,0 +1,65 @@
+---
+title: Название переносимого приёма
+section: Механика / Раздел
+intro: Короткий сюжет и вопрос, который предстоит решить.
+order: 100
+---
+import Guess from '../../components/Guess.astro';
+import Step from '../../components/Step.astro';
+import Answer from '../../components/Answer.astro';
+import Hints from '../../components/Hints.astro';
+import Criteria from '../../components/Criteria.astro';
+import Model from '../../components/Model.astro';
+import Bridge from '../../components/Bridge.astro';
+import Summary from '../../components/Summary.astro';
+import Source from '../../components/Source.astro';
+import Progress from '../../components/Progress.astro';
+
+{/* Скопируйте файл под новым постоянным именем без начального подчёркивания.
+    Имя задаёт URL и ключ прогресса. order — порядок в оглавлении.
+    У каждого нового вопроса свой стабильный id. Изменив смысл вопроса, дайте новый id.
+    Заголовки второго уровня сами попадут в навигацию. Формулы пишите в $...$ и $$...$$. */}
+
+export const guess = {id:'forecast',question:'Ваш прогноз?',options:['Первый вариант','Второй вариант'],correct:0};
+
+{/* correct при выборе — индекс с нуля. Повторите объект в конце с revisit. */}
+<Guess {...guess}/>
+
+## Эксперимент
+
+{/* Model задаёт подписи title и caption; внутрь вставьте независимый компонент с SVG или Canvas,
+    параметрами и запуском. Bridge — пример с двумя радиусами и ползунком. Необязательные gravityStep и normalStep задают id шагов, после которых появятся векторы тяжести и реакции. */}
+<Model title="Название опыта" caption="Что измеряется"><Bridge/></Model>
+
+## Разбор
+
+{/* Step открывается по порядку. Текст внутри — объяснение после попытки или запроса.
+    feedback — массив комментариев в порядке вариантов; retry — подсказка при численной ошибке.
+    criterion ссылается на id строки Criteria, points содержит цену этого шага. */}
+<Step id="first" question="Выберите вариант" options={['А','Б']} correct={0} feedback={['Почему верно.','В чём ошибка.']} criterion="reason" points={1}>
+
+Объяснение шага с формулой $F=ma$.
+
+</Step>
+
+{/* Criteria принимает items с id / label / points. Авторскую шкалу так и подпишите. */}
+<Criteria title="Учебные критерии" items={[{id:'reason',label:'Обоснование',points:1}]}/>
+
+## Самостоятельная задача
+
+{/* Для официальной: kind="official" year="2025/26" variant="1" number="3" href="https://…".
+    Для авторской: kind="author" и необязательное note. */}
+<Source kind="author"/>
+{/* Hints: items по порядку, id тот же, что у самостоятельного Answer.
+    Answer: вопрос, correct, абсолютный tolerance и единица unit, указанная после поля.
+    Для выбора передайте options и индекс correct, как в Step. */}
+<Hints id="practice" items={['Первая подсказка.','Вторая подсказка.']}/>
+<Answer id="practice" question="Численный вопрос" correct={1} tolerance={0.01} unit="м/с" retry="На что обратить внимание."/>
+
+## Итог
+
+<Guess {...guess} revisit>Объяснение прогноза.</Guess>
+{/* Summary: title, содержимое с формулой, figure — компонент, принимающий compact для миниатюры. */}
+<Summary title="Переносимый приём" figure={Bridge}>Формула и границы применимости.</Summary>
+{/* Progress без параметров. Выводит доступные развороты и состояние на этом устройстве. */}
+<Progress/>

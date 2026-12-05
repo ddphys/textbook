@@ -1,0 +1,9 @@
+---
+export interface Props { id:string; question:string; options?:string[]; correct:number; tolerance?:number; unit?:string; feedback?:string[]; retry?:string }
+const {id,question,options,correct,tolerance=0,unit='',feedback=[],retry='Попробуйте ещё раз.'}=Astro.props;
+---
+<form class="answer" data-answer={id} data-key={correct} data-tolerance={tolerance} data-feedback={JSON.stringify(feedback)} data-retry={retry}>
+<fieldset><legend>{question}</legend>
+{options ? options.map((s,i)=><label><input required type="radio" name="response" value={i}/>{s}</label>) :
+<label class="quantity"><span class="sr">Численный ответ {unit}</span><input required type="text" inputmode="decimal" name="response" autocomplete="off" placeholder="Ваш ответ"/> {unit}</label>}
+</fieldset><button>Проверить</button> <output aria-live="polite"></output></form>
