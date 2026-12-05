@@ -194,7 +194,6 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-bridge]')) {
     if (ratioPct) ratioPct.textContent = `${Math.round(ratio * 100)}% mg`;
     if (ratioBar) {
       ratioBar.style.width = `${(ratio * 100).toFixed(1)}%`;
-      ratioBar.style.background = ratio <= 0.001 ? '#fbbf24' : '#f45b84';
     }
 
     const state = n > 0.001 ? 'contact' : Math.abs(n) <= 0.001 ? 'threshold' : 'flight';

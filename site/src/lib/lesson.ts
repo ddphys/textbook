@@ -4,13 +4,32 @@ const slug=document.body.dataset.lesson;
 const select=<T extends Element=HTMLElement>(s:string,root:ParentNode=document)=>Array.from(root.querySelectorAll<T>(s));
 const steps=select('[data-step]');
 const forms=select<HTMLFormElement>('form[data-answer]');
-function drawProgress(){
-  for(const row of select('[data-record]')){
-    const b=record(row.dataset.record!);
-    row.querySelector('[data-status]')!.textContent=b.complete?'Разобран':b.visited?'В работе':'Ещё не открыт';
-    row.querySelector('[data-count]')!.textContent=String(Object.values(b.hints).reduce((sum,x)=>sum+x.length,0));
-    row.querySelector('[data-direct-count]')!.textContent=String(Object.values(b.steps).filter(x=>x==='direct').length);
+function showNumber(selector: string, value: number, root: ParentNode = document) {
+  const element = root.querySelector(selector);
+  if (element) element.textContent = String(value);
+}
+function hintCount(book: RecordBook) {
+  return Object.values(book.hints).reduce((sum, hints) => sum + hints.length, 0);
+}
+function drawProgress() {
+  let active = 0;
+  let complete = 0;
+  for (const row of select('[data-record]')) {
+    const book = record(row.dataset.record!);
+    if (book.complete) complete++;
+    else if (book.visited) active++;
+    row.querySelector('[data-status]')!.textContent =
+      book.complete ? 'Разобран' : book.visited ? 'В работе' : 'Ещё не открыт';
+    showNumber('[data-count]', hintCount(book), row);
+    showNumber('[data-direct-count]', Object.values(book.steps).filter(mode => mode === 'direct').length, row);
+    const bar = row.querySelector('progress');
+    if (bar) {
+      bar.value = Math.min(Object.keys(book.steps).length, bar.max);
+      showNumber('[data-opened]', bar.value, row);
+    }
   }
+  showNumber('[data-course-active]', active);
+  showNumber('[data-course-complete]', complete);
 }
 function refresh(b:RecordBook){
   let precedingOpen=true;
@@ -41,6 +60,11 @@ function refresh(b:RecordBook){
     panel.querySelector('button')!.hidden=count>=items.length;
     panel.querySelector('[data-hint-count]')!.textContent='Открыто '+count+' из '+items.length;
   }
+  const opened = steps.filter(step => b.steps[step.dataset.step!]).length;
+  showNumber('[data-lesson-opened]', opened);
+  showNumber('[data-lesson-hints]', hintCount(b));
+  const bar = document.querySelector<HTMLProgressElement>('[data-lesson-bar]');
+  if (bar) bar.value = opened;
   drawProgress();
   document.dispatchEvent(new Event('textbook:progress'));
 }

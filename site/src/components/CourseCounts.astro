@@ -1,0 +1,9 @@
+---
+interface Props { total: number }
+const { total } = Astro.props;
+---
+<dl class="facts">
+  <div><dt>Разворотов</dt><dd>{total}</dd></div>
+  <div><dt>В работе</dt><dd data-course-active>0</dd></div>
+  <div><dt>Разобрано</dt><dd data-course-complete>0</dd></div>
+</dl>

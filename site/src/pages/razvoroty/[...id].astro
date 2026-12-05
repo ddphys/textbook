@@ -10,43 +10,36 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { Content, headings } = await render(entry);
+const { Content, headings, remarkPluginFrontmatter } = await render(entry);
 const sections = headings.filter((h) => h.depth === 2);
-const base = import.meta.env.BASE_URL;
+const number = String(entry.data.order).padStart(2, '0');
+const steps = Number(remarkPluginFrontmatter.stepCount);
 ---
 <Book title={entry.data.title} lesson={entry.id}>
-  <article class="spread">
-    <header class="spread-hero">
-      <div class="spread-hero-main">
-        <p class="overline">{entry.data.section}</p>
+  <article>
+    <header class="poster">
+      <div class="wrap poster-inner">
+        <span class="poster-mark" aria-hidden="true">{number}</span>
+        <a class="back" href={import.meta.env.BASE_URL}>← Все развороты</a>
+        <p class="eyebrow">Разворот {number} · {entry.data.section}</p>
         <h1>{entry.data.title}</h1>
-        <p class="deck">{entry.data.intro}</p>
+        <p class="deck">{entry.data.technique || entry.data.intro}</p>
+        <dl class="facts">
+          <div><dt>Шагов</dt><dd>{steps}</dd></div>
+          <div><dt>Открыто</dt><dd data-lesson-opened>0</dd></div>
+          <div><dt>Подсказок взято</dt><dd data-lesson-hints>0</dd></div>
+        </dl>
+        {steps > 0 && <progress data-lesson-bar max={steps} value="0" aria-label="Открытые шаги"></progress>}
       </div>
-
-      <aside class="spread-hero-aside" aria-label="Навигация по развороту">
-        <div class="spread-badge">
-          <span class="spread-badge-label">Разворот</span>
-          <span class="spread-num">{String(entry.data.order).padStart(2, '0')}</span>
-        </div>
-        <a class="spread-back" href={base}>← Ко всем разворотам</a>
-        {sections.length > 0 && (
-          <>
-            <p class="spread-toc-title">На развороте</p>
-            <nav class="spread-toc" aria-label="Разделы статьи">
-              {sections.map((h, i) => (
-                <a href={'#' + h.slug}>
-                  <span class="spread-toc-idx">{String(i + 1).padStart(2, '0')}</span>
-                  <span>{h.text}</span>
-                </a>
-              ))}
-            </nav>
-          </>
-        )}
-      </aside>
     </header>
-
-    <div class="spread-body">
-      <Content />
+    <div class="wrap">
+      {sections.length > 0 && <nav class="contents" aria-label="Разделы разворота">
+        {sections.map(h => <a href={'#' + h.slug}>{h.text}</a>)}
+      </nav>}
+      <div class="spread-body">
+        {entry.data.technique && <p class="intro">{entry.data.intro}</p>}
+        <Content />
+      </div>
     </div>
   </article>
 </Book>

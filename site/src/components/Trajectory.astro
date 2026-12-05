@@ -1,0 +1,23 @@
+---
+const positions = Array.from({ length: 11 }, (_, i) => {
+  const t = i / 10;
+  return { x: 24 + t * 390, y: 196 - 600 * t * (1 - t) };
+});
+---
+<svg class="trajectory" viewBox="0 0 446 242" role="img" aria-label="Траектория тела, брошенного под углом. Положения отмечены через равные промежутки времени.">
+  <g fill="none" stroke="currentColor" stroke-width=".9" opacity=".35">
+    <path d="M14 196H432m-6 -4 6 4-6 4 M219 46V196" stroke-dasharray="3 5" />
+    {positions.map(({ x }) => <path d={`M ${x} 193 v8`} />)}
+  </g>
+  <path d="M24 196 Q219 -104 414 196" fill="none" stroke="currentColor" stroke-width="1.7" />
+  {positions.map(({ x, y }, i) => (
+    <circle cx={x} cy={y} r={i === 5 ? 9 : 6} stroke="currentColor" stroke-width="1.6"
+      fill={i === 5 ? 'currentColor' : 'var(--cover)'} />
+  ))}
+  <g fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M229 46h79m-7 -4 7 4-7 4 M227 59v43m-4 -7 4 7 4-7" />
+  </g>
+  <g class="math-label" fill="currentColor">
+    <text x="296" y="35">v</text><text x="237" y="94">g</text><text x="421" y="215">x</text>
+  </g>
+</svg>

@@ -1,17 +1,19 @@
 ---
 import Book from '../layouts/Book.astro';
 import Progress from '../components/Progress.astro';
+import CourseCounts from '../components/CourseCounts.astro';
+import { getCollection } from 'astro:content';
+const entries = await getCollection('razvoroty');
 ---
 <Book title="Мой прогресс">
-  <div class="catalog">
-    <header class="page-head">
-      <p class="overline">Шаг в будущее / Журнал</p>
-      <h1>Мой прогресс</h1>
-      <p class="deck">
-        Здесь фиксируются ваши попытки, открытые подсказки и прямые объяснения в этом браузере.
-        Любой разворот доступен сразу — в произвольном порядке.
-      </p>
-    </header>
+  <header class="wrap journal-head">
+    <a class="back" href={import.meta.env.BASE_URL}>← Все развороты</a>
+    <h1>Мой прогресс</h1>
+    <p class="deck">Здесь сохраняются ваши попытки, подсказки и прямые объяснения. Продолжить можно в этом браузере.</p>
+    <CourseCounts total={entries.length} />
+  </header>
+  <section class="wrap listing" aria-labelledby="progress-title">
+    <h2 id="progress-title">По разворотам</h2>
     <Progress />
-  </div>
+  </section>
 </Book>
