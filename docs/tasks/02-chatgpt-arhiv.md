@@ -2,6 +2,7 @@
 
 **Кому:** ChatGPT, модель Astra, усилие High, с поиском в интернете.
 **Вложения:** нет.
+**Статус:** выполнена 2026-12-05, [ответ ChatGPT](02-otvet.md).
 **Что вернуть Claude:** ответ целиком. Claude проверит ссылки и сравнит с `materials/shag-v-budushchee/source/problems.json`.
 
 ---
