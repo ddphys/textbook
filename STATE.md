@@ -1,13 +1,13 @@
 # Состояние проекта
 
-Актуально на: 2026-12-05, коммит `ea90a32` в `main`
+Актуально на: 2026-12-05, коммит `b4ca57d` в `main`
 
 ## Направления
 
 | Направление | Статус | Следующий шаг | Подробности |
 | --- | --- | --- | --- |
 | Учебник «Шаг в будущее» (олимпиада МГТУ, физика, 11 класс) | в работе | Шаг 3: ChatGPT составляет словарь идей и матрицу ([задача 06](docs/tasks/06-chatgpt-slovar-idej.md)). Тексты 2023–26 дословно готовы, остальные годы отложены ([задача 04](docs/tasks/04-chatgpt-tekst-let.md)). Физика 2024–26 сверена Gemini. До финала ~3 месяца. | [общий план](docs/plan.md), [план учебника](docs/shag-v-budushchee.md), [тексты задач](materials/shag-v-budushchee/text/README.md) |
-| Вид и принципы общего учебника | в работе | Сайт опубликован: https://ddphys.github.io/textbook/, вид по образцу ddphys.ru готов ([задача 09](docs/tasks/09-chatgpt-vid-kak-ddphys.md)). ChatGPT делает сквозную сцену, как у Quanta, и переписывает тексты демо ([задача 11](docs/tasks/11-chatgpt-skvoznaya-scena.md)); потом Claude правит язык по [памятке](docs/stil-teksta.md). | [видение](docs/vision.md), [референсы](docs/references.md), [образцы](docs/references.md#отбор-образцов-задача-10) |
+| Вид и принципы общего учебника | в работе | Сайт опубликован: https://ddphys.github.io/textbook/, вид по образцу ddphys.ru готов ([задача 09](docs/tasks/09-chatgpt-vid-kak-ddphys.md)). Демо моста собрано на Scene и Beat ([задача 11](docs/tasks/11-chatgpt-skvoznaya-scena.md)). Claude проверяет разворот и правит язык по [памятке](docs/stil-teksta.md). | [видение](docs/vision.md), [референсы](docs/references.md), [образцы](docs/references.md#отбор-образцов-задача-10) |
 
 ## Незавершённое в Git
 
@@ -19,4 +19,4 @@
 
 ## Следующий шаг
 
-ChatGPT сдаёт сквозную сцену (задача 11), Claude проверяет и правит тексты; ChatGPT присылает матрицу словаря (PR). После утверждения словаря Claude ставит ChatGPT задачу на первый разворот.
+Claude проверяет сцену моста (задача 11) и правит тексты; ChatGPT присылает матрицу словаря (PR). После утверждения словаря Claude ставит ChatGPT задачу на первый разворот.

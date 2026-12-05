@@ -9,7 +9,7 @@ const entries = await getCollection('razvoroty');
   <header class="wrap journal-head">
     <a class="back" href={import.meta.env.BASE_URL}>← Все развороты</a>
     <h1>Мой прогресс</h1>
-    <p class="deck">Здесь сохраняются ваши попытки, подсказки и прямые объяснения. Продолжить можно в этом браузере.</p>
+    <p class="deck">Здесь видно, какие задачи вы уже решили и где вам понадобилась помощь. Продолжить можно в этом браузере.</p>
     <CourseCounts total={entries.length} />
   </header>
   <section class="wrap listing" aria-labelledby="progress-title">

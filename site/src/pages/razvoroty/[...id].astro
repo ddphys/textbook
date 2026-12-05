@@ -27,7 +27,7 @@ const steps = Number(remarkPluginFrontmatter.stepCount);
         <dl class="facts">
           <div><dt>Шагов</dt><dd>{steps}</dd></div>
           <div><dt>Открыто</dt><dd data-lesson-opened>0</dd></div>
-          <div><dt>Подсказок взято</dt><dd data-lesson-hints>0</dd></div>
+          <div><dt>Подсказок</dt><dd data-lesson-hints>0</dd></div>
         </dl>
         {steps > 0 && <progress data-lesson-bar max={steps} value="0" aria-label="Открытые шаги"></progress>}
       </div>

@@ -1,345 +1,429 @@
+import { observeScene, type SceneFrame } from './scene-types';
+import { crest, criticalSpeed, g, projectile, trajectory, type Position } from './bridge-physics';
+import { read, record, write } from './storage';
 import { tone } from './sound';
-import { record } from './storage';
 
-const SVG_NS = 'http://www.w3.org/2000/svg';
+const cx = 290,
+  top = 122,
+  water = 298;
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+const fmt = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
+const xy = (x: number, y: number) => x.toFixed(2) + ' ' + y.toFixed(2);
+const roadDepth = (x: number, r: number) => r - Math.sqrt(Math.max(0, r * r - (x - cx) ** 2));
 
-for (const root of document.querySelectorAll<HTMLElement>('[data-bridge]')) {
-  const speedInput = root.querySelector<HTMLInputElement>('input[type="range"]');
-  const car = root.querySelector<SVGGElement>('[data-car]');
-  if (!speedInput || !car) continue;
+function arc(r: number, y: number, thickness: number) {
+  const reach = Math.sqrt(r * r - Math.max(0, r - (376 - y)) ** 2);
+  const l = Math.max(-3, cx - reach),
+    h = Math.min(723, cx + reach);
+  const ends = [l, h].map((x) => y + roadDepth(x, r));
+  const edge = 'M' + xy(l, ends[0]) + ' A' + xy(r, r) + ' 0 0 1 ' + xy(h, ends[1]);
+  return {
+    edge,
+    band: edge + ' v' + thickness + ' A' + xy(r, r) + ' 0 0 0 ' + xy(l, ends[0] + thickness) + 'Z',
+  };
+}
 
-  const isCompact = root.dataset.compact === 'true';
-  const radiusButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-radius-btn]'));
-  const runBtn = root.querySelector<HTMLButtonElement>('[data-run]');
-
-  const vecV = root.querySelector<SVGGElement>('[data-vec-v]');
-  const vLine = root.querySelector<SVGPathElement>('[data-v-line]');
-  const vLabel = root.querySelector<SVGTextElement>('[data-v-label]');
-
-  const vecA = root.querySelector<SVGGElement>('[data-vec-a]');
-  const aLine = root.querySelector<SVGPathElement>('[data-a-line]');
-  const aLabel = root.querySelector<SVGTextElement>('[data-a-label]');
-
-  const gravityGroup = root.querySelector<SVGGElement>('[data-gravity]');
-  const normalGroup = root.querySelector<SVGGElement>('[data-normal]');
-  const normalLine = root.querySelector<SVGPathElement>('[data-normal-line]');
-  const normalLabel = root.querySelector<SVGTextElement>('[data-normal-label]');
-  const liftoffTag = root.querySelector<SVGGElement>('[data-liftoff]');
-  const liftoffDot = root.querySelector<SVGGElement>('[data-liftoff-dot]');
-
-  const trailPath = root.querySelector<SVGPathElement>('[data-trail]');
-  const strobeGroup = root.querySelector<SVGGElement>('[data-strobe]');
-  const radiusSvgLabel = root.querySelector<SVGTextElement>('[data-radius-svg]');
-
-  const speedOut = root.querySelector<HTMLElement>('[data-speed]');
-  const speedInline = root.querySelector<HTMLElement>('[data-speed-inline]');
-  const accelOut = root.querySelector<HTMLElement>('[data-accel]');
-  const forceOut = root.querySelector<HTMLElement>('[data-force]');
-  const ratioPct = root.querySelector<HTMLElement>('[data-ratio-pct]');
-  const ratioBar = root.querySelector<HTMLElement>('[data-ratio-bar]');
-  const condOut = root.querySelector<HTMLElement>('[data-condition]');
-  const statePill = root.querySelector<HTMLElement>('[data-state]');
-  const critMark = root.querySelector<HTMLElement>('[data-crit-mark]');
-  const lockNote = root.querySelector<HTMLElement>('[data-lock-note]');
-
-  const trialEmpty = root.querySelector<HTMLElement>('[data-trial-empty]');
-  const trialTable = root.querySelector<HTMLTableElement>('[data-trial-table]');
-  const trialBody = root.querySelector<HTMLTableSectionElement>('[data-trial-body]');
-
-  const g = 10;
-  const rVis = 580;
-  const cx = 280;
-  const topY = 120;
-
-  let currentRadius = 40;
-  let frame = 0;
-  let trialCount = 0;
-
-  function getInputs() {
-    return { v: Number(speedInput!.value), r: currentRadius };
+function mount(root: HTMLElement) {
+  const cache = new Map<string, Element>();
+  function el<T extends Element = SVGElement>(key: string): T {
+    if (!cache.has(key)) cache.set(key, root.querySelector('[data-' + key + ']')!);
+    return cache.get(key) as T;
   }
+  function attr(key: string, name: string, value: string | number) {
+    el(key).setAttribute(name, String(value));
+  }
+  function opacity(key: string, value: number) {
+    attr(key, 'opacity', value);
+  }
+  function label(key: string, value: string) {
+    const node = el(key);
+    if (node.textContent !== value) node.textContent = value;
+  }
+  const piers = Array.from(root.querySelectorAll<SVGPathElement>('[data-pier]'));
+  const ghosts = Array.from(el('ghosts').children);
+  const slider = root.querySelector<HTMLInputElement>('input')!;
+  const radii = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-radius]'));
+  const controls = el<HTMLElement>('controls');
+  const run = el<HTMLButtonElement>('run');
+  const inScene = !!root.closest('[data-scene]');
+  const slug = document.body.dataset.lesson ?? '';
+  const memoryKey = root.dataset.memoryId && 'model.' + slug + '.' + root.dataset.memoryId;
+  let manualRadius = inScene ? 90 : 40;
+  let manualSpeed = inScene ? 18 : 14;
+  if (memoryKey) {
+    const [r, v] = (read(memoryKey) ?? '').split(',').map(Number);
+    if ([40, 90].includes(r) && Number.isInteger(v) && v >= 0 && v <= 36) {
+      manualRadius = r;
+      manualSpeed = v;
+    }
+  }
+  let hasPreferences = !!memoryKey && read(memoryKey) !== null;
+  const standalone = {
+    speed: 14,
+    radius: 40,
+    lab: 1,
+    direction: 1,
+    gravity: 1,
+    normal: 1,
+    graph: 1,
+    limit: 1,
+    numberAtLimit: 1,
+  };
+  let frame: SceneFrame = { state: 'lab', reducedMotion: false, values: standalone, target: standalone };
+  let geometry = NaN;
+  let animation = 0;
+  let playing = false;
+  let trial: Position | undefined;
+  let samples: Position[] = [];
+  let trail = '';
+  let previousState = '';
+  let liveScale = 1;
+  let labActive = !inScene;
 
-  function formatRu(n: number, digits = 2) {
-    return n.toLocaleString('ru-RU', {
-      minimumFractionDigits: digits,
-      maximumFractionDigits: digits,
+  function structure(r: number) {
+    if (r === geometry) return;
+    geometry = r;
+    const leftSpan = Math.min(255, 0.69 * r);
+    const rightSpan = Math.min(374, 0.69 * r);
+    attr('span', 'x', cx - leftSpan - 12);
+    attr('span', 'width', leftSpan + rightSpan + 24);
+    for (const side of ['left', 'right'] as const) {
+      const sign = side === 'left' ? -1 : 1;
+      const x = cx + sign * (side === 'left' ? leftSpan : rightSpan);
+      const y = top + roadDepth(x, r) + 9;
+      const edge = side === 'left' ? -3 : 723;
+      attr(
+        side + '-bank',
+        'd',
+        'M' +
+          xy(edge, y - 4) +
+          'L' +
+          xy(x, y) +
+          'Q' +
+          xy(x - sign * 17, y + 70) +
+          ' ' +
+          xy(x - sign * 66, water + 8) +
+          'L' +
+          xy(edge, water + 22) +
+          'Z',
+      );
+      attr(side + '-stone', 'd', 'M' + xy(x, y - 3) + 'h' + sign * 16 + 'v35l' + -sign * 16 + ' -5Z');
+    }
+    const deck = arc(r, top, 9);
+    attr('road', 'd', deck.edge);
+    attr('deck', 'd', deck.band);
+    attr('hatch', 'd', deck.band);
+    attr('dashed-road', 'd', deck.edge);
+    const rib = r * 0.82;
+    attr('arch', 'd', arc(rib, top + 31, 12).band);
+    for (const pier of piers) {
+      const x = Number(pier.dataset.pier);
+      const start = top + roadDepth(x, r) + 9;
+      const end = Math.min(376, top + 31 + roadDepth(x, rib));
+      pier.setAttribute(
+        'd',
+        start > 376 || Math.abs(x - cx) >= r
+          ? ''
+          : 'M' + xy(x, start) + 'v' + (end - start) + 'h5V' + start + 'Z',
+      );
+    }
+    attr('construction', 'cx', cx);
+    attr('construction', 'cy', top + r);
+    attr('construction', 'r', r);
+    attr('radius-line', 'd', 'M' + xy(cx, top) + 'v' + r);
+    attr('center', 'transform', 'translate(' + xy(cx, top + r) + ')');
+  }
+  function vector(
+    key: string,
+    alpha: number,
+    x: number,
+    y: number,
+    dx: number,
+    dy: number,
+    tx: number,
+    ty: number,
+    morph = 0,
+  ) {
+    opacity(key, alpha);
+    if (!alpha) return;
+    const group = el(key);
+    const path = group.firstElementChild!,
+      text = group.lastElementChild!;
+    const len = Math.hypot(dx, dy) || 1;
+    const head = Math.min(6, len * 0.35) * (1 - morph);
+    const h = head / len,
+      ex = x + dx,
+      ey = y + dy;
+    path.setAttribute(
+      'd',
+      'M' +
+        xy(x, y) +
+        'L' +
+        xy(ex, ey) +
+        'm' +
+        xy((-dx + dy * 0.55) * h, (-dy - dx * 0.55) * h) +
+        'L' +
+        xy(ex, ey) +
+        'l' +
+        xy((-dx - dy * 0.55) * h, (-dy + dx * 0.55) * h),
+    );
+    text.setAttribute('x', String(tx));
+    text.setAttribute('y', String(ty));
+  }
+  function pose(p: Position, scale: number) {
+    return (
+      'translate(' +
+      xy(cx + p.x * scale, top + p.y * scale) +
+      ') rotate(' +
+      (p.angle * 180) / Math.PI +
+      ')'
+    );
+  }
+  function paint() {
+    const s = frame.values;
+    const lab = s.lab || 0,
+      circle = s.circle || 0,
+      eq = s.equation || 0;
+    const r = mix(s.radius, manualRadius, lab);
+    const v = mix(s.speed + (s.extra || 0), manualSpeed, lab);
+    const rv = mix((550 * r) / 40, 115, circle);
+    const scale = rv / r;
+    liveScale = scale;
+    structure(rv);
+    const { normal } = crest(v, r);
+    const star = criticalSpeed(r);
+    const flight = s.flight || 0;
+    const t = 0.77 * flight;
+    // The flight vignette starts only after the speed has reached the threshold.
+    const airtime = v >= star ? t : 0;
+    const angle = (s.travel || 0) * 0.19;
+    const pos =
+      trial ??
+      (airtime
+        ? projectile(v, 0, airtime)
+        : { x: r * Math.sin(angle), y: r * (1 - Math.cos(angle)), angle, flight: false });
+    const x = cx + pos.x * scale,
+      y = top + pos.y * scale;
+    attr('car', 'transform', pose(pos, scale) + ' scale(' + (1 - 0.48 * circle) + ')');
+    opacity('scale', s.scale || 0);
+    opacity('circle', circle);
+    const detached = pos.flight || (v >= star && !playing);
+    opacity('structure', 1 - 0.75 * (trial ? Number(pos.flight) : flight));
+    opacity('dashed-road', trial ? Number(pos.flight) : flight);
+    const localSpeed = Math.sqrt(v * v + 2 * g * pos.y);
+    const dx = localSpeed * 2.7,
+      dy = dx * Math.sin(pos.angle);
+    vector(
+      'velocity',
+      Math.min(1, v / 3),
+      x + 35 * (1 - 0.48 * circle),
+      y - 17 * (1 - 0.48 * circle),
+      dx * Math.cos(pos.angle),
+      dy,
+      x + 40 * (1 - 0.48 * circle) + dx * Math.cos(pos.angle),
+      y - 20 * (1 - 0.48 * circle) + dy,
+    );
+    const onCrest = !playing && !angle && !pos.flight;
+    const a = detached ? g : Math.hypot(localSpeed ** 2 / r, g * Math.sin(pos.angle));
+    const aLength = 6.2 * a;
+    vector(
+      'acceleration',
+      (s.direction || 0) * Number(a > 0 && (onCrest || pos.flight)),
+      x + 13,
+      y,
+      0,
+      aLength,
+      x + 21,
+      y + aLength + 1,
+    );
+    el('acceleration').lastElementChild!.textContent = detached ? 'g' : 'aₙ';
+    // The force shafts flatten into underlines. Their labels remain the same SVG nodes.
+    const mgX = mix(x - 10, 124, eq),
+      mgY = mix(y - 12, 55, eq);
+    vector(
+      'mg',
+      (s.gravity || 0) * Number(!playing || pos.flight),
+      mgX,
+      mgY,
+      35 * eq,
+      70 * (1 - eq),
+      mix(x - 49, 124, eq),
+      mix(y + 62, 50, eq),
+      eq,
+    );
+    const nLength = 70 * Math.max(0, Math.cos(pos.angle) - localSpeed ** 2 / (r * g));
+    vector(
+      'normal',
+      (s.normal || 0) * Number(!pos.flight && !playing && (normal > 0 || eq > 0)),
+      mix(x - 10, 201, eq),
+      mix(y - 12, 55, eq),
+      mix(nLength * Math.sin(pos.angle), 21, eq),
+      -nLength * Math.cos(pos.angle) * (1 - eq),
+      mix(x - 35, 201, eq),
+      mix(y - 19 - nLength, 50, eq),
+      eq,
+    );
+    opacity('equation', eq);
+    opacity('chart', s.graph || 0);
+    if (s.graph) {
+      const width = 190 / 36;
+      const end = mix(Math.min(v, star), star, s.limit || 0);
+      const endY = 80 * (end / star) ** 2;
+      let d = 'M0 0 Q' + xy((end * width) / 2, 0) + ' ' + xy(end * width, endY);
+      if (v > star) d += 'H' + v * width;
+      attr('curve', 'd', d);
+      attr('curve', 'stroke-dasharray', String(s.graph) + ' 1');
+      attr('graph-point', 'cx', v * width);
+      attr('graph-point', 'cy', 80 * (1 - normal / 10000));
+      attr('critical', 'transform', 'translate(' + star * width + ' 0)');
+      opacity('critical', s.limit || 0);
+      el('critical').lastElementChild!.textContent = s.numberAtLimit > 0.99 ? 'v* = ' + fmt.format(star) : 'v*';
+    }
+    let line = trail;
+    if (!trial) {
+      line = '';
+      samples = [];
+      if (airtime) {
+        for (let i = 0; i <= 24; i++) {
+          const p = projectile(v, 0, (airtime * i) / 24);
+          line += (i ? 'L' : 'M') + xy(cx + p.x * scale, top + p.y * scale);
+        }
+        for (let i = 0; i * 0.16 < airtime - 0.04; i++) samples.push(projectile(v, 0, i * 0.16));
+      }
+    }
+    attr('trail', 'd', line);
+    ghosts.forEach((ghost, i) => {
+      const p = samples[i];
+      ghost.setAttribute('opacity', p ? '.23' : '0');
+      if (p) ghost.setAttribute('transform', pose(p, scale));
     });
-  }
-
-  function addGhost(x: number, y: number, deg: number) {
-    if (!strobeGroup) return;
-    const ghost = document.createElementNS(SVG_NS, 'g');
-    ghost.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${deg.toFixed(1)})`);
-    ghost.setAttribute('opacity', '0.22');
-    const body = document.createElementNS(SVG_NS, 'path');
-    body.setAttribute('d', 'M -24 -5 L -24 -12 L -16 -14 L -8 -22 L 10 -22 L 18 -14 L 25 -11 L 25 -5 Z');
-    body.setAttribute('fill', 'none');
-    body.setAttribute('stroke', 'var(--canvas-trail)');
-    body.setAttribute('stroke-width', '1.2');
-    ghost.appendChild(body);
-    strobeGroup.appendChild(ghost);
-  }
-
-  function logTrial(r: number, v: number, n: number, outcome: string) {
-    if (!trialBody || !trialTable || !trialEmpty) return;
-    trialCount += 1;
-    trialEmpty.hidden = true;
-    trialTable.hidden = false;
-    const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${trialCount}</td><td>${r} м</td><td>${v} м/с</td><td>${formatRu(Math.max(0, n), 1)} кН</td><td>${outcome}</td>`;
-    trialBody.prepend(tr);
-    while (trialBody.rows.length > 5) {
-      trialBody.deleteRow(trialBody.rows.length - 1);
-    }
-  }
-
-  function drawVectors() {
-    const slug = document.body.dataset.lesson;
-    const steps = slug ? record(slug).steps : {};
-    const { v, r } = getInputs();
-    const ratio = Math.max(0, 1 - (v * v) / (g * r));
-    const atRest = frame === 0;
-
-    // Velocity vector
-    if (vecV && vLine && vLabel) {
-      if (atRest && v > 0) {
-        vecV.style.display = '';
-        const len = Math.max(20, v * 3.1);
-        const x0 = 307;
-        const x1 = x0 + len;
-        vLine.setAttribute('d', `M ${x0} 106 H ${x1.toFixed(1)} M ${(x1 - 6).toFixed(1)} 102 L ${x1.toFixed(1)} 106 L ${(x1 - 6).toFixed(1)} 110`);
-        vLabel.setAttribute('x', String((x1 + 7).toFixed(1)));
-      } else {
-        vecV.style.display = 'none';
-      }
-    }
-
-    // Centripetal acceleration vector
-    if (vecA && aLine && aLabel) {
-      const a = (v * v) / r;
-      if (atRest && a > 0.05) {
-        vecA.style.display = '';
-        const len = Math.min(82, Math.max(16, a * 5.8));
-        const y0 = 120;
-        const y1 = y0 + len;
-        aLine.setAttribute('d', `M 294 ${y0} V ${y1.toFixed(1)} M 290 ${(y1 - 6).toFixed(1)} L 294 ${y1.toFixed(1)} L 298 ${(y1 - 6).toFixed(1)}`);
-        aLabel.setAttribute('y', String((y1 + 2).toFixed(1)));
-      } else {
-        vecA.style.display = 'none';
-      }
-    }
-
-    // Gravity & Normal force visibility (compact always shows all; full respects step progression)
-    const gStep = root.dataset.gravityStep;
-    const nStep = root.dataset.normalStep;
-    const gravityUnlocked = isCompact || !gStep || Boolean(steps[gStep]);
-    const normalUnlocked = isCompact || !nStep || Boolean(steps[nStep]);
-
-    if (gravityGroup) {
-      gravityGroup.style.display = atRest && gravityUnlocked ? '' : 'none';
-    }
-
-    if (normalGroup && normalLine && normalLabel) {
-      const showN = atRest && normalUnlocked && ratio > 0.001;
-      normalGroup.style.display = showN ? '' : 'none';
-      if (showN) {
-        const len = 70 * ratio;
-        const y0 = 112;
-        const y1 = y0 - len;
-        const head = Math.min(6, len * 0.45);
-        normalLine.setAttribute(
-          'd',
-          `M 284 ${y0} V ${y1.toFixed(1)} M 280 ${(y1 + head).toFixed(1)} L 284 ${y1.toFixed(1)} L 288 ${(y1 + head).toFixed(1)}`,
-        );
-        normalLabel.setAttribute('y', String((y1 + 4).toFixed(1)));
-      }
-    }
-
-    if (liftoffTag) {
-      liftoffTag.style.display = atRest && v * v >= g * r ? '' : 'none';
-    }
-
-    if (lockNote) {
-      if (!gravityUnlocked && !normalUnlocked) {
-        lockNote.textContent = 'Векторы сил mg и N откроются в шагах разбора';
-      } else if (!normalUnlocked) {
-        lockNote.textContent = 'Вектор реакции N откроется на следующем шаге';
-      } else {
-        lockNote.textContent = '';
-      }
-    }
-  }
-
-  function updateCritMark() {
-    if (!critMark) return;
-    const vCrit = Math.sqrt(g * currentRadius);
-    const pct = (vCrit / Number(speedInput!.max)) * 100;
-    critMark.style.left = `${pct.toFixed(1)}%`;
-    critMark.textContent = `▲ v* = ${Math.round(vCrit)}`;
+    label('speed', fmt.format(v) + ' м/с');
+    label('force', fmt.format(normal / 1000) + ' кН');
+    label('accel', fmt.format(a) + ' м/с²');
+    label(
+      'description',
+      'Радиус моста ' +
+        fmt.format(r) +
+        ' м. Скорость в вершине ' +
+        fmt.format(v) +
+        ' м/с, вес ' +
+        fmt.format(normal / 1000) +
+        ' кН. ' +
+        (pos.flight ? 'Машина летит по параболе.' : ''),
+    );
+    root.dataset.state = frame.state;
+    controls.hidden = inScene && (!labActive || lab < 0.999);
+    slider.value = String(manualSpeed);
+    for (const button of radii)
+      button.setAttribute('aria-pressed', String(Number(button.dataset.radius) === manualRadius));
+    label('radius-note', 'R = ' + fmt.format(r) + ' м');
   }
 
   function reset() {
-    cancelAnimationFrame(frame);
-    frame = 0;
-
-    const { v, r } = getInputs();
-    const a = (v * v) / r;
-    const n = g - a; // m = 1000 kg => N in kN equals N/m in m/s²
-    const ratio = Math.max(0, n / g);
-
-    if (speedOut) speedOut.textContent = `${v} м/с`;
-    if (speedInline) speedInline.textContent = `${v} м/с`;
-    if (accelOut) accelOut.textContent = `${formatRu(a, 2)} м/с²`;
-    if (forceOut) forceOut.textContent = `${formatRu(Math.max(0, n), 2)} кН`;
-    if (ratioPct) ratioPct.textContent = `${Math.round(ratio * 100)}% mg`;
-    if (ratioBar) {
-      ratioBar.style.width = `${(ratio * 100).toFixed(1)}%`;
-    }
-
-    const state = n > 0.001 ? 'contact' : Math.abs(n) <= 0.001 ? 'threshold' : 'flight';
-    const label = state === 'contact' ? 'Есть контакт' : state === 'threshold' ? 'Порог отрыва' : 'Свободный полёт';
-    if (condOut) condOut.textContent = label;
-    if (statePill) statePill.dataset.state = state;
-    if (radiusSvgLabel) radiusSvgLabel.textContent = `R = ${r} м`;
-
-    car!.setAttribute('transform', `translate(${cx} ${topY})`);
-    if (trailPath) trailPath.setAttribute('d', '');
-    if (strobeGroup) strobeGroup.innerHTML = '';
-    if (liftoffDot) liftoffDot.style.display = 'none';
-
-    if (runBtn) {
-      runBtn.textContent = 'Запустить';
-      runBtn.dataset.running = 'false';
-    }
-
-    updateCritMark();
-    drawVectors();
+    cancelAnimationFrame(animation);
+    playing = false;
+    trial = undefined;
+    samples = [];
+    trail = '';
+    run.textContent = 'Запустить';
   }
-
-  function start() {
-    if (frame) {
-      reset();
-      return;
-    }
-
-    const { v, r } = getInputs();
-    if (v === 0) {
-      tone('tap');
-      return;
-    }
-
-    tone('launch');
-    const n0 = g - (v * v) / r;
-    const scale = rVis / r;
-
-    let angle = 0;
-    let speedOnArc = v;
-    let x = 0;
-    let y = 0;
-    let vx = v;
-    let vy = 0;
-    let flight = v * v >= g * r;
-    let detachedAtStart = flight;
-    let logged = false;
-
-    const points: string[] = [`M ${cx} ${topY}`];
-    let last = performance.now();
-    let accumulated = 0;
-    let elapsed = 0;
-    let nextGhost = 0.16;
-    const dt = 1 / 300;
-
-    if (runBtn) {
-      runBtn.textContent = 'Сбросить';
-      runBtn.dataset.running = 'true';
-    }
-
-    if (flight && liftoffDot) {
-      liftoffDot.setAttribute('transform', `translate(${cx} ${topY})`);
-      liftoffDot.style.display = '';
-      tone('release');
-    }
-
-    function finish(outcome: string) {
-      if (!logged) {
-        logged = true;
-        logTrial(r, v, n0, outcome);
-      }
-      reset();
-    }
-
-    function advance() {
-      elapsed += dt;
-      if (!flight) {
-        speedOnArc += g * Math.sin(angle) * dt;
-        angle += (speedOnArc * dt) / r;
-        x = r * Math.sin(angle);
-        y = r * (1 - Math.cos(angle));
-        if (speedOnArc * speedOnArc >= g * r * Math.cos(angle)) {
-          flight = true;
-          vx = speedOnArc * Math.cos(angle);
-          vy = speedOnArc * Math.sin(angle);
-          tone('release');
-          if (liftoffDot) {
-            liftoffDot.setAttribute('transform', `translate(${(cx + x * scale).toFixed(1)} ${(topY + y * scale).toFixed(1)})`);
-            liftoffDot.style.display = '';
-          }
-        }
-      } else {
-        x += vx * dt;
-        y += vy * dt + (g * dt * dt) / 2;
-        vy += g * dt;
-      }
-
-      if (elapsed >= nextGhost && (strobeGroup?.childElementCount ?? 0) < 9) {
-        nextGhost += 0.18;
-        const deg = flight ? (Math.atan2(vy, vx) * 180) / Math.PI : (angle * 180) / Math.PI;
-        addGhost(cx + x * scale, topY + y * scale, deg);
-      }
-    }
-
-    function draw(now: number) {
-      accumulated += Math.min((now - last) / 1000, 0.08);
-      last = now;
-      while (accumulated >= dt) {
-        advance();
-        accumulated -= dt;
-      }
-
-      const px = cx + x * scale;
-      const py = topY + y * scale;
-      const deg = flight ? (Math.atan2(vy, vx) * 180) / Math.PI : (angle * 180) / Math.PI;
-
-      car!.setAttribute('transform', `translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${deg.toFixed(1)})`);
-      points.push(`L ${px.toFixed(1)} ${py.toFixed(1)}`);
-      if (trailPath) trailPath.setAttribute('d', points.join(' '));
-
-      if (px > 755 || py > 316) {
-        finish(detachedAtStart ? 'отрыв в вершине' : flight ? 'отрыв на спуске' : 'контакт');
-        return;
-      }
-
-      frame = requestAnimationFrame(draw);
-    }
-
-    frame = requestAnimationFrame(draw);
-    drawVectors();
+  function remember() {
+    reset();
+    hasPreferences = true;
+    if (memoryKey) write(memoryKey, manualRadius + ',' + manualSpeed);
+    paint();
   }
-
-  speedInput.addEventListener('input', reset);
-  runBtn?.addEventListener('click', start);
-
-  for (const btn of radiusButtons) {
-    btn.addEventListener('click', () => {
-      currentRadius = Number(btn.dataset.radiusBtn ?? 40);
-      for (const b of radiusButtons) {
-        b.setAttribute('aria-pressed', String(b === btn));
-      }
-      tone('tap');
-      reset();
+  slider.addEventListener('input', () => {
+    manualSpeed = Number(slider.value);
+    remember();
+  });
+  for (const button of radii)
+    button.addEventListener('click', () => {
+      manualRadius = Number(button.dataset.radius);
+      remember();
+      tone();
     });
-  }
 
-  document.addEventListener('textbook:progress', drawVectors);
-  reset();
+  run.addEventListener('click', () => {
+    if (trial) {
+      reset();
+      paint();
+      return;
+    }
+    const { points, dt } = trajectory(manualSpeed, manualRadius, liveScale, 390, water - top + 40);
+    const last = points.length - 1;
+    const start = performance.now();
+    playing = true;
+    run.textContent = 'Сбросить';
+    tone('launch');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let sounded = false;
+    function draw(now: number) {
+      const i = reduce ? last : Math.min(last, Math.floor((now - start) / 1000 / dt));
+      trial = points[i];
+      if (trial.flight && !sounded) {
+        tone('release');
+        sounded = true;
+      }
+      samples = [];
+      trail = '';
+      for (let j = 0; j <= i; j += 4) {
+        const p = points[j];
+        trail += (j ? 'L' : 'M') + xy(cx + p.x * liveScale, top + p.y * liveScale);
+      }
+      for (let j = 0; j < i; j += Math.round(0.16 / dt)) samples.push(points[j]);
+      samples = samples.slice(-ghosts.length);
+      paint();
+      if (i < last) animation = requestAnimationFrame(draw);
+      else {
+        const details = el<HTMLDetailsElement>('trials');
+        const li = document.createElement('li');
+        const outcome = points[0].flight
+          ? 'отрыв в вершине'
+          : trial.flight
+            ? 'отрыв на спуске'
+            : 'колёса на дороге';
+        li.textContent =
+          manualRadius +
+          ' м, ' +
+          manualSpeed +
+          ' м/с — ' +
+          outcome +
+          '. Вес в вершине ' +
+          fmt.format(crest(manualSpeed, manualRadius).normal / 1000) +
+          ' кН.';
+        const list = details.querySelector('ol')!;
+        list.prepend(li);
+        if (list.children.length > 5) list.lastElementChild!.remove();
+        details.hidden = false;
+      }
+    }
+    draw(start);
+  });
+
+  if (inScene) {
+    controls.hidden = true;
+    observeScene(root, (next) => {
+      if (next.state !== previousState) reset();
+      const config = next.target;
+      labActive = Boolean(config.lab);
+      if (labActive && !hasPreferences) {
+        manualRadius = config.radius;
+        manualSpeed = config.speed;
+      }
+      previousState = next.state;
+      frame = next;
+      paint();
+    });
+  } else {
+    const sync = () => {
+      const steps = record(slug).steps;
+      standalone.gravity = Number(!root.dataset.gravityStep || !!steps[root.dataset.gravityStep]);
+      standalone.normal = Number(!root.dataset.normalStep || !!steps[root.dataset.normalStep]);
+      paint();
+    };
+    document.addEventListener('textbook:progress', sync);
+    sync();
+  }
 }
+document.querySelectorAll<HTMLElement>('[data-bridge]').forEach(mount);

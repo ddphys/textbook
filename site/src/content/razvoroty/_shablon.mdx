@@ -9,7 +9,8 @@ import Step from '../../components/Step.astro';
 import Answer from '../../components/Answer.astro';
 import Hints from '../../components/Hints.astro';
 import Criteria from '../../components/Criteria.astro';
-import Model from '../../components/Model.astro';
+import Scene from '../../components/Scene.astro';
+import Beat from '../../components/Beat.astro';
 import Bridge from '../../components/Bridge.astro';
 import Summary from '../../components/Summary.astro';
 import Source from '../../components/Source.astro';
@@ -26,22 +27,59 @@ export const guess = {id:'forecast',question:'Ваш прогноз?',options:['
 {/* correct при выборе — индекс с нуля. Повторите объект в конце с revisit. */}
 <Guess {...guess}/>
 
-## Эксперимент
+## Машина в вершине
 
-{/* Model задаёт подписи title и caption; внутрь вставьте независимый компонент с SVG или Canvas,
-    параметрами и запуском. Bridge — пример с двумя радиусами и ползунком. Необязательные gravityStep и normalStep задают id шагов, после которых появятся векторы тяжести и реакции. */}
-<Model title="Название опыта" caption="Что измеряется"><Bridge/></Model>
+{/* Scene держит одну иллюстрацию на протяжении всех Beat. Вне Scene страница имеет обычную ширину.
+    figure — импортированный компонент рисунка (здесь Bridge); label — заголовок, caption — подпись.
+    layout задаёт место текста: text-right (по умолчанию), text-left или overlay (поверх рисунка).
+    states — таблица. Ключ строки совпадает со state соответствующего Beat. В каждой строке задайте
+    полный вид сцены: отсутствующие параметры равны нулю. При смене порции численные значения
+    плавно меняются в обе стороны; при уменьшенном движении рисунок сразу принимает новый вид.
 
-## Разбор
+    Параметры определяет рисунок. Для Bridge в каждой строке задайте radius в метрах и speed в м/с.
+    От 0 до 1: scale — весы, travel — проезд через вершину, circle — окружность и центр,
+    direction — ускорение, gravity и normal — силы, equation — переход подписей сил в формулу
+    (нужны также gravity и normal), graph — график, limit — отметка предельной скорости, numberAtLimit — число у отметки,
+    flight — полёт с вершины (speed выше пороговой), lab — управление моделью.
+    extra прибавляется к speed и позволяет разогнать машину после ответа.
+    Для lab задайте исходные speed и radius, figureProps={{memoryId:'...'}} сохраняет настройки.
+    Для самостоятельного опыта без прокрутки по-прежнему можно поместить Bridge в Model.
 
-{/* Step открывается по порядку. Текст внутри — объяснение после попытки или запроса.
-    feedback — массив комментариев в порядке вариантов; retry — подсказка при численной ошибке.
-    criterion ссылается на id строки Criteria, points содержит цену этого шага. */}
-<Step id="first" question="Выберите вариант" options={['А','Б']} correct={0} feedback={['Почему верно.','В чём ошибка.']} criterion="reason" points={1}>
+    Число действует сразу. Объект {step:'first',value:1} даёт значение 1 после попытки на шаге first
+    или кнопки «Я не знаю», до этого — 0. Объект {answer:'practice',value:1} срабатывает только
+    после верного ответа. При возврате и перезагрузке открытые шаги берутся из прогресса ученика. */}
 
-Объяснение шага с формулой $F=ma$.
+export const states = {
+  question: {radius:40, speed:14, circle:{step:'first',value:1}, direction:{step:'first',value:1}},
+  experiment: {radius:90, speed:18, graph:1, lab:1}
+};
+
+<Scene figure={Bridge} label="Машина на мосту" caption="Масса машины 1 т" layout="text-right" states={states}>
+
+<Beat state="question">
+
+### Куда поворачивает скорость?
+
+{/* Внутри Beat пишите обычный Markdown, формулы и Step. Сохраните id вопроса,
+    на который ссылается таблица. criterion — строка в Criteria, points — баллы. */}
+<Step id="first" question="Куда направлено ускорение в вершине?" options={['Вниз','Вверх']} correct={0} feedback={['Центр дуги под машиной.','Найдите на рисунке центр окружности.']} criterion="reason" points={1}>
+
+При движении по дуге в её вершине ускорение направлено вниз, а его модуль равен $v^2/R$.
 
 </Step>
+
+</Beat>
+
+{/* after скрывает всю порцию до открытия названного шага. Без after её можно прочитать сразу. */}
+<Beat state="experiment" after="first">
+
+### Что изменится на другом мосту?
+
+Измените скорость и запустите машину.
+
+</Beat>
+
+</Scene>
 
 {/* Criteria принимает items с id / label / points. Авторскую шкалу так и подпишите. */}
 <Criteria title="Учебные критерии" items={[{id:'reason',label:'Обоснование',points:1}]}/>

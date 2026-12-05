@@ -17,8 +17,8 @@ const letters = ['А', 'Б', 'В', 'Г', 'Д', 'Е'];
   data-correct={correct}
 >
   <div class="guess-head">
-    <p class="overline">{revisit ? 'Возвращение к прогнозу' : 'Угадай сейчас'}</p>
-    {!revisit && <span class="guess-note">Сделайте ставку до опыта — вернёмся к ней в конце</span>}
+    <p class="overline">{revisit ? 'Ваш ответ в начале' : 'Как вы думаете?'}</p>
+    {!revisit && <span class="guess-note">В конце вернёмся к вашему ответу.</span>}
   </div>
   <h3>{question}</h3>
 
@@ -31,7 +31,7 @@ const letters = ['А', 'Б', 'В', 'Г', 'Д', 'Е'];
     </div>
   ) : (
     <fieldset>
-      <legend class="sr">Ваш прогноз</legend>
+      <legend class="sr">Ваш ответ</legend>
       {options.map((label, i) => (
         <label class="guess-option">
           <input type="radio" name={'guess-' + id} value={i} />

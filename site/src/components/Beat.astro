@@ -1,0 +1,7 @@
+---
+interface Props { state: string; after?: string; id?: string }
+const { state, after, id } = Astro.props;
+---
+<div class="beat" data-beat={state} data-after={after} hidden={Boolean(after)} id={id}>
+  <div class="beat-copy"><slot /></div>
+</div>

@@ -1,0 +1,51 @@
+---
+import Model from './Model.astro';
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import type { SceneStates } from '../lib/scene-types';
+interface Props {
+  states: SceneStates;
+  layout?: 'text-left' | 'text-right' | 'overlay';
+  label: string;
+  figure: AstroComponentFactory;
+  figureProps?: Record<string, unknown>;
+  caption?: string;
+}
+const { states, layout = 'text-right', label, figure: Figure, figureProps, caption } = Astro.props;
+---
+<section class="scene" data-scene data-layout={layout} data-states={JSON.stringify(states)} aria-label={label}>
+  <div class="scene-stage"><Model title={label} caption={caption}><Figure {...figureProps} /></Model></div>
+  <div class="scene-story"><slot /></div>
+</section>
+
+<script>
+  import '../lib/scene';
+</script>
+
+<style is:global>
+  .scene { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); column-gap: clamp(22px, 3vw, 48px); align-items: start; position: relative; }
+  .scene-stage { position: sticky; top: 0; height: 100svh; display: grid; align-content: center; min-width: 0; grid-area: 1 / 1; }
+  .scene-stage > .instrument { padding: 0; margin: 0; overflow: clip; border: 1px solid #ccd7dc; background: white; }
+  .scene-stage .instrument-head { padding: 14px 20px; margin: 0; align-items: center; }
+  .scene-stage .instrument-title strong { font-size: 1rem; }
+  .scene-stage .instrument-caption { font: italic 1.12rem var(--math); }
+  .scene-story { grid-area: 1 / 2; min-width: 0; padding-block: 10vh; }
+  .scene[data-layout=text-left] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr); }
+  .scene[data-layout=text-left] .scene-stage { grid-column: 2; }
+  .scene[data-layout=text-left] .scene-story { grid-column: 1; }
+  .scene[data-layout=overlay] { grid-template-columns: 1fr; }
+  .scene[data-layout=overlay] .scene-story { grid-column: 1; width: min(24rem, 43%); justify-self: end; z-index: 1; pointer-events: none; }
+  .scene[data-layout=overlay] .beat-copy { background: white; padding: 1.5rem; border: 1px solid var(--line); border-radius: 1rem; pointer-events: auto; }
+  .beat { min-height: 80svh; display: grid; align-content: center; }
+  .beat-copy { border-top: 2px solid var(--accent); padding-top: 1rem; }
+  .beat-copy > :last-child { margin-bottom: 0; }
+  .beat h3 { font-size: clamp(1.35rem, 2vw, 1.85rem); text-wrap: balance; }
+  .beat .step { padding: 16px; }
+  .beat .answer-options { gap: 5px; }
+  .beat .answer-option { padding: 7px 11px; }
+  @media (max-width: 760px) {
+    .scene, .scene[data-layout=text-left] { display: block; }
+    .scene-stage { z-index: 1; height: auto; padding-block: 4px; background: white; }
+    .scene-story, .scene[data-layout=overlay] .scene-story { width: 100%; }
+    .beat { min-height: 82svh; align-content: end; padding-bottom: 1rem; }
+  }
+</style>
