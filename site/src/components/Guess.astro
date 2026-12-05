@@ -1,9 +1,46 @@
 ---
-interface Props { id:string; question:string; options:string[]; correct:number; revisit?:boolean }
-const {id,question,options,correct,revisit=false}=Astro.props;
+interface Props {
+  id: string;
+  question: string;
+  options: string[];
+  correct: number;
+  revisit?: boolean;
+}
+
+const { id, question, options, correct, revisit = false } = Astro.props;
+const letters = ['А', 'Б', 'В', 'Г', 'Д', 'Е'];
 ---
-<section class="guess" data-guess={id} data-return={revisit || undefined} data-correct={correct}>
-<p class="overline">{revisit?'Возвращаемся к прогнозу':'Угадай сейчас'}</p><h3>{question}</h3>
-{revisit ? <><p data-original></p><div><slot/></div></> :
-<fieldset><legend class="sr">Ваш прогноз</legend>{options.map((label,i)=><label><input type="radio" name={'guess-'+id} value={i}/>{label}</label>)}</fieldset>}
-<template data-options>{JSON.stringify(options)}</template></section>
+<section
+  class:list={['guess', { 'is-revisit': revisit }]}
+  data-guess={id}
+  data-return={revisit || undefined}
+  data-correct={correct}
+>
+  <div class="guess-head">
+    <p class="overline">{revisit ? 'Возвращение к прогнозу' : 'Угадай сейчас'}</p>
+    {!revisit && <span class="guess-note">Сделайте ставку до опыта — вернёмся к ней в конце</span>}
+  </div>
+  <h3>{question}</h3>
+
+  {revisit ? (
+    <div class="guess-revisit-grid">
+      <p class="guess-original" data-original></p>
+      <div class="guess-verdict">
+        <slot />
+      </div>
+    </div>
+  ) : (
+    <fieldset>
+      <legend class="sr">Ваш прогноз</legend>
+      {options.map((label, i) => (
+        <label class="guess-option">
+          <input type="radio" name={'guess-' + id} value={i} />
+          <span class="guess-letter" aria-hidden="true">{letters[i] ?? i + 1}</span>
+          <span>{label}</span>
+        </label>
+      ))}
+    </fieldset>
+  )}
+
+  <template data-options>{JSON.stringify(options)}</template>
+</section>

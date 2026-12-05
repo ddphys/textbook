@@ -2,4 +2,16 @@
 import Book from '../layouts/Book.astro';
 import Progress from '../components/Progress.astro';
 ---
-<Book title="Мой прогресс"><section class="listing"><p class="overline">Шаг в будущее / Физика</p><h1>Мой прогресс</h1><p>Здесь собраны ваши попытки в этом браузере. Любой разворот можно открыть сразу.</p><Progress/></section></Book>
+<Book title="Мой прогресс">
+  <div class="catalog">
+    <header class="page-head">
+      <p class="overline">Шаг в будущее / Журнал</p>
+      <h1>Мой прогресс</h1>
+      <p class="deck">
+        Здесь фиксируются ваши попытки, открытые подсказки и прямые объяснения в этом браузере.
+        Любой разворот доступен сразу — в произвольном порядке.
+      </p>
+    </header>
+    <Progress />
+  </div>
+</Book>

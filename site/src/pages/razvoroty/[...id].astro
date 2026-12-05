@@ -1,12 +1,52 @@
 ---
-import {getCollection, render} from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import Book from '../../layouts/Book.astro';
+
 export async function getStaticPaths() {
-  return (await getCollection('razvoroty')).map(entry => ({ params: {id: entry.id}, props: {entry} }));
+  return (await getCollection('razvoroty')).map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
 }
-const {entry} = Astro.props;
-const {Content, headings} = await render(entry);
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const sections = headings.filter((h) => h.depth === 2);
+const base = import.meta.env.BASE_URL;
 ---
 <Book title={entry.data.title} lesson={entry.id}>
-<div class="spread"><aside class="rail"><a href={import.meta.env.BASE_URL}>← К оглавлению</a><h2>На развороте</h2><nav aria-label="Разделы статьи">{headings.filter(h=>h.depth===2).map(h=><a href={'#'+h.slug}>{h.text}</a>)}</nav></aside>
-<article><header class="lead"><p class="overline">{entry.data.section}</p><h1>{entry.data.title}</h1><p class="deck">{entry.data.intro}</p></header><Content/></article></div></Book>
+  <article class="spread">
+    <header class="spread-hero">
+      <div class="spread-hero-main">
+        <p class="overline">{entry.data.section}</p>
+        <h1>{entry.data.title}</h1>
+        <p class="deck">{entry.data.intro}</p>
+      </div>
+
+      <aside class="spread-hero-aside" aria-label="Навигация по развороту">
+        <div class="spread-badge">
+          <span class="spread-badge-label">Разворот</span>
+          <span class="spread-num">{String(entry.data.order).padStart(2, '0')}</span>
+        </div>
+        <a class="spread-back" href={base}>← Ко всем разворотам</a>
+        {sections.length > 0 && (
+          <>
+            <p class="spread-toc-title">На развороте</p>
+            <nav class="spread-toc" aria-label="Разделы статьи">
+              {sections.map((h, i) => (
+                <a href={'#' + h.slug}>
+                  <span class="spread-toc-idx">{String(i + 1).padStart(2, '0')}</span>
+                  <span>{h.text}</span>
+                </a>
+              ))}
+            </nav>
+          </>
+        )}
+      </aside>
+    </header>
+
+    <div class="spread-body">
+      <Content />
+    </div>
+  </article>
+</Book>

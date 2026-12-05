@@ -1,30 +1,308 @@
 ---
-interface Props { compact?:boolean; gravityStep?:string; normalStep?:string }
-const {compact=false,gravityStep,normalStep}=Astro.props;
-const uid=compact?'small':'main';
+interface Props {
+  compact?: boolean;
+  gravityStep?: string;
+  normalStep?: string;
+}
+
+const { compact = false, gravityStep, normalStep } = Astro.props;
+const uid = (compact ? 'c' : 'm') + '-' + Math.random().toString(36).slice(2, 7);
+const piers = [56, 130, 204, 356, 430, 504, 578, 652];
+const rIn = 564;
+const cx = 280;
+const cy = 700;
 ---
-<div class:list={['bridge',{compact}]} data-bridge data-gravity-step={gravityStep} data-normal-step={normalStep}>
-<svg viewBox="0 0 640 252" role="img" aria-label="Разрез выпуклого моста. Автомобиль в вершине, штриховая линия показывает горизонталь.">
-<defs><pattern id={'grid-'+uid} width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#c9d6cb" stroke-width=".5"/></pattern>
-<pattern id={'hatch-'+uid} width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#9aa594" stroke-width=".7"/></pattern></defs>
-<rect width="640" height="252" fill={'url(#grid-'+uid+')'}/>
-<g fill="none" stroke="#798878" stroke-width="1"><path stroke-dasharray="4 5" d="M0 105H640 M280 25V245"/>
-<path fill={'url(#hatch-'+uid+')'} d="M0 205.5887 A440 440 0 0 1 640 292.0178 L640 305.0178 A440 440 0 0 0 0 218.5887 Z"/>
-{[70,120,170,220,340,390,440,490].map(x=>{const y=545-Math.sqrt(440**2-(x-280)**2)+13;return <path d={`M${x} ${y}v145m6 -145v145`}/>})}
-</g>
-<path d="M0 205.5887 A440 440 0 0 1 640 292.0178" fill="none" stroke="#445846" stroke-width="2"/>
-<g class="draft-label"><text x="14" y="95">касательная</text><text x="291" y="188">радиус R</text></g>
-<g data-car transform="translate(280 105)">
-<path d="M-21 -5v-6l6 -2 6 -8h12l9 8 9 3v5z" fill="#d89948" stroke="#323d34" stroke-width="1.5"/>
-<path d="M-11 -13l4 -5h9l5 5z" fill="#eff4ed" stroke="#576353"/><circle cx="-12" cy="-4" r="4" fill="#29362d"/><circle cx="13" cy="-4" r="4" fill="#29362d"/>
-</g>
-<g class="draft-label" data-vectors><path d="M306 86h39m-6 -3 6 3 -6 3" stroke="var(--velocity)" fill="none"/><text x="351" y="90" fill="var(--velocity)">v</text></g>
-<g class="draft-label" data-gravity style="display:none"><path d="M276 95v57m-3 -6 3 6 3 -6" stroke="var(--force)" fill="none"/><text x="250" y="150" fill="var(--force)">mg</text></g>
-<g class="draft-label" data-normal style="display:none"><path data-normal-line stroke="var(--force)" fill="none"/><text data-normal-label x="294" fill="var(--force)">N</text></g>
-</svg>
-<div class="bench"><label>Скорость в вершине <output data-speed></output><input type="range" min="0" max="36" step="1" value="14" aria-label="Скорость в вершине"/></label>
-{!compact&&<label>Радиус моста <select aria-label="Радиус моста"><option value="40">40 м</option><option value="90">90 м</option></select></label>}
-{!compact&&<button type="button" data-run>Запустить</button>}</div>
-<p class="reading"><span>Реакция в вершине <strong data-force></strong></span><span data-condition></span></p>
+<div
+  class:list={['bridge', { compact }]}
+  data-bridge
+  data-compact={compact ? 'true' : undefined}
+  data-gravity-step={gravityStep}
+  data-normal-step={normalStep}
+>
+  <div class="bridge-layout">
+    <div class="bridge-stage">
+      <svg
+        viewBox="0 0 760 320"
+        role="img"
+        aria-label="Технический разрез выпуклого моста. Автомобиль находится в вершине дуги радиуса R, показаны касательная, векторы скорости, ускорения и сил."
+      >
+        <defs>
+          <pattern id={'grid-' + uid} width="20" height="20" patternUnits="userSpaceOnUse">
+            <path
+              d="M 20 0 L 0 0 0 20"
+              fill="none"
+              stroke="var(--canvas-grid)"
+              stroke-width="0.6"
+            />
+          </pattern>
+          <pattern id={'grid-m-' + uid} width="100" height="100" patternUnits="userSpaceOnUse">
+            <rect width="100" height="100" fill={'url(#grid-' + uid + ')'} />
+            <path
+              d="M 100 0 L 0 0 0 100"
+              fill="none"
+              stroke="var(--canvas-grid-major)"
+              stroke-width="0.9"
+            />
+          </pattern>
+          <pattern
+            id={'hatch-' + uid}
+            width="6"
+            height="6"
+            patternUnits="userSpaceOnUse"
+            patternTransform="rotate(45)"
+          >
+            <line x1="0" y1="0" x2="0" y2="6" stroke="var(--canvas-hatch)" stroke-width="1" />
+          </pattern>
+        </defs>
+
+        <rect width="760" height="320" fill={'url(#grid-m-' + uid + ')'} />
+
+        {/* Coordinate axes & tangent */}
+        <g fill="none" stroke="var(--canvas-axis)" stroke-width="1">
+          <line x1="0" y1="120" x2="760" y2="120" stroke-dasharray="5 5" />
+          <line x1="280" y1="18" x2="280" y2="312" stroke-dasharray="4 4" />
+        </g>
+
+        {/* Bridge piers */}
+        <g fill="none" stroke="var(--canvas-pier)" stroke-width="1">
+          {piers.map((px) => {
+            const yTop = cy - Math.sqrt(rIn * rIn - (px - cx) * (px - cx));
+            return (
+              <g>
+                <line x1={px} y1={yTop.toFixed(2)} x2={px} y2="320" />
+                <line x1={px + 7} y1={yTop.toFixed(2)} x2={px + 7} y2="320" />
+                <line
+                  x1={px}
+                  y1={Math.min(314, yTop + 26).toFixed(2)}
+                  x2={px + 7}
+                  y2={Math.min(314, yTop + 34).toFixed(2)}
+                />
+              </g>
+            );
+          })}
+        </g>
+
+        {/* Hatched bridge arch cross-section */}
+        <path
+          d="M 0 192.06 A 580 580 0 0 1 718.18 320 L 696.77 320 A 564 564 0 0 0 0 210.41 Z"
+          fill={'url(#hatch-' + uid + ')'}
+          stroke="var(--canvas-deck)"
+          stroke-width="1.1"
+        />
+        {/* Crisp upper road profile */}
+        <path
+          d="M 0 192.06 A 580 580 0 0 1 718.18 320"
+          fill="none"
+          stroke="var(--canvas-deck)"
+          stroke-width="2.2"
+        />
+
+        {/* Drafting annotations */}
+        <g class="draft-label">
+          <text x="16" y="112">касательная</text>
+          <text x="290" y="294">к центру кривизны O</text>
+          <text x="290" y="248" data-radius-svg>R = 40 м</text>
+        </g>
+
+        {/* Flight trajectory & stroboscopic ghosts */}
+        <path
+          data-trail
+          d=""
+          fill="none"
+          stroke="var(--velocity)"
+          stroke-width="1.5"
+          stroke-dasharray="4 4"
+          opacity="0.75"
+        />
+        <g data-strobe></g>
+        <g data-liftoff-dot style="display:none">
+          <circle cx="0" cy="0" r="4" fill="var(--force)" />
+          <circle cx="0" cy="0" r="8" fill="none" stroke="var(--force)" stroke-width="1" opacity="0.6" />
+        </g>
+
+        {/* Car profile at crest (local origin = road contact center) */}
+        <g data-car transform="translate(280 120)">
+          <path
+            d="M -24 -5 L -24 -12 L -16 -14 L -8 -22 L 10 -22 L 18 -14 L 25 -11 L 25 -5 Z"
+            fill="var(--canvas-car-fill)"
+            stroke="var(--canvas-car-stroke)"
+            stroke-width="1.3"
+          />
+          <path
+            d="M -13 -14 L -7 -20 L 8 -20 L 14 -14 Z"
+            fill="var(--canvas-car-cabin)"
+            stroke="var(--canvas-car-stroke)"
+            stroke-width="0.9"
+          />
+          <circle cx="-14" cy="-4.5" r="4.5" fill="var(--canvas-car-stroke)" />
+          <circle cx="-14" cy="-4.5" r="1.8" fill="var(--canvas-car-cabin)" />
+          <circle cx="15" cy="-4.5" r="4.5" fill="var(--canvas-car-stroke)" />
+          <circle cx="15" cy="-4.5" r="1.8" fill="var(--canvas-car-cabin)" />
+        </g>
+
+        {/* Vectors directly on the car */}
+        <g data-vec-v>
+          <path data-v-line d="M 308 106 H 360" stroke="var(--velocity)" stroke-width="2" fill="none" />
+          <text data-v-label class="vec-label" x="366" y="110" fill="var(--velocity)">v</text>
+        </g>
+
+        <g data-vec-a>
+          <path data-a-line d="M 294 120 V 156" stroke="var(--acceleration)" stroke-width="1.8" fill="none" />
+          <text data-a-label class="vec-label" x="301" y="156" fill="var(--acceleration)">
+            a<tspan class="vec-label-sub" dy="3">n</tspan>
+          </text>
+        </g>
+
+        <g data-gravity style="display:none">
+          <path
+            d="M 276 112 V 182 M 272 175 L 276 182 L 280 175"
+            stroke="var(--force)"
+            stroke-width="2"
+            fill="none"
+          />
+          <text class="vec-label" x="248" y="182" fill="var(--force)">mg</text>
+        </g>
+
+        <g data-normal style="display:none">
+          <path data-normal-line d="" stroke="var(--force)" stroke-width="2" fill="none" />
+          <text data-normal-label class="vec-label" x="292" y="60" fill="var(--force)">N</text>
+        </g>
+
+        <g class="liftoff-tag" data-liftoff style="display:none">
+          <rect x="228" y="54" width="104" height="20" rx="2" />
+          <text x="280" y="68" text-anchor="middle">N = 0 · ОТРЫВ</text>
+        </g>
+      </svg>
+
+      {!compact && (
+        <div class="bridge-legend">
+          <div class="bridge-legend-items">
+            <span class="bridge-legend-item">
+              <i class="bridge-legend-line" style="background:var(--velocity)"></i>скорость v
+            </span>
+            <span class="bridge-legend-item">
+              <i class="bridge-legend-line" style="background:var(--acceleration)"></i>ускорение aₙ
+            </span>
+            <span class="bridge-legend-item">
+              <i class="bridge-legend-line" style="background:var(--force)"></i>силы mg, N
+            </span>
+          </div>
+          <span class="bridge-lock-note" data-lock-note></span>
+        </div>
+      )}
+    </div>
+
+    <div class="bridge-console">
+      {!compact && (
+        <div class="meters">
+          <div class="meters-grid">
+            <div class="meter">
+              <span class="meter-label"><span>Скорость v</span></span>
+              <output class="meter-val meter-val--v" data-speed>14 м/с</output>
+            </div>
+            <div class="meter">
+              <span class="meter-label"><span>Ускорение aₙ</span></span>
+              <output class="meter-val meter-val--a" data-accel>4,90 м/с²</output>
+            </div>
+            <div class="meter meter-wide">
+              <span class="meter-label">
+                <span>Реакция опоры N</span>
+                <span data-ratio-pct>51% mg</span>
+              </span>
+              <output class="meter-val meter-val--n" data-force>5,10 кН</output>
+              <div class="gauge-track" aria-hidden="true">
+                <div class="gauge-fill" data-ratio-bar></div>
+              </div>
+              <div class="gauge-scale" aria-hidden="true">
+                <span>0 (отрыв)</span>
+                <span>0,5 mg</span>
+                <span>1,0 mg</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="meter-state">
+            <span>Режим</span>
+            <span class="state-pill" data-state="contact">
+              <i class="state-dot" aria-hidden="true"></i>
+              <span data-condition>Есть контакт</span>
+            </span>
+          </div>
+        </div>
+      )}
+
+      <div class="controls">
+        <div class="control-group">
+          <div class="control-top">
+            <label for={'speed-' + uid}>Скорость в вершине</label>
+            <strong data-speed-inline>14 м/с</strong>
+          </div>
+          <div class="slider-wrap">
+            <input
+              id={'speed-' + uid}
+              type="range"
+              min="0"
+              max="36"
+              step="1"
+              value="14"
+              aria-label="Скорость в вершине"
+            />
+            <span class="slider-crit" data-crit-mark>▲ v* = 20</span>
+            <div class="slider-ticks" aria-hidden="true">
+              <span>0</span>
+              <span>12</span>
+              <span>24</span>
+              <span>36 м/с</span>
+            </div>
+          </div>
+        </div>
+
+        {compact ? (
+          <div class="compact-readout">
+            <span>N = <strong data-force>5,10 кН</strong></span>
+            <span data-condition>Есть контакт</span>
+          </div>
+        ) : (
+          <>
+            <div class="control-group">
+              <span class="control-top">Радиус кривизны моста R</span>
+              <div class="seg-control" role="group" aria-label="Радиус моста">
+                <button type="button" class="seg-btn" data-radius-btn="40" aria-pressed="true">
+                  R = 40 м
+                </button>
+                <button type="button" class="seg-btn" data-radius-btn="90" aria-pressed="false">
+                  R = 90 м
+                </button>
+              </div>
+            </div>
+
+            <button type="button" class="btn-run" data-run data-running="false">
+              Запустить
+            </button>
+
+            <div class="trial-log">
+              <p class="trial-log-title">Журнал запусков</p>
+              <p class="trial-empty" data-trial-empty>Нажмите «Запустить», чтобы записать опыт.</p>
+              <table class="trial-table" data-trial-table hidden>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>R</th>
+                    <th>v</th>
+                    <th>N</th>
+                    <th>Исход</th>
+                  </tr>
+                </thead>
+                <tbody data-trial-body></tbody>
+              </table>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  </div>
 </div>
-<script>import '../lib/bridge';</script>
+
+<script>
+  import '../lib/bridge';
+</script>
