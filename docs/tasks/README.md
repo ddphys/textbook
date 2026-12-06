@@ -27,3 +27,4 @@
 | 09 | [Вид сайта как у ddphys.ru](09-chatgpt-vid-kak-ddphys.md) | ChatGPT (Astra, High, код) | выполнена, проверена Claude |
 | 10 | [Поиск образцов: интерактивные сайты из любых областей](10-poisk-obrazcov.md) | ChatGPT и Gemini (поиск) | выполнена; [ответ ChatGPT](10-otvet-chatgpt.md), [ответ Gemini](10-otvet-gemini.md), отбор — в [референсах](../references.md#отбор-образцов-задача-10) |
 | 11 | [Сквозная сцена в развороте](11-chatgpt-skvoznaya-scena.md) | ChatGPT (Astra, High, код) | выполнена; интерактива вышло слишком много, дальше — сначала текст |
+| 12 | [Демо-разворот как глава учебника](12-chatgpt-glava-otryv.md) | ChatGPT (Astra, High, код) | выдана |
