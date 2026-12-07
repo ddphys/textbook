@@ -1,0 +1,357 @@
+---
+title: Потенциалы узлов
+section: Электродинамика / Постоянный ток
+intro: Как находить токи в разветвлённой цепи с несколькими источниками без громоздкой системы уравнений Кирхгофа — с помощью потенциалов узлов.
+technique: Выберите узел с нулевым потенциалом, выразите ток каждой ветви через потенциалы её концов и ЭДС и запишите, что сумма токов в узел равна нулю.
+order: 2
+---
+import Answer from '../../components/Answer.astro';
+import Hints from '../../components/Hints.astro';
+import Source from '../../components/Source.astro';
+import Ryadom from '../../components/Ryadom.astro';
+
+Если в цепи всего один источник, её почти всегда удаётся свернуть по правилам последовательного и параллельного соединения. Но стоит добавить второй и третий источники в соседние ветви, как обычное сложение сопротивлений перестаёт работать. Правила Кирхгофа «в лоб» выручают, однако в цепи из четырёх ветвей приходится вводить четыре неизвестных тока и решать систему из четырёх уравнений. Между тем в такой схеме часто всего два узла — и если искать не токи, а разность потенциалов между узлами, вместо громоздкой системы остаётся одно простое уравнение.
+
+## Зачем нужен потенциал узла
+
+Потенциал $\varphi$ в электрической цепи ведёт себя так же, как высота в механике. Как высоту удобно отсчитывать от пола или уровня моря, так и в любой цепи один из узлов можно выбрать точкой отсчёта и положить его потенциал равным нулю: $\varphi_0 = 0$. На токи это никак не повлияет, потому что ток зависит только от разности потенциалов между концами участка, а не от их отдельных значений.
+
+<Ryadom podpis="Ток течёт от большего потенциала к меньшему" knopka>
+
+Если два узла с потенциалами $\varphi_1$ и $\varphi_2$ соединены резистором сопротивлением $R$, ток идёт от большего потенциала к меньшему — точно так же, как вода стекает с горки. Силу тока от первого узла ко второму находят по закону Ома:
+
+<svg slot="risunok" viewBox="0 0 240 160" role="img" aria-label="Два уровня потенциала φ1 и φ2, соединённые наклонным участком с резистором R; ток I направлен от большего потенциала φ1 к меньшему φ2.">
+<defs>
+<marker id="uz-cur-1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+<path d="M 0 1.2 L 9.5 5 L 0 8.8 L 2.2 5 Z" fill="#006a9e" />
+</marker>
+</defs>
+<line x1="16" y1="142" x2="224" y2="142" stroke="#4c5062" stroke-width="1" stroke-dasharray="4 4" />
+<line x1="42" y1="42" x2="42" y2="142" stroke="#7145a5" stroke-width="1" stroke-dasharray="3 3" />
+<line x1="198" y1="114" x2="198" y2="142" stroke="#7145a5" stroke-width="1" stroke-dasharray="3 3" />
+<line x1="20" y1="42" x2="68" y2="42" stroke="#7145a5" stroke-width="2.4" stroke-linecap="round" />
+<line x1="172" y1="114" x2="220" y2="114" stroke="#7145a5" stroke-width="2.4" stroke-linecap="round" />
+<line x1="68" y1="42" x2="172" y2="114" stroke="#1b1d25" stroke-width="2" />
+<rect x="97" y="69" width="46" height="18" fill="#ffffff" stroke="#1b1d25" stroke-width="1.8" transform="rotate(34.7 120 78)" />
+<circle cx="68" cy="42" r="3.4" fill="#1b1d25" />
+<circle cx="172" cy="114" r="3.4" fill="#1b1d25" />
+<line x1="112" y1="53" x2="152" y2="81" stroke="#006a9e" stroke-width="2.2" marker-end="url(#uz-cur-1)" />
+<text x="24" y="33" fill="#7145a5" font-family="STIX Two Text, serif" font-style="italic" font-size="18">φ<tspan dy="4" font-size="12">1</tspan></text>
+<text x="190" y="105" fill="#7145a5" font-family="STIX Two Text, serif" font-style="italic" font-size="18">φ<tspan dy="4" font-size="12">2</tspan></text>
+<text x="88" y="99" fill="#1b1d25" font-family="STIX Two Text, serif" font-style="italic" font-size="17">R</text>
+<text x="142" y="60" fill="#006a9e" font-family="STIX Two Text, serif" font-style="italic" font-size="18">I</text>
+<text x="18" y="155" fill="#4c5062" font-family="STIX Two Text, serif" font-size="13">0</text>
+<g visibility="hidden">
+<set attributeName="visibility" to="visible" begin="indefinite" fill="freeze" />
+<animateMotion dur="2s" begin="indefinite" fill="freeze" path="M 32 42 L 68 42 L 172 114 L 208 114" />
+<circle cx="0" cy="0" r="5" fill="#006a9e" />
+</g>
+</svg>
+</Ryadom>
+
+$$
+I = \frac{\varphi_1 - \varphi_2}{R}.
+$$
+
+Что будет, если на самом деле окажется $\varphi_1 < \varphi_2$? Ничего страшного: формула сама выдаст отрицательное число. Минус просто означает, что ток течёт в противоположную сторону — от второго узла к первому. Угадывать направления токов заранее не нужно.
+
+## Ветвь с источником ЭДС и баланс токов
+
+Теперь поставим в ветвь идеальный источник с ЭДС $E$. Источник поднимает потенциал, как насос поднимает воду: при переходе от отрицательной клеммы к положительной потенциал сразу увеличивается на $E$, а при переходе от плюса к минусу на столько же уменьшается.
+
+<Ryadom podpis="Источник поднимает потенциал на E" knopka>
+
+Пусть слева от источника потенциал равен $\varphi_1$, и мы проходим через источник от короткой пластины (минуса) к длинной (плюсу). Сразу за источником потенциал становится равен $\varphi_1 + E$. Если дальше стоит резистор $R$, ведущий к узлу с потенциалом $\varphi_2$, то на самом резисторе разность потенциалов равна $(\varphi_1 + E) - \varphi_2$.
+
+<svg slot="risunok" viewBox="0 0 240 160" role="img" aria-label="Вверху показана ветвь с источником ЭДС E, внизу — ступенька потенциала: от уровня φ1 потенциал поднимается на E до уровня φ1 + E.">
+<defs>
+<marker id="uz-pot-1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+<path d="M 0 1.2 L 9.5 5 L 0 8.8 L 2.2 5 Z" fill="#7145a5" />
+</marker>
+</defs>
+<line x1="28" y1="38" x2="104" y2="38" stroke="#1b1d25" stroke-width="2" />
+<line x1="118" y1="38" x2="212" y2="38" stroke="#1b1d25" stroke-width="2" />
+<line x1="104" y1="27" x2="104" y2="49" stroke="#1b1d25" stroke-width="4.5" stroke-linecap="butt" />
+<line x1="118" y1="19" x2="118" y2="57" stroke="#1b1d25" stroke-width="2.2" />
+<circle cx="28" cy="38" r="3.4" fill="#1b1d25" />
+<circle cx="212" cy="38" r="3.4" fill="#1b1d25" />
+<text x="124" y="27" fill="#4c5062" font-family="STIX Two Text, serif" font-size="16">+</text>
+<text x="90" y="27" fill="#4c5062" font-family="STIX Two Text, serif" font-size="16">−</text>
+<text x="106" y="14" fill="#1b1d25" font-family="STIX Two Text, serif" font-style="italic" font-size="17">E</text>
+<line x1="28" y1="134" x2="111" y2="134" stroke="#7145a5" stroke-width="2.4" stroke-linecap="round" />
+<line x1="111" y1="134" x2="111" y2="92" stroke="#7145a5" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#uz-pot-1)" />
+<line x1="111" y1="90" x2="212" y2="90" stroke="#7145a5" stroke-width="2.4" stroke-linecap="round" />
+<text x="12" y="126" fill="#7145a5" font-family="STIX Two Text, serif" font-style="italic" font-size="17">φ<tspan dy="4" font-size="12">1</tspan></text>
+<text x="156" y="81" fill="#7145a5" font-family="STIX Two Text, serif" font-style="italic" font-size="17">φ<tspan dy="4" font-size="12">1</tspan><tspan dy="-4"> + E</tspan></text>
+<text x="119" y="118" fill="#7145a5" font-family="STIX Two Text, serif" font-style="italic" font-size="15">+E</text>
+<g visibility="hidden">
+<set attributeName="visibility" to="visible" begin="indefinite" fill="freeze" />
+<animateMotion dur="2.2s" begin="indefinite" fill="freeze" path="M 28 134 L 111 134 L 111 90 L 212 90" />
+<circle cx="0" cy="0" r="5" fill="#7145a5" />
+</g>
+</svg>
+</Ryadom>
+
+Значит, ток от первого узла ко второму равен:
+
+$$
+I = \frac{\varphi_1 + E - \varphi_2}{R}.
+$$
+
+Если источник включён наоборот — плюсом к первому узлу, а минусом ко второму, — то при движении от узла 1 к узлу 2 потенциал падает на $E$, и перед $E$ ставят минус:
+
+$$
+I = \frac{\varphi_1 - E - \varphi_2}{R}.
+$$
+
+Запомнить знак легко: мысленно пройдите по ветви в направлении выбранного тока. Встретили сначала минус, а потом плюс — пишите $+E$; встретили плюс, а потом минус — пишите $-E$. Если у источника есть внутреннее сопротивление $r$, его просто прибавляют к сопротивлению резистора $R$ в этой же ветви.
+
+<Ryadom podpis="Сколько тока втекло в узел, столько и вытекло" knopka>
+
+Остался последний шаг — записать уравнение для неизвестного потенциала. В установившейся цепи заряд в узле не накапливается и не исчезает, поэтому сумма всех токов, втекающих в узел, равна сумме всех токов, вытекающих из него. Удобно считать все токи вытекающими из узла (или все втекающими) и приравнивать их алгебраическую сумму к нулю.
+
+<svg slot="risunok" viewBox="0 0 240 160" role="img" aria-label="Узел с тремя проводами: слева втекает ток I1, справа вытекают токи I2 и I3; I1 = I2 + I3.">
+<defs>
+<marker id="uz-cur-2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+<path d="M 0 1.2 L 9.5 5 L 0 8.8 L 2.2 5 Z" fill="#006a9e" />
+</marker>
+</defs>
+<line x1="20" y1="76" x2="108" y2="76" stroke="#1b1d25" stroke-width="2" />
+<line x1="108" y1="76" x2="214" y2="34" stroke="#1b1d25" stroke-width="2" />
+<line x1="108" y1="76" x2="214" y2="118" stroke="#1b1d25" stroke-width="2" />
+<line x1="34" y1="64" x2="84" y2="64" stroke="#006a9e" stroke-width="2.2" marker-end="url(#uz-cur-2)" />
+<line x1="138" y1="51" x2="186" y2="32" stroke="#006a9e" stroke-width="2.2" marker-end="url(#uz-cur-2)" />
+<line x1="138" y1="101" x2="186" y2="120" stroke="#006a9e" stroke-width="2.2" marker-end="url(#uz-cur-2)" />
+<circle cx="108" cy="76" r="4.5" fill="#1b1d25" />
+<text x="52" y="56" fill="#006a9e" font-family="STIX Two Text, serif" font-style="italic" font-size="18">I<tspan dy="4" font-size="12">1</tspan></text>
+<text x="150" y="34" fill="#006a9e" font-family="STIX Two Text, serif" font-style="italic" font-size="18">I<tspan dy="4" font-size="12">2</tspan></text>
+<text x="150" y="131" fill="#006a9e" font-family="STIX Two Text, serif" font-style="italic" font-size="18">I<tspan dy="4" font-size="12">3</tspan></text>
+<text x="120" y="152" text-anchor="middle" fill="#4c5062" font-family="STIX Two Text, serif" font-style="italic" font-size="16">I<tspan dy="3" font-size="11">1</tspan><tspan dy="-3"> = I</tspan><tspan dy="3" font-size="11">2</tspan><tspan dy="-3"> + I</tspan><tspan dy="3" font-size="11">3</tspan></text>
+<g visibility="hidden">
+<set attributeName="visibility" to="visible" begin="indefinite" fill="freeze" />
+<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.48;0.5;1" dur="2.4s" begin="indefinite" fill="freeze" />
+<animateMotion dur="2.4s" keyPoints="0;1;1" keyTimes="0;0.5;1" calcMode="linear" begin="indefinite" fill="freeze" path="M 24 76 L 108 76" />
+<circle cx="0" cy="0" r="5" fill="#006a9e" />
+</g>
+<g visibility="hidden">
+<set attributeName="visibility" to="visible" begin="indefinite" fill="freeze" />
+<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.48;0.5;1" dur="2.4s" begin="indefinite" fill="freeze" />
+<animateMotion dur="2.4s" keyPoints="0;0;1" keyTimes="0;0.5;1" calcMode="linear" begin="indefinite" fill="freeze" path="M 108 76 L 210 35.6" />
+<circle cx="0" cy="0" r="4.2" fill="#006a9e" />
+</g>
+<g visibility="hidden">
+<set attributeName="visibility" to="visible" begin="indefinite" fill="freeze" />
+<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.48;0.5;1" dur="2.4s" begin="indefinite" fill="freeze" />
+<animateMotion dur="2.4s" keyPoints="0;0;1" keyTimes="0;0.5;1" calcMode="linear" begin="indefinite" fill="freeze" path="M 108 76 L 210 116.4" />
+<circle cx="0" cy="0" r="4.2" fill="#006a9e" />
+</g>
+</svg>
+</Ryadom>
+
+Когда потенциалы всех узлов найдены, ток в любой ветви считают по одной из формул выше.
+
+## Идеальные амперметр и вольтметр
+
+В олимпиадных задачах в цепь почти всегда включают идеальные измерительные приборы, и именно на них часто теряют баллы. Прежде чем писать уравнения, посмотрите, как каждый прибор ведёт себя в цепи.
+
+<Ryadom podpis="Амперметр соединяет точки, вольтметр не пропускает ток">
+
+Сопротивление идеального амперметра равно нулю ($R_A = 0$). Значит, разность потенциалов между его клеммами равна нулю, и в схеме его можно заменить проводом. Точки по обе стороны от амперметра имеют одинаковый потенциал и образуют один общий узел, а сам прибор лишь показывает, какой ток идёт по этому проводу. Сопротивление идеального вольтметра, наоборот, бесконечно ($R_V = \infty$). Ток через него не течёт, поэтому для расчёта остальных токов ветвь с вольтметром можно просто убрать — это разрыв цепи. После того как потенциалы найдены, вольтметр покажет модуль разности потенциалов между точками, к которым он подключён.
+
+<svg slot="risunok" viewBox="0 0 240 160" role="img" aria-label="Идеальный амперметр заменяется сплошным проводом с равными потенциалами на концах, идеальный вольтметр — разрывом цепи с нулевым током.">
+<defs>
+<marker id="uz-eq" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+<path d="M 0 1.2 L 9.5 5 L 0 8.8 L 2.2 5 Z" fill="#4c5062" />
+</marker>
+</defs>
+<line x1="16" y1="42" x2="46" y2="42" stroke="#1b1d25" stroke-width="2" />
+<line x1="74" y1="42" x2="104" y2="42" stroke="#1b1d25" stroke-width="2" />
+<circle cx="60" cy="42" r="14" fill="#ffffff" stroke="#1b1d25" stroke-width="2" />
+<text x="60" y="48" text-anchor="middle" fill="#1b1d25" font-family="STIX Two Text, serif" font-size="18">A</text>
+<line x1="116" y1="42" x2="138" y2="42" stroke="#4c5062" stroke-width="1.6" marker-end="url(#uz-eq)" />
+<line x1="150" y1="42" x2="224" y2="42" stroke="#1b1d25" stroke-width="2" />
+<circle cx="150" cy="42" r="3" fill="#1b1d25" />
+<circle cx="224" cy="42" r="3" fill="#1b1d25" />
+<text x="187" y="29" text-anchor="middle" fill="#7145a5" font-family="STIX Two Text, serif" font-style="italic" font-size="16">φ<tspan dy="3" font-size="11">1</tspan><tspan dy="-3"> = φ</tspan><tspan dy="3" font-size="11">2</tspan></text>
+<text x="187" y="62" text-anchor="middle" fill="#4c5062" font-family="STIX Two Text, serif" font-style="italic" font-size="14">R<tspan dy="3" font-size="10">A</tspan><tspan dy="-3"> = 0</tspan></text>
+<line x1="16" y1="116" x2="46" y2="116" stroke="#1b1d25" stroke-width="2" />
+<line x1="74" y1="116" x2="104" y2="116" stroke="#1b1d25" stroke-width="2" />
+<circle cx="60" cy="116" r="14" fill="#ffffff" stroke="#1b1d25" stroke-width="2" />
+<text x="60" y="122" text-anchor="middle" fill="#1b1d25" font-family="STIX Two Text, serif" font-size="18">V</text>
+<line x1="116" y1="116" x2="138" y2="116" stroke="#4c5062" stroke-width="1.6" marker-end="url(#uz-eq)" />
+<line x1="150" y1="116" x2="174" y2="116" stroke="#1b1d25" stroke-width="2" />
+<line x1="200" y1="116" x2="224" y2="116" stroke="#1b1d25" stroke-width="2" />
+<circle cx="174" cy="116" r="3.2" fill="#ffffff" stroke="#1b1d25" stroke-width="1.8" />
+<circle cx="200" cy="116" r="3.2" fill="#ffffff" stroke="#1b1d25" stroke-width="1.8" />
+<text x="162" y="103" text-anchor="middle" fill="#7145a5" font-family="STIX Two Text, serif" font-style="italic" font-size="16">φ<tspan dy="3" font-size="11">1</tspan></text>
+<text x="212" y="103" text-anchor="middle" fill="#7145a5" font-family="STIX Two Text, serif" font-style="italic" font-size="16">φ<tspan dy="3" font-size="11">2</tspan></text>
+<text x="187" y="138" text-anchor="middle" fill="#4c5062" font-family="STIX Two Text, serif" font-style="italic" font-size="14">I<tspan dy="3" font-size="10">V</tspan><tspan dy="-3"> = 0</tspan></text>
+</svg>
+</Ryadom>
+
+Особый случай: если идеальный вольтметр подключён к двум точкам одного и того же сплошного провода, между которыми нет ни резисторов, ни источников, потенциалы этих точек равны — и вольтметр сразу покажет ноль.
+
+## Пример: три ветви между двумя шинами
+
+**Задача.** Между двумя шинами $A$ и $B$ включены три параллельные ветви. В первой ветви стоят идеальный источник $E_1 = 12\,\text{В}$ (плюсом к верхней шине) и резистор $R_1 = 2\,\text{Ом}$, во второй — идеальный источник $E_2 = 4\,\text{В}$ (тоже плюсом к верхней шине) и резистор $R_2 = 4\,\text{Ом}$, в третьей — только резистор $R_3 = 4\,\text{Ом}$. Найдите напряжение между шинами и токи во всех ветвях.
+
+<svg viewBox="0 0 540 280" width="540" height="280" role="img" aria-label="Схема из трёх параллельных ветвей между верхней шиной A с потенциалом φA и нижней шиной B с потенциалом φB = 0. В первой ветви E1 и R1, во второй E2 и R2, в третьей R3.">
+<defs>
+<marker id="uz-cur-ex" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M 0 1.2 L 9.5 5 L 0 8.8 L 2.2 5 Z" fill="#006a9e" />
+</marker>
+</defs>
+<g fill="none" stroke="#1b1d25" stroke-width="2" stroke-linecap="square">
+<path d="M 110 42 H 430 M 110 238 H 430" />
+<path d="M 110 42 V 100 M 110 114 V 150 M 110 202 V 238" />
+<path d="M 86 100 H 134" stroke-width="2.2" />
+<path d="M 98 114 H 122" stroke-width="5" stroke-linecap="butt" />
+<rect x="99" y="150" width="22" height="52" fill="#ffffff" />
+<path d="M 270 42 V 100 M 270 114 V 150 M 270 202 V 238" />
+<path d="M 246 100 H 294" stroke-width="2.2" />
+<path d="M 258 114 H 282" stroke-width="5" stroke-linecap="butt" />
+<rect x="259" y="150" width="22" height="52" fill="#ffffff" />
+<path d="M 430 42 V 114 M 430 166 V 238" />
+<rect x="419" y="114" width="22" height="52" fill="#ffffff" />
+</g>
+<g fill="#1b1d25">
+<circle cx="270" cy="42" r="3.6" />
+<circle cx="270" cy="238" r="3.6" />
+</g>
+<line x1="154" y1="86" x2="154" y2="54" stroke="#006a9e" stroke-width="2" marker-end="url(#uz-cur-ex)" />
+<line x1="314" y1="54" x2="314" y2="86" stroke="#006a9e" stroke-width="2" marker-end="url(#uz-cur-ex)" />
+<line x1="462" y1="122" x2="462" y2="158" stroke="#006a9e" stroke-width="2" marker-end="url(#uz-cur-ex)" />
+<text x="44" y="47" fill="#7145a5" font-family="STIX Two Text, serif" font-style="italic" font-size="18">A, φ<tspan dy="4" font-size="12">A</tspan></text>
+<text x="18" y="243" fill="#7145a5" font-family="STIX Two Text, serif" font-style="italic" font-size="18">B, φ<tspan dy="4" font-size="12">B</tspan><tspan dy="-4"> = 0</tspan></text>
+<text x="62" y="106" fill="#1b1d25" font-family="STIX Two Text, serif" font-style="italic" font-size="20">E<tspan dy="4" font-size="13">1</tspan></text>
+<text x="68" y="182" fill="#1b1d25" font-family="STIX Two Text, serif" font-style="italic" font-size="20">R<tspan dy="4" font-size="13">1</tspan></text>
+<text x="222" y="106" fill="#1b1d25" font-family="STIX Two Text, serif" font-style="italic" font-size="20">E<tspan dy="4" font-size="13">2</tspan></text>
+<text x="228" y="182" fill="#1b1d25" font-family="STIX Two Text, serif" font-style="italic" font-size="20">R<tspan dy="4" font-size="13">2</tspan></text>
+<text x="388" y="146" fill="#1b1d25" font-family="STIX Two Text, serif" font-style="italic" font-size="20">R<tspan dy="4" font-size="13">3</tspan></text>
+<text x="137" y="96" fill="#4c5062" font-family="STIX Two Text, serif" font-size="16">+</text>
+<text x="297" y="96" fill="#4c5062" font-family="STIX Two Text, serif" font-size="16">+</text>
+<text x="164" y="75" fill="#006a9e" font-family="STIX Two Text, serif" font-style="italic" font-size="18">I<tspan dy="4" font-size="12">1</tspan></text>
+<text x="324" y="75" fill="#006a9e" font-family="STIX Two Text, serif" font-style="italic" font-size="18">I<tspan dy="4" font-size="12">2</tspan></text>
+<text x="472" y="146" fill="#006a9e" font-family="STIX Two Text, serif" font-style="italic" font-size="18">I<tspan dy="4" font-size="12">3</tspan></text>
+</svg>
+
+**Решение.** В цепи всего два узла — верхняя шина $A$ и нижняя шина $B$. Примем потенциал нижней шины за ноль: $\varphi_B = 0$. Тогда потенциал верхней шины $\varphi_A$ и есть искомое напряжение между шинами.
+
+Выразим токи всех трёх ветвей, считая их вытекающими из узла $A$ вниз к узлу $B$. В первой ветви на пути от $A$ к $B$ мы проходим источник $E_1$ от плюса к минусу, поэтому потенциал падает на $E_1$:
+
+$$
+I_{1\downarrow} = \frac{\varphi_A - E_1 - 0}{R_1} = \frac{\varphi_A - 12}{2}.
+$$
+
+Во второй ветви точно так же:
+
+$$
+I_{2\downarrow} = \frac{\varphi_A - E_2}{R_2} = \frac{\varphi_A - 4}{4}.
+$$
+
+В третьей ветви источника нет, поэтому
+
+$$
+I_{3\downarrow} = \frac{\varphi_A}{R_3} = \frac{\varphi_A}{4}.
+$$
+
+Сумма всех токов, вытекающих из узла $A$, равна нулю:
+
+$$
+\frac{\varphi_A - 12}{2} + \frac{\varphi_A - 4}{4} + \frac{\varphi_A}{4} = 0.
+$$
+
+Умножим уравнение на $4$, чтобы избавиться от дробей:
+
+$$
+2(\varphi_A - 12) + (\varphi_A - 4) + \varphi_A = 0 \implies 4\varphi_A = 28 \implies \varphi_A = 7\,\text{В}.
+$$
+
+Теперь подставим $\varphi_A = 7\,\text{В}$ в выражения для токов:
+
+$$
+I_{1\downarrow} = \frac{7 - 12}{2} = -2{,}5\,\text{А}, \qquad I_{2\downarrow} = \frac{7 - 4}{4} = 0{,}75\,\text{А}, \qquad I_{3\downarrow} = \frac{7}{4} = 1{,}75\,\text{А}.
+$$
+
+Минус у первого тока показывает, что в первой ветви ток течёт не вниз, а вверх (от минуса к плюсу $E_1$), и равен $I_1 = 2{,}5\,\text{А}$. А во второй ветви ток течёт вниз, то есть против ЭДС $E_2$: напряжение между шинами $7\,\text{В}$ больше, чем $E_2 = 4\,\text{В}$, и более сильный источник $E_1$ гонит ток через $E_2$ в обратную сторону. Так заряжают аккумулятор. Проверим баланс в узле $A$: втекает $2{,}5\,\text{А}$, а вытекает $0{,}75 + 1{,}75 = 2{,}5\,\text{А}$ — всё сходится.
+
+**Ответ:** напряжение между шинами $7\,\text{В}$; $I_1 = 2{,}5\,\text{А}$ (вверх), $I_2 = 0{,}75\,\text{А}$ (вниз), $I_3 = 1{,}75\,\text{А}$ (вниз).
+
+## Решите сами
+
+**Задача 1. Четыре ветви и два прибора.**
+
+На рисунке дана линейная электрическая цепь постоянного тока с параметрами $E_1 = 100\,\text{В}$, $E_2 = 60\,\text{В}$, $E_3 = 200\,\text{В}$ (внутренним сопротивлением источников и контактов пренебречь), $R_1 = 10\,\text{Ом}$, $R_2 = 4\,\text{Ом}$, $R_3 = 5\,\text{Ом}$, $R_4 = 4\,\text{Ом}$.
+
+Определить показания измерительных приборов (считать идеальными) при заданных параметрах. Ответ дать в СИ по модулю, округлить до тысячных.
+
+Рассчитать при какой величине сопротивления $R_4$ ток в ветви с $E_1$ стал бы равным нулю. Ответ дать в СИ, округлить до целых.
+
+![Две горизонтальные шины и четыре вертикальные ветви между ними. В первых трёх ветвях сверху источник плюсом вверх, под ним резистор: E1 и R1, E2 и R2, E3 и R3. В четвёртой ветви только R4. Вольтметр V соединяет две точки верхней шины между второй и третьей ветвями, амперметр A стоит в нижней шине между второй и третьей ветвями.](/textbook/risunki/2526-v1-2.svg)
+
+<Source kind="official" year="2025/26" variant="1" number="2" href="https://olymp.bmstu.ru/sites/default/files/olymp2025-26/zadania/ID/Fiz/%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0%20%D0%98%D0%94%2011%20%D0%BA%D0%BB%D0%B0%D1%81%D1%81.zip"/>
+<Hints id="uzly-v1-v" items={['Посмотрите, куда подключены идеальные приборы. Вольтметр V соединён с двумя точками сплошной верхней шины, между которыми нет элементов, поэтому их потенциалы равны. А идеальный амперметр A на нижней шине ведёт себя как провод нулевого сопротивления — значит, вся нижняя шина остаётся одним общим узлом.', 'Примите потенциал нижней шины за ноль (φ_ниж = 0), а потенциал верхней шины обозначьте через U. У всех трёх источников плюс сверху.', 'Запишите баланс токов, вытекающих из верхней шины: (U − E₁)/R₁ + (U − E₂)/R₂ + (U − E₃)/R₃ + U/R₄ = 0. Из этого уравнения найдите U (должно получиться 81,25 В).', 'Через амперметр проходит сумма токов первых двух ветвей (она же по модулю равна сумме токов третьей и четвёртой ветвей). А чтобы ток в первой ветви стал равен нулю, напряжение между шинами должно сравняться с E₁ = 100 В — подставьте U = 100 В в уравнение баланса и найдите R₄.']}/>
+<Answer id="uzly-v1-v" question="Показание вольтметра V" correct={0} tolerance={0.01} unit="В" retry="Посмотрите на верхнюю шину: клеммы вольтметра соединены между собой обычным проводом без резисторов и источников. Какова разность потенциалов между ними?"/>
+<Answer id="uzly-v1-a" question="Показание амперметра A" correct={3.438} tolerance={0.01} unit="А" retry="Сначала найдите напряжение между шинами U = 81,25 В, затем вычислите токи в первой и второй ветвях с учётом их знаков и сложите их (амперметр измеряет ток между левой и правой парами ветвей)."/>
+<Answer id="uzly-v1-r4" question="Сопротивление R₄, при котором ток в ветви с E₁ равен нулю" correct={10} tolerance={0.5} unit="Ом" retry="Ток в первой ветви обращается в ноль, когда напряжение между шинами равно E₁ = 100 В. Подставьте U = 100 В в сумму токов всех четырёх ветвей и выразите R₄."/>
+
+**Задача 2. Перевёрнутый источник.**
+
+На рисунке в заданиях олимпиады у источника $E_1$ плюс сверху, но официальный ответ сходится, только если плюс снизу. Поэтому рисунок здесь исправлен под ответ.
+
+На рисунке дана линейная электрическая цепь постоянного тока с параметрами $E_1 = 100\,\text{В}$, $E_2 = 50\,\text{В}$, $E_3 = 200\,\text{В}$ (внутренним сопротивлением источников и контактов пренебречь), $R_1 = 10\,\text{Ом}$, $R_2 = 25\,\text{Ом}$, $R_3 = 16\,\text{Ом}$, $R_4 = 10\,\text{Ом}$.
+
+Определить показания измерительных приборов (считать идеальными) при заданных параметрах. Ответ дать в СИ по модулю, округлить до тысячных.
+
+Рассчитать при какой величине сопротивления $R_3$ ток в ветви с $R_4$ стал бы равным нулю. Ответ дать в СИ, округлить до целых.
+
+![Та же схема, что в задаче 1, но источник E1 включён плюсом вниз, а E2 и E3 — плюсом вверх. Вольтметр V соединяет две точки верхней шины, амперметр A стоит в нижней шине между второй и третьей ветвями.](/textbook/risunki/2526-v2-2-ispravlen.svg)
+
+<Source kind="official" year="2025/26" variant="2" number="2" href="https://olymp.bmstu.ru/sites/default/files/olymp2025-26/zadania/ID/Fiz/%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0%20%D0%98%D0%94%2011%20%D0%BA%D0%BB%D0%B0%D1%81%D1%81.zip"/>
+<Hints id="uzly-v2-a" items={['Как и в первой задаче, положите потенциал нижней шины равным нулю, а верхней — равным U. Обратите внимание на знак в первой ветви: у E₁ плюс снизу, поэтому при движении сверху вниз потенциал растёт на E₁, и ток вниз равен (U + E₁)/R₁.', 'Запишите баланс токов в верхней шине: (U + E₁)/R₁ + (U − E₂)/R₂ + (U − E₃)/R₃ + U/R₄ = 0. Найдите U, а затем сумму токов первой и второй ветвей — это и будет показание амперметра.', 'Ток в четвёртой ветви (где стоит только резистор R₄) равен нулю тогда и только тогда, когда U = 0. Подставьте U = 0 в уравнение баланса и найдите R₃.']}/>
+<Answer id="uzly-v2-a" question="Показание амперметра A" correct={10.083} tolerance={0.01} unit="А" retry="Проверьте знак перед E₁: поскольку плюс у E₁ снизу, в уравнении для верхней шины стоит (U + E₁)/R₁. Напряжение между шинами должно получиться около 14,876 В."/>
+<Answer id="uzly-v2-v" question="Показание вольтметра V" correct={0} tolerance={0.01} unit="В" retry="Клеммы вольтметра соединены проводом верхней шины, на котором нет ни резисторов, ни источников."/>
+<Answer id="uzly-v2-r3" question="Сопротивление R₃, при котором ток в ветви с R₄ равен нулю" correct={25} tolerance={0.5} unit="Ом" retry="Чтобы через R₄ не шёл ток, разность потенциалов между шинами должна стать равной нулю: U = 0. Тогда E₁/R₁ − E₂/R₂ − E₃/R₃ = 0."/>
+
+**Задача 3. Мост между шинами.**
+
+Между двумя шинами с разностью потенциалов $12\,\text{В}$ включены две ветви. В левой ветви от верхней шины к нижней стоят резисторы $2$ и $6\,\text{Ом}$, в правой — $6$ и $2\,\text{Ом}$. Средние точки ветвей соединены резистором $4\,\text{Ом}$. Найдите силу тока в нём. Ответ округлите до тысячных.
+
+<svg viewBox="0 0 520 290" width="520" height="290" role="img" aria-label="Схема моста между двумя шинами с напряжением 12 В: в левой ветви сверху резистор 2 Ом и снизу 6 Ом, в правой — сверху 6 Ом и снизу 2 Ом, между средними точками ветвей включён резистор 4 Ом.">
+<g fill="none" stroke="#1b1d25" stroke-width="2" stroke-linecap="square">
+<path d="M 96 40 H 380 M 96 250 H 380" />
+<path d="M 190 40 V 66 M 190 118 V 172 M 190 224 V 250" />
+<rect x="179" y="66" width="22" height="52" fill="#ffffff" />
+<rect x="179" y="172" width="22" height="52" fill="#ffffff" />
+<path d="M 380 40 V 66 M 380 118 V 172 M 380 224 V 250" />
+<rect x="369" y="66" width="22" height="52" fill="#ffffff" />
+<rect x="369" y="172" width="22" height="52" fill="#ffffff" />
+<path d="M 190 145 H 259 M 311 145 H 380" />
+<rect x="259" y="134" width="52" height="22" fill="#ffffff" />
+</g>
+<g fill="#ffffff" stroke="#1b1d25" stroke-width="2">
+<circle cx="96" cy="40" r="4.5" />
+<circle cx="96" cy="250" r="4.5" />
+</g>
+<g fill="#1b1d25">
+<circle cx="190" cy="40" r="3.6" />
+<circle cx="190" cy="145" r="3.6" />
+<circle cx="190" cy="250" r="3.6" />
+<circle cx="380" cy="145" r="3.6" />
+</g>
+<line x1="96" y1="62" x2="96" y2="122" stroke="#4c5062" stroke-width="1.2" stroke-dasharray="4 4" />
+<line x1="96" y1="168" x2="96" y2="228" stroke="#4c5062" stroke-width="1.2" stroke-dasharray="4 4" />
+<text x="96" y="152" text-anchor="middle" fill="#1b1d25" font-family="STIX Two Text, serif" font-size="20">12 В</text>
+<text x="122" y="98" fill="#1b1d25" font-family="STIX Two Text, serif" font-size="19">2 Ом</text>
+<text x="122" y="204" fill="#1b1d25" font-family="STIX Two Text, serif" font-size="19">6 Ом</text>
+<text x="404" y="98" fill="#1b1d25" font-family="STIX Two Text, serif" font-size="19">6 Ом</text>
+<text x="404" y="204" fill="#1b1d25" font-family="STIX Two Text, serif" font-size="19">2 Ом</text>
+<text x="285" y="124" text-anchor="middle" fill="#1b1d25" font-family="STIX Two Text, serif" font-size="19">4 Ом</text>
+</svg>
+
+<Source kind="author"/>
+<Answer id="uzly-most" question="Сила тока в среднем резисторе (4 Ом)" correct={0.857} tolerance={0.01} unit="А" retry="Положите потенциал нижней шины равным 0 В, а верхней — 12 В. Обозначьте потенциалы средних точек двух ветвей и запишите баланс токов для каждого из этих двух узлов."/>
+
+## Что запомнить
+
+Чтобы быстро рассчитать разветвлённую цепь с несколькими источниками, примите потенциал одного из узлов за ноль, выразите ток каждой ветви через потенциалы её концов и ЭДС и приравняйте к нулю сумму токов в каждом оставшемся узле. Идеальный амперметр при этом заменяйте проводом (он объединяет точки в один узел), а идеальный вольтметр — разрывом (он не влияет на токи). Если ток получился отрицательным, вы не ошиблись — он просто течёт в сторону, противоположную выбранной.
