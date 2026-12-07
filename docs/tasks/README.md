@@ -28,5 +28,5 @@
 | 10 | [Поиск образцов: интерактивные сайты из любых областей](10-poisk-obrazcov.md) | ChatGPT и Gemini (поиск) | выполнена; [ответ ChatGPT](10-otvet-chatgpt.md), [ответ Gemini](10-otvet-gemini.md), отбор — в [референсах](../references.md#отбор-образцов-задача-10) |
 | 11 | [Сквозная сцена в развороте](11-chatgpt-skvoznaya-scena.md) | ChatGPT (Astra, High, код) | выполнена; интерактива вышло слишком много, дальше — сначала текст |
 | 12 | [Демо-разворот как глава учебника](12-chatgpt-glava-otryv.md) | ChatGPT не сдал; сделал Gemini ([вариант для Gemini](12-chatgpt-glava-otryv.md#вариант-для-gemini-2026-12-07-gemini-подменяет-astra)), Claude поправил язык и вёрстку формул | выполнена |
-| 13 | [Глава «Потенциалы узлов»](13-gemini-glava-potencialy-uzlov.md) | Gemini (файлом через владельца) | выдана |
+| 13 | [Глава «Потенциалы узлов»](13-gemini-glava-potencialy-uzlov.md) | Gemini (файлом через владельца) | принята: Claude вернул потерянные рисунки задач, поправил язык и вёрстку |
 | 14 | [Слепая проверка ошибок 2023–26](14-gemini-chatgpt-slepaya-proverka.md), [условия](14-usloviya-2023-26.md) | ChatGPT (все 30) и Gemini (2023/24), самые сильные режимы | выдана |

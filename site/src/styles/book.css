@@ -114,6 +114,8 @@ progress::-moz-progress-bar { border-radius: inherit; background: var(--fill); }
 .contents a:hover { color: var(--accent); text-decoration: underline; }
 .spread-body { --reading: 880px; padding-block: 24px 60px; }
 .spread-body > :where(p, h2, .guess, .step, .criteria, .answer, .hints) { max-width: var(--reading); margin-inline: auto; }
+.spread-body > svg[width] { display: block; max-width: 100%; height: auto; margin: 1.5rem auto; }
+.spread-body > p > img { display: block; max-width: min(100%, 600px); height: auto; margin: 1.5rem auto; }
 .spread-body > p { font-size: 1.075rem; }
 .spread-body > .intro { margin-block: 2px 22px; }
 .spread-body > h2 { scroll-margin-top: 24px; margin-block: 46px 12px; }
