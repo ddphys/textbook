@@ -1,0 +1,111 @@
+---
+// Абзац текста и рядом небольшая иллюстрация справа.
+// Иллюстрация передаётся в слот risunok (обычно inline SVG с атрибутом slot="risunok").
+// knopka — показать кнопку «Показать»: она запускает SMIL-анимации рисунка
+// (animate, animateMotion, animateTransform, set с begin="indefinite").
+// storona — где рисунок: "sprava" (по умолчанию) или "sleva".
+interface Props {
+  podpis?: string;
+  knopka?: boolean;
+  storona?: 'sprava' | 'sleva';
+}
+
+const { podpis, knopka = false, storona = 'sprava' } = Astro.props;
+---
+<div class:list={['ryadom', { 'ryadom-sleva': storona === 'sleva' }]}>
+  <div class="ryadom-tekst"><slot /></div>
+  <figure class="ryadom-risunok" data-ryadom>
+    <slot name="risunok" />
+    {(podpis || knopka) && (
+      <figcaption>
+        {knopka && <button type="button" class="ryadom-knopka" data-ryadom-knopka>Показать</button>}
+        {podpis && <span>{podpis}</span>}
+      </figcaption>
+    )}
+  </figure>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-ryadom-knopka]').forEach((knopka) => {
+    knopka.addEventListener('click', () => {
+      const risunok = knopka.closest('[data-ryadom]');
+      risunok
+        ?.querySelectorAll<SVGAnimationElement>('animate, animateMotion, animateTransform, set')
+        .forEach((anim) => anim.beginElement());
+      knopka.textContent = 'Ещё раз';
+    });
+  });
+</script>
+
+<style>
+  .ryadom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    gap: 1.75rem;
+    align-items: center;
+    max-width: var(--reading);
+    margin: 1.5rem auto;
+  }
+
+  .ryadom-sleva {
+    grid-template-columns: 16rem minmax(0, 1fr);
+  }
+
+  .ryadom-sleva .ryadom-risunok {
+    order: -1;
+  }
+
+  .ryadom-tekst > :global(:first-child) {
+    margin-top: 0;
+  }
+
+  .ryadom-tekst > :global(:last-child) {
+    margin-bottom: 0;
+  }
+
+  .ryadom-risunok {
+    margin: 0;
+    display: grid;
+    gap: 0.5rem;
+    justify-items: center;
+  }
+
+  .ryadom-risunok :global(svg) {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .ryadom-risunok figcaption {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-size: 0.875rem;
+    color: var(--secondary);
+    text-align: center;
+  }
+
+  .ryadom-knopka {
+    font: inherit;
+    font-weight: 600;
+    color: var(--accent);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.3rem 0.9rem;
+    cursor: pointer;
+  }
+
+  .ryadom-knopka:hover {
+    border-color: var(--accent);
+  }
+
+  @media (max-width: 720px) {
+    .ryadom,
+    .ryadom-sleva {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

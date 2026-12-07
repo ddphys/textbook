@@ -8,6 +8,7 @@ order: 1
 import Answer from '../../components/Answer.astro';
 import Hints from '../../components/Hints.astro';
 import Source from '../../components/Source.astro';
+import Ryadom from '../../components/Ryadom.astro';
 
 Если быстро переехать небольшой горбатый мост или крутой пригорок, вы наверняка замечали знакомое чувство: на самой вершине машину слегка подбрасывает, а в животе на мгновение «ёкает». Пассажиров будто приподнимает над сиденьем, и машина на долю секунды становится легче. Если же ехать ещё быстрее, колёса и вовсе могут оторваться от дороги, и дальше машина пролетит немного по воздуху.
 
@@ -51,7 +52,32 @@ import Source from '../../components/Source.astro';
 <text x="330" y="299" fill="#1b1d25" font-family="STIX Two Text, serif" font-style="italic" font-size="18">O</text>
 </svg>
 
+<Ryadom podpis="Скорость поворачивает" knopka>
+
 Теперь посмотрим на ускорение. Даже если стрелка спидометра неподвижна, вектор скорости поворачивает: в самой вершине он направлен горизонтально, а чуть дальше дорога уходит под уклон, и скорость наклоняется вниз. Значит, у автомобиля есть центростремительное ускорение, направленное к центру дуги $O$, то есть вертикально вниз:
+
+<svg slot="risunok" viewBox="20 28 240 136" role="img" aria-label="Машина проходит выпуклый мост; стрелка скорости поворачивает: на подъёме она направлена вверх вправо, на вершине горизонтально, на спуске вниз вправо.">
+<defs>
+<marker id="ry-vel" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+<path d="M 0 1.2 L 9.5 5 L 0 8.8 L 2.2 5 Z" fill="#006a9e" />
+</marker>
+<marker id="ry-vel-bl" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+<path d="M 0 1.2 L 9.5 5 L 0 8.8 L 2.2 5 Z" fill="#8dbad3" />
+</marker>
+</defs>
+<path d="M 43.4 120 A 100 100 0 0 1 216.6 120" fill="none" stroke="#1b1d25" stroke-width="2.2" stroke-linecap="round" />
+<line x1="43.4" y1="120" x2="63.4" y2="85.4" stroke="#8dbad3" stroke-width="2.2" marker-end="url(#ry-vel-bl)" />
+<line x1="130" y1="70" x2="170" y2="70" stroke="#8dbad3" stroke-width="2.2" marker-end="url(#ry-vel-bl)" />
+<line x1="216.6" y1="120" x2="236.6" y2="154.6" stroke="#8dbad3" stroke-width="2.2" marker-end="url(#ry-vel-bl)" />
+<g visibility="hidden">
+<set attributeName="visibility" to="visible" begin="indefinite" fill="freeze" />
+<animateMotion dur="3s" begin="indefinite" fill="freeze" rotate="auto" path="M 43.4 120 A 100 100 0 0 1 216.6 120" />
+<rect x="-13" y="-13" width="26" height="10" rx="3" fill="#f7f8fa" stroke="#1b1d25" stroke-width="1.6" />
+<line x1="0" y1="-8" x2="44" y2="-8" stroke="#006a9e" stroke-width="2.4" marker-end="url(#ry-vel)" />
+<text x="36" y="-17" fill="#006a9e" font-family="STIX Two Text, serif" font-style="italic" font-size="17">v</text>
+</g>
+</svg>
+</Ryadom>
 
 $$
 a_n = \frac{v^2}{R}.
