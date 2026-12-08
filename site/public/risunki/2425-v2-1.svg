@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 440" role="img" aria-label="Рисунок к задаче 2425-v2-1: вертикальная штанга на основании, на её верхнем конце блок; нить слева держит груз m1, справа привязана к пластине m2, сквозь отверстие в которой проходит штанга; m2 выше m1.">
+<title>Рисунок к задаче 2425-v2-1: вертикальная штанга на основании, на её верхнем конце блок; нить слева держит груз m1, справа привязана к пластине m2, сквозь отверстие в которой проходит штанга; m2 выше m1.</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<line x1="20" y1="420" x2="280" y2="420" stroke="#1b1d25" stroke-width="2" stroke-linecap="round"/>
+<path d="M 30 420 L 20 430 M 46 420 L 36 430 M 62 420 L 52 430 M 78 420 L 68 430 M 94 420 L 84 430 M 110 420 L 100 430 M 126 420 L 116 430 M 142 420 L 132 430 M 158 420 L 148 430 M 174 420 L 164 430 M 190 420 L 180 430 M 206 420 L 196 430 M 222 420 L 212 430 M 238 420 L 228 430 M 254 420 L 244 430 M 270 420 L 260 430 M 286 420 L 276 430" fill="none" stroke="#1b1d25" stroke-width="1.2"/>
+<rect x="112" y="60" width="12" height="360" fill="#fff" stroke="#1b1d25" stroke-width="1.6"/>
+<circle cx="118" cy="60" r="46" fill="#fff" stroke="#1b1d25" stroke-width="2"/>
+<circle cx="118" cy="60" r="7" fill="#fff" stroke="#1b1d25" stroke-width="1.6"/>
+<circle cx="118" cy="60" r="2.4" fill="#1b1d25"/>
+<line x1="72" y1="60" x2="72" y2="270" stroke="#1b1d25" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="164" y1="60" x2="164" y2="172" stroke="#1b1d25" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="80" y="172" width="28" height="54" fill="#fff" stroke="#1b1d25" stroke-width="2"/>
+<path d="M 80 184 L 92 172 M 80 196 L 104 172 M 80 208 L 108 180 M 80 220 L 108 192 M 86 226 L 108 204 M 98 226 L 108 216" fill="none" stroke="#1b1d25" stroke-width="1.1"/>
+<rect x="128" y="172" width="112" height="54" fill="#fff" stroke="#1b1d25" stroke-width="2"/>
+<path d="M 128 184 L 140 172 M 128 196 L 152 172 M 128 208 L 164 172 M 128 220 L 176 172 M 134 226 L 188 172 M 146 226 L 200 172 M 158 226 L 212 172 M 170 226 L 224 172 M 182 226 L 236 172 M 194 226 L 240 180 M 206 226 L 240 192 M 218 226 L 240 204 M 230 226 L 240 216" fill="none" stroke="#1b1d25" stroke-width="1.1"/>
+<rect x="44" y="270" width="56" height="56" fill="#fff" stroke="#1b1d25" stroke-width="2"/>
+<text x="150" y="256" font-family="STIX Two Text, Times New Roman, serif" font-size="24" fill="#1b1d25" text-anchor="start" font-style="italic">m<tspan font-size="15.6" dy="6">2</tspan></text>
+<text x="52" y="360" font-family="STIX Two Text, Times New Roman, serif" font-size="24" fill="#1b1d25" text-anchor="start" font-style="italic">m<tspan font-size="15.6" dy="6">1</tspan></text>
+</svg>
