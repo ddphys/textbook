@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" role="img" aria-label="Рисунок к задаче 2425-v1-1: неподвижный блок подвешен к потолку; нить слева привязана к широкой пластине m1, справа проходит сквозь отверстие у правого края пластины и держит груз m2 ниже пластины.">
+<title>Рисунок к задаче 2425-v1-1: неподвижный блок подвешен к потолку; нить слева привязана к широкой пластине m1, справа проходит сквозь отверстие у правого края пластины и держит груз m2 ниже пластины.</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<line x1="213" y1="95" x2="213" y2="340" stroke="#1b1d25" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="95" y1="30" x2="255" y2="30" stroke="#1b1d25" stroke-width="2" stroke-linecap="round"/>
+<path d="M 104 30 L 95 21 M 116 30 L 107 21 M 128 30 L 119 21 M 140 30 L 131 21 M 152 30 L 143 21 M 164 30 L 155 21 M 176 30 L 167 21 M 188 30 L 179 21 M 200 30 L 191 21 M 212 30 L 203 21 M 224 30 L 215 21 M 236 30 L 227 21 M 248 30 L 239 21 M 260 30 L 251 21" fill="none" stroke="#1b1d25" stroke-width="1.2"/>
+<line x1="175" y1="30" x2="175" y2="95" stroke="#1b1d25" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="175" cy="95" r="38" fill="#fff" stroke="#1b1d25" stroke-width="2"/>
+<circle cx="175" cy="95" r="7" fill="#fff" stroke="#1b1d25" stroke-width="1.6"/>
+<circle cx="175" cy="95" r="2.4" fill="#1b1d25"/>
+<line x1="137" y1="95" x2="137" y2="250" stroke="#1b1d25" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="40" y="250" width="205" height="34" fill="#fff" stroke="#1b1d25" stroke-width="2"/>
+<path d="M 40 262 L 52 250 M 40 274 L 64 250 M 42 284 L 76 250 M 54 284 L 88 250 M 66 284 L 100 250 M 78 284 L 112 250 M 90 284 L 124 250 M 102 284 L 136 250 M 114 284 L 148 250 M 126 284 L 160 250 M 138 284 L 172 250 M 150 284 L 184 250 M 162 284 L 196 250 M 174 284 L 208 250 M 186 284 L 220 250 M 198 284 L 232 250 M 210 284 L 244 250 M 222 284 L 245 261 M 234 284 L 245 273" fill="none" stroke="#1b1d25" stroke-width="1.1"/>
+<rect x="207" y="250" width="12" height="34" fill="#fff" stroke="#1b1d25" stroke-width="1.4"/>
+<line x1="213" y1="250" x2="213" y2="284" stroke="#1b1d25" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="187" y="340" width="54" height="54" fill="#fff" stroke="#1b1d25" stroke-width="2"/>
+<text x="52" y="316" font-family="STIX Two Text, Times New Roman, serif" font-size="24" fill="#1b1d25" text-anchor="start" font-style="italic">m<tspan font-size="15.6" dy="6">1</tspan></text>
+<text x="252" y="380" font-family="STIX Two Text, Times New Roman, serif" font-size="24" fill="#1b1d25" text-anchor="start" font-style="italic">m<tspan font-size="15.6" dy="6">2</tspan></text>
+</svg>

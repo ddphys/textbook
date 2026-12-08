@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 380" role="img" aria-label="Схема к задаче 2324-v2-1: в левом верхнем углу амперметр A, слева резистор R и источник ℰ1, сверху резистор R с вольтметром V параллельно, справа резистор R, снизу источник ℰ2; диагональная ветвь с разомкнутым ключом K из нижнего левого угла в правую сторону над резистором.">
+<title>Схема к задаче 2324-v2-1: в левом верхнем углу амперметр A, слева резистор R и источник ℰ1, сверху резистор R с вольтметром V параллельно, справа резистор R, снизу источник ℰ2; диагональная ветвь с разомкнутым ключом K из нижнего левого угла в правую сторону над резистором.</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<path d="M 70 330 L 70 45 L 340 45 L 340 330 L 70 330" fill="none" stroke="#1b1d25" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M 145 45 L 145 130 L 340 130" fill="none" stroke="#1b1d25" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M 70 330 L 186.1 244" fill="none" stroke="#1b1d25" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M 223.9 216 L 340 130" fill="none" stroke="#1b1d25" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"/>
+<line x1="186.1" y1="244" x2="207.084" y2="195.673" stroke="#1b1d25" stroke-width="2" stroke-linecap="round"/>
+<circle cx="102" cy="45" r="19" fill="#fff" stroke="#1b1d25" stroke-width="2"/>
+<text x="102" y="53" font-family="STIX Two Text, Times New Roman, serif" font-size="25" fill="#1b1d25" text-anchor="middle">A</text>
+<rect x="215" y="35" width="50" height="20" fill="#fff" stroke="#1b1d25" stroke-width="2"/>
+<circle cx="205" cy="130" r="19" fill="#fff" stroke="#1b1d25" stroke-width="2"/>
+<text x="205" y="138" font-family="STIX Two Text, Times New Roman, serif" font-size="25" fill="#1b1d25" text-anchor="middle">V</text>
+<rect x="60" y="95" width="20" height="50" fill="#fff" stroke="#1b1d25" stroke-width="2"/>
+<rect x="50" y="210" width="40" height="10" fill="#fff"/>
+<line x1="52" y1="220" x2="88" y2="220" stroke="#1b1d25" stroke-width="2"/>
+<line x1="61" y1="210" x2="79" y2="210" stroke="#1b1d25" stroke-width="5"/>
+<rect x="330" y="210" width="20" height="50" fill="#fff" stroke="#1b1d25" stroke-width="2"/>
+<rect x="210" y="310" width="10" height="40" fill="#fff"/>
+<line x1="210" y1="312" x2="210" y2="348" stroke="#1b1d25" stroke-width="2"/>
+<line x1="220" y1="321" x2="220" y2="339" stroke="#1b1d25" stroke-width="5"/>
+<circle cx="145" cy="45" r="3.4" fill="#1b1d25"/>
+<circle cx="340" cy="130" r="3.4" fill="#1b1d25"/>
+<circle cx="70" cy="330" r="3.4" fill="#1b1d25"/>
+<text x="20" y="130" font-family="STIX Two Text, Times New Roman, serif" font-size="28" fill="#1b1d25" text-anchor="start" font-style="italic">R</text>
+<text x="16" y="214" font-family="STIX Two Text, Times New Roman, serif" font-size="30" fill="#1b1d25" text-anchor="start" font-style="italic">ℰ<tspan font-size="19.5" dy="7.5">1</tspan></text>
+<text x="228" y="86" font-family="STIX Two Text, Times New Roman, serif" font-size="28" fill="#1b1d25" text-anchor="start" font-style="italic">R</text>
+<text x="150" y="230" font-family="STIX Two Text, Times New Roman, serif" font-size="28" fill="#1b1d25" text-anchor="start" font-style="italic">K</text>
+<text x="292" y="246" font-family="STIX Two Text, Times New Roman, serif" font-size="28" fill="#1b1d25" text-anchor="start" font-style="italic">R</text>
+<text x="222" y="372" font-family="STIX Two Text, Times New Roman, serif" font-size="30" fill="#1b1d25" text-anchor="start" font-style="italic">ℰ<tspan font-size="19.5" dy="7.5">2</tspan></text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 400" role="img" aria-label="Схема холостого хода из решения 2324-v2-2: R2 и источник E параллельно, R1 в нижнем проводе, вольтметр V справа; токи I2 влево, I1 вправо, I0 вверх. Как в оригинале, между выводами вольтметра нарисована вертикальная линия.">
+<title>Схема холостого хода из решения 2324-v2-2: R2 и источник E параллельно, R1 в нижнем проводе, вольтметр V справа; токи I2 влево, I1 вправо, I0 вверх. Как в оригинале, между выводами вольтметра нарисована вертикальная линия.</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<path d="M 70 80 L 525 80" fill="none" stroke="#1b1d25" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M 70 355 L 525 355" fill="none" stroke="#1b1d25" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M 70 80 L 70 355" fill="none" stroke="#1b1d25" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M 180 80 L 180 355" fill="none" stroke="#1b1d25" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M 340 80 L 340 355" fill="none" stroke="#1b1d25" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M 525 80 L 525 355" fill="none" stroke="#1b1d25" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"/>
+<rect x="56" y="160" width="28" height="110" fill="#fff" stroke="#1b1d25" stroke-width="2"/>
+<circle cx="180" cy="210" r="26" fill="#fff" stroke="#1b1d25" stroke-width="2"/>
+<line x1="180.0" y1="236.0" x2="180.0" y2="194.2" stroke="#1b1d25" stroke-width="2"/>
+<path d="M 180 187 L 176.6 196.0 L 183.4 196.0 Z" fill="#1b1d25"/>
+<text x="194" y="164" font-family="STIX Two Text, Times New Roman, serif" font-size="28" fill="#1b1d25" text-anchor="start" font-style="italic" font-weight="700">+E</text>
+<text x="190" y="268" font-family="STIX Two Text, Times New Roman, serif" font-size="22" fill="#1b1d25" text-anchor="start">–</text>
+<rect x="215" y="341" width="110" height="28" fill="#fff" stroke="#1b1d25" stroke-width="2"/>
+<circle cx="180" cy="80" r="3.4" fill="#1b1d25"/>
+<circle cx="180" cy="355" r="3.4" fill="#1b1d25"/>
+<text x="84" y="140" font-family="STIX Two Text, Times New Roman, serif" font-size="28" fill="#1b1d25" text-anchor="start" font-style="italic" font-weight="700">R2</text>
+<text x="245" y="335" font-family="STIX Two Text, Times New Roman, serif" font-size="28" fill="#1b1d25" text-anchor="start" font-style="italic" font-weight="700">R1</text>
+<circle cx="525" cy="215" r="18" fill="#fff" stroke="#1b1d25" stroke-width="2"/>
+<text x="525" y="223" font-family="STIX Two Text, Times New Roman, serif" font-size="25" fill="#1b1d25" text-anchor="middle">V</text>
+<line x1="105.0" y1="45.0" x2="63.0" y2="45.0" stroke="#1b1d25" stroke-width="2"/>
+<path d="M 55 45 L 65.0 48.8 L 65.0 41.2 Z" fill="#1b1d25"/>
+<text x="66" y="35" font-family="STIX Two Text, Times New Roman, serif" font-size="26" fill="#1b1d25" text-anchor="start" font-style="italic" font-weight="700">I<tspan font-size="16.9" dy="6.5">2</tspan></text>
+<line x1="230.0" y1="45.0" x2="277.0" y2="45.0" stroke="#1b1d25" stroke-width="2"/>
+<path d="M 285 45 L 275.0 41.2 L 275.0 48.8 Z" fill="#1b1d25"/>
+<text x="250" y="35" font-family="STIX Two Text, Times New Roman, serif" font-size="26" fill="#1b1d25" text-anchor="start" font-style="italic" font-weight="700">I<tspan font-size="16.9" dy="6.5">1</tspan></text>
+<line x1="225.0" y1="240.0" x2="225.0" y2="208.0" stroke="#1b1d25" stroke-width="2"/>
+<path d="M 225 200 L 221.2 210.0 L 228.8 210.0 Z" fill="#1b1d25"/>
+<text x="232" y="232" font-family="STIX Two Text, Times New Roman, serif" font-size="26" fill="#1b1d25" text-anchor="start" font-style="italic" font-weight="700">I<tspan font-size="16.9" dy="6.5">0</tspan></text>
+</svg>

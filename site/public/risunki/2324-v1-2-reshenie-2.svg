@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" role="img" aria-label="Схема и график из решения 2324-v1-2: источник заменён проводом, резисторы 1, 2, 3 включены между двумя выводами справа; на ВАХ красная нагрузочная прямая от (0; 20) до (2; 0), зелёная точка O при (1; 10).">
+<title>Схема и график из решения 2324-v1-2: источник заменён проводом, резисторы 1, 2, 3 включены между двумя выводами справа; на ВАХ красная нагрузочная прямая от (0; 20) до (2; 0), зелёная точка O при (1; 10).</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<path d="M 60 97 L 60 380 L 270 380" fill="none" stroke="#1b1d25" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M 60 97 L 270 97 L 270 380" fill="none" stroke="#1b1d25" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M 60 200 L 270 200" fill="none" stroke="#1b1d25" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M 270 97 L 380 97" fill="none" stroke="#1b1d25" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"/>
+<path d="M 270 380 L 380 380" fill="none" stroke="#1b1d25" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"/>
+<circle cx="380" cy="97" r="4" fill="#fff" stroke="#1b1d25" stroke-width="1.6"/>
+<circle cx="380" cy="380" r="4" fill="#fff" stroke="#1b1d25" stroke-width="1.6"/>
+<rect x="120" y="84" width="90" height="26" fill="#fff" stroke="#1b1d25" stroke-width="2"/>
+<rect x="120" y="187" width="90" height="26" fill="#fff" stroke="#1b1d25" stroke-width="2"/>
+<rect x="257" y="245" width="26" height="90" fill="#fff" stroke="#1b1d25" stroke-width="2"/>
+<circle cx="60" cy="200" r="3.4" fill="#1b1d25"/>
+<circle cx="270" cy="97" r="3.4" fill="#1b1d25"/>
+<circle cx="270" cy="200" r="3.4" fill="#1b1d25"/>
+<circle cx="270" cy="380" r="3.4" fill="#1b1d25"/>
+<text x="155" y="80" font-family="STIX Two Text, Times New Roman, serif" font-size="28" fill="#1b1d25" text-anchor="start" font-style="italic" font-weight="700">R</text>
+<text x="155" y="180" font-family="STIX Two Text, Times New Roman, serif" font-size="28" fill="#1b1d25" text-anchor="start" font-style="italic" font-weight="700">R</text>
+<text x="218" y="285" font-family="STIX Two Text, Times New Roman, serif" font-size="28" fill="#1b1d25" text-anchor="start" font-style="italic" font-weight="700">R</text>
+<text x="165" y="103" font-family="STIX Two Text, Times New Roman, serif" font-size="16" fill="#c8102e" text-anchor="middle" font-style="italic">1</text>
+<text x="165" y="206" font-family="STIX Two Text, Times New Roman, serif" font-size="16" fill="#c8102e" text-anchor="middle" font-style="italic">2</text>
+<text x="270" y="296" font-family="STIX Two Text, Times New Roman, serif" font-size="16" fill="#c8102e" text-anchor="middle" font-style="italic">3</text>
+<path d="M 560 380 V 120 M 625 380 V 120 M 690 380 V 120 M 755 380 V 120 M 820 380 V 120 M 560 380 H 820 M 560 315 H 820 M 560 250 H 820 M 560 185 H 820 M 560 120 H 820" fill="none" stroke="#1b1d25" stroke-width="1.6"/>
+<text x="560" y="412" font-family="STIX Two Text, Times New Roman, serif" font-size="26" fill="#1b1d25" text-anchor="middle" font-style="italic" font-weight="700">0</text>
+<text x="625" y="412" font-family="STIX Two Text, Times New Roman, serif" font-size="26" fill="#1b1d25" text-anchor="middle" font-style="italic" font-weight="700">0,5</text>
+<text x="690" y="412" font-family="STIX Two Text, Times New Roman, serif" font-size="26" fill="#1b1d25" text-anchor="middle" font-style="italic" font-weight="700">1</text>
+<text x="755" y="412" font-family="STIX Two Text, Times New Roman, serif" font-size="26" fill="#1b1d25" text-anchor="middle" font-style="italic" font-weight="700">1,5</text>
+<text x="550" y="389" font-family="STIX Two Text, Times New Roman, serif" font-size="26" fill="#1b1d25" text-anchor="end" font-style="italic" font-weight="700">0</text>
+<text x="550" y="324" font-family="STIX Two Text, Times New Roman, serif" font-size="26" fill="#1b1d25" text-anchor="end" font-style="italic" font-weight="700">5</text>
+<text x="550" y="259" font-family="STIX Two Text, Times New Roman, serif" font-size="26" fill="#1b1d25" text-anchor="end" font-style="italic" font-weight="700">10</text>
+<text x="550" y="194" font-family="STIX Two Text, Times New Roman, serif" font-size="26" fill="#1b1d25" text-anchor="end" font-style="italic" font-weight="700">15</text>
+<text x="826" y="412" font-family="STIX Two Text, Times New Roman, serif" font-size="26" fill="#1b1d25" text-anchor="start" font-style="italic" font-weight="700">I,A</text>
+<text x="550" y="129" font-family="STIX Two Text, Times New Roman, serif" font-size="26" fill="#1b1d25" text-anchor="end" font-style="italic" font-weight="700">U,B</text>
+<path d="M 560.0 380.0 C 564.3 371.8 576.2 344.9 586.0 330.6 C 595.8 316.3 606.6 304.6 618.5 294.2 C 630.4 283.8 645.6 275.6 657.5 268.2 C 669.4 260.8 680.2 256.9 690.0 250.0 C 699.8 243.1 708.4 235.7 716.0 226.6 C 723.6 217.5 730.1 206.7 735.5 195.4 C 740.9 184.1 745.2 171.6 748.5 159.0 C 751.8 146.4 753.9 126.5 755.0 120.0" fill="none" stroke="#1b1d25" stroke-width="3.2" stroke-linejoin="round"/>
+<line x1="560" y1="120" x2="820" y2="380" stroke="#c8102e" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="560" y1="250" x2="690" y2="250" stroke="#c8102e" stroke-width="2" stroke-linecap="round" stroke-dasharray="9 6"/>
+<line x1="690" y1="250" x2="690" y2="380" stroke="#c8102e" stroke-width="2" stroke-linecap="round" stroke-dasharray="9 6"/>
+<circle cx="690" cy="250" r="5" fill="#1a8a3a"/>
+<text x="684" y="236" font-family="STIX Two Text, Times New Roman, serif" font-size="22" fill="#1a8a3a" text-anchor="start" font-style="italic">O</text>
+</svg>

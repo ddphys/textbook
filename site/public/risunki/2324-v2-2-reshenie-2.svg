@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" role="img" aria-label="График и схема из решения 2324-v2-2: на ВАХ красная нагрузочная прямая от (0; 200) до (10; 0), зелёная точка O при (2,5; 150); источник заменён проводом параллельно R2, к нижнему выводу через R1.">
+<title>График и схема из решения 2324-v2-2: на ВАХ красная нагрузочная прямая от (0; 200) до (10; 0), зелёная точка O при (2,5; 150); источник заменён проводом параллельно R2, к нижнему выводу через R1.</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<path d="M 90 380 V 80 M 165 380 V 80 M 240 380 V 80 M 315 380 V 80 M 390 380 V 80 M 90 380 H 390 M 90 305 H 390 M 90 230 H 390 M 90 155 H 390 M 90 80 H 390" fill="none" stroke="#1b1d25" stroke-width="1.6"/>
+<text x="90" y="412" font-family="STIX Two Text, Times New Roman, serif" font-size="26" fill="#1b1d25" text-anchor="middle" font-style="italic" font-weight="700">0</text>
+<text x="165" y="412" font-family="STIX Two Text, Times New Roman, serif" font-size="26" fill="#1b1d25" text-anchor="middle" font-style="italic" font-weight="700">2,5</text>
+<text x="240" y="412" font-family="STIX Two Text, Times New Roman, serif" font-size="26" fill="#1b1d25" text-anchor="middle" font-style="italic" font-weight="700">5</text>
+<text x="315" y="412" font-family="STIX Two Text, Times New Roman, serif" font-size="26" fill="#1b1d25" text-anchor="middle" font-style="italic" font-weight="700">7,5</text>
+<text x="80" y="389" font-family="STIX Two Text, Times New Roman, serif" font-size="26" fill="#1b1d25" text-anchor="end" font-style="italic" font-weight="700">0</text>
+<text x="80" y="314" font-family="STIX Two Text, Times New Roman, serif" font-size="26" fill="#1b1d25" text-anchor="end" font-style="italic" font-weight="700">50</text>
+<text x="80" y="239" font-family="STIX Two Text, Times New Roman, serif" font-size="26" fill="#1b1d25" text-anchor="end" font-style="italic" font-weight="700">100</text>
+<text x="80" y="164" font-family="STIX Two Text, Times New Roman, serif" font-size="26" fill="#1b1d25" text-anchor="end" font-style="italic" font-weight="700">150</text>
+<text x="396" y="412" font-family="STIX Two Text, Times New Roman, serif" font-size="26" fill="#1b1d25" text-anchor="start" font-style="italic" font-weight="700">I,A</text>
+<text x="80" y="89" font-family="STIX Two Text, Times New Roman, serif" font-size="26" fill="#1b1d25" text-anchor="end" font-style="italic" font-weight="700">U,B</text>
+<path d="M 90.0 380.0 C 92.5 378.0 100.5 375.5 105.0 368.0 C 109.5 360.5 113.8 353.0 117.0 335.0 C 120.2 317.0 122.0 282.0 124.5 260.0 C 127.0 238.0 128.2 218.0 132.0 203.0 C 135.8 188.0 141.5 178.0 147.0 170.0 C 152.5 162.0 154.5 160.8 165.0 155.0 C 175.5 149.2 195.0 141.0 210.0 135.5 C 225.0 130.0 237.5 127.0 255.0 122.0 C 272.5 117.0 292.5 110.8 315.0 105.5 C 337.5 100.2 377.5 93.0 390.0 90.5" fill="none" stroke="#1b1d25" stroke-width="3.2" stroke-linejoin="round"/>
+<line x1="90" y1="80" x2="390" y2="380" stroke="#c8102e" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="90" y1="155" x2="165" y2="155" stroke="#c8102e" stroke-width="2" stroke-linecap="round" stroke-dasharray="9 6"/>
+<line x1="165" y1="155" x2="165" y2="380" stroke="#c8102e" stroke-width="2" stroke-linecap="round" stroke-dasharray="9 6"/>
+<circle cx="165" cy="155" r="5" fill="#1a8a3a"/>
+<text x="159" y="141" font-family="STIX Two Text, Times New Roman, serif" font-size="22" fill="#1a8a3a" text-anchor="start" font-style="italic">O</text>
+<g transform="translate(560 0)"><path d="M 70 80 L 300 80" fill="none" stroke="#1b1d25" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"/></g>
+<g transform="translate(560 0)"><path d="M 70 355 L 300 355" fill="none" stroke="#1b1d25" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"/></g>
+<g transform="translate(560 0)"><path d="M 70 80 L 70 355" fill="none" stroke="#1b1d25" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"/></g>
+<g transform="translate(560 0)"><path d="M 180 80 L 180 355" fill="none" stroke="#1b1d25" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"/></g>
+<g transform="translate(560 0)"><path d="M 300 80 L 380 80" fill="none" stroke="#1b1d25" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"/></g>
+<g transform="translate(560 0)"><path d="M 300 355 L 380 355" fill="none" stroke="#1b1d25" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square"/></g>
+<g transform="translate(560 0)"><rect x="56" y="160" width="28" height="110" fill="#fff" stroke="#1b1d25" stroke-width="2"/></g>
+<g transform="translate(560 0)"><circle cx="380" cy="80" r="4" fill="#fff" stroke="#1b1d25" stroke-width="1.6"/></g>
+<g transform="translate(560 0)"><circle cx="380" cy="355" r="4" fill="#fff" stroke="#1b1d25" stroke-width="1.6"/></g>
+<g transform="translate(560 0)"><rect x="215" y="341" width="90" height="28" fill="#fff" stroke="#1b1d25" stroke-width="2"/></g>
+<g transform="translate(560 0)"><circle cx="180" cy="80" r="3.4" fill="#1b1d25"/></g>
+<g transform="translate(560 0)"><circle cx="180" cy="355" r="3.4" fill="#1b1d25"/></g>
+<g transform="translate(560 0)"><text x="84" y="128" font-family="STIX Two Text, Times New Roman, serif" font-size="28" fill="#1b1d25" text-anchor="start" font-style="italic" font-weight="700">R2</text></g>
+<g transform="translate(560 0)"><text x="240" y="335" font-family="STIX Two Text, Times New Roman, serif" font-size="28" fill="#1b1d25" text-anchor="start" font-style="italic" font-weight="700">R1</text></g>
+</svg>
