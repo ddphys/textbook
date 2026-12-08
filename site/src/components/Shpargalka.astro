@@ -1,0 +1,157 @@
+---
+// «Шпаргалка» — плакат в конце главы: суть приёма одним взглядом.
+// Рисунок (slot="risunok") продолжает рисунок из «О чём глава», но уже с ответом.
+// Внутри (обычный markdown) — шаги приёма и ловушки. Кнопка печатает только плакат.
+interface Props {
+  tema: string;
+}
+
+const { tema } = Astro.props;
+---
+<section class="shpargalka" data-shpargalka aria-label={`Шпаргалка: ${tema}`}>
+  <header class="shp-shapka">
+    <span class="shp-metka">Шпаргалка</span>
+    <span class="shp-tema">{tema}</span>
+    <button type="button" class="shp-pechat" data-shp-pechat>Распечатать</button>
+  </header>
+  <div class="shp-telo">
+    <figure class="shp-risunok"><slot name="risunok" /></figure>
+    <div class="shp-tekst"><slot /></div>
+  </div>
+</section>
+
+<script>
+  // Печатаем копию плаката, а всё остальное на время печати скрываем.
+  document.querySelectorAll<HTMLButtonElement>('[data-shp-pechat]').forEach((knopka) => {
+    knopka.addEventListener('click', () => {
+      const plakat = knopka.closest('[data-shpargalka]');
+      if (!plakat) return;
+      const kopiya = plakat.cloneNode(true) as HTMLElement;
+      kopiya.classList.add('shp-dlya-pechati');
+      document.body.append(kopiya);
+      document.documentElement.classList.add('shp-pechat-idet');
+      window.print();
+    });
+  });
+  window.addEventListener('afterprint', () => {
+    document.documentElement.classList.remove('shp-pechat-idet');
+    document.querySelectorAll('.shp-dlya-pechati').forEach((el) => el.remove());
+  });
+</script>
+
+<style>
+  .shpargalka {
+    max-width: var(--reading);
+    margin: 1.5rem auto 2rem;
+    border: 2px solid var(--accent);
+    border-radius: var(--radius);
+    background: #fff;
+    overflow: hidden;
+  }
+
+  .shp-shapka {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.7rem 1.25rem;
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .shp-metka {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  .shp-tema {
+    font-family: var(--display);
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .shp-pechat {
+    margin-left: auto;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: #fff;
+    border: 0;
+    border-radius: 999px;
+    padding: 0.3rem 0.9rem;
+    cursor: pointer;
+  }
+
+  .shp-telo {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .shp-risunok {
+    margin: 0;
+  }
+
+  .shp-risunok :global(svg) {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .shp-tekst :global(ol) {
+    margin: 0;
+    padding-left: 1.3rem;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .shp-tekst :global(ol > li::marker) {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .shp-tekst :global(p) {
+    margin: 0.9rem 0 0;
+    padding: 0.6rem 0.8rem;
+    background: var(--card);
+    border-radius: 10px;
+    font-size: 0.92rem;
+  }
+
+  .shp-tekst > :global(:first-child) {
+    margin-top: 0;
+  }
+
+  @media (max-width: 720px) {
+    .shp-telo {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .shpargalka:global(.shp-dlya-pechati) {
+    display: none;
+  }
+
+  @media print {
+    :global(html.shp-pechat-idet body > :not(.shp-dlya-pechati)) {
+      display: none;
+    }
+
+    .shpargalka:global(.shp-dlya-pechati) {
+      display: block;
+      max-width: none;
+      margin: 0;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    .shp-pechat {
+      display: none;
+    }
+  }
+</style>
