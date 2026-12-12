@@ -1,0 +1,24 @@
+---
+// p/p₀ = 3/(V/V₀). Экранная шкала по обеим осям одинакова.
+const curve = Array.from({length: 101}, (_,i) => {
+  const v = 1 + i / 50;
+  return `${38+70*v},${257-210/v}`;
+}).join(' ');
+const a = 70 * Math.sqrt(3);
+---
+<svg viewBox="0 0 310 300" role="img" aria-label="По горизонтали объём, по вертикали давление. 1 и 3 при объёме V₀, 2 и 4 при 3V₀. 1 и 2 при давлении p₀, 3 и 4 выше. Кривая от 2 к 3 пересекает отрезок от 4 к 1 в точке A.">
+  <g stroke="currentColor" stroke-width="2.5" fill="none">
+    <path d="M38 12V257H294 M108 187H248 M108 47H248L108 187"/>
+    <polyline points={curve}/>
+    <path stroke-width="1.5" stroke-dasharray="5 5" d="M38 187H108 M108 47V257 M248 47V257"/>
+  </g>
+  <g fill="currentColor">
+    <path d="M32 18L38 1L44 18Z M287 251L305 257L287 263Z M170 181L188 187L170 193Z M170 41L188 47L170 53Z M216 87L200 95L208 79Z M196 153L178 152L191 164Z"/>
+    {[[108,187],[248,187],[108,47],[248,47],[38+a,257-a]].map(([cx,cy]) => <circle cx={cx} cy={cy} r="4"/>)}
+    <text x="13" y="21">p</text><text x="286" y="283">V</text><text x="13" y="278">0</text>
+    <text x="5" y="193">p₀</text><text x="94" y="284">V₀</text><text x="228" y="284">3V₀</text>
+    <text x="87" y="211">1</text><text x="257" y="203">2</text><text x="89" y="39">3</text>
+    <text x="256" y="39">4</text><text x="151" y="123">A</text>
+  </g>
+</svg>
+<style>text {font: 23px Georgia, serif}</style>

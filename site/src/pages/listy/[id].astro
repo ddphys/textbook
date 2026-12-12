@@ -1,0 +1,187 @@
+---
+import SheetCircuit from '../../components/SheetCircuit.astro';
+import SheetCycle from '../../components/SheetCycle.astro';
+
+// Отдельные страницы. Не передаём в браузер варианты для следующих встреч.
+export function getStaticPaths() {
+  return Object.entries({
+    '01': 40, '17': 5, '42': 15, '31': 12, '53': 5, '64': null, '46': 15, 'proekt': 75,
+  }).map(([id, minutes]) => ({params: {id}, props: {minutes}}));
+}
+const {id} = Astro.params;
+const {minutes} = Astro.props;
+const mixed = id === '42' || id === '46';
+const project = id === 'proekt';
+const title = project ? 'Один результат для рецензента' : 'Лист ' + id;
+---
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>{title} · Физика</title>
+</head>
+<body>
+  <aside>
+    <span>Для печати на А4 · Ctrl + P</span>
+    <button hidden>Распечатать лист</button>
+  </aside>
+  <main>
+    <header>
+      <h1>{title}</h1>
+      <strong>{minutes ? minutes + ' мин' : 'Время ______ мин'}</strong>
+    </header>
+    {id === '01' && <>
+      <p>Просмотрите все задачи за 3 минуты. Затем уделите каждой по 10 минут. Покажите на рисунке, с чего начнёте. Запишите первое уравнение и объясните свой выбор. Если успеете, закончите решение в тетради. Оставьте 7 минут на проверку.</p>
+      <section class="pair">
+        <div>
+          <h2>1</h2>
+          <p>Четыре одинаковых резистора подключили к батарее с ЭДС 9 В. Внутреннее сопротивление батареи равно нулю. Что покажет идеальный вольтметр?</p>
+        </div>
+        <SheetCircuit id="01"/>
+      </section>
+      <div class="lines"></div>
+      <section>
+        <h2>2</h2>
+        <p>Брусок массой 200 г равномерно тянут по горизонтальному столу за лёгкую горизонтальную пружину. Её длина при этом 100 мм. Коэффициент трения скольжения равен 0,4. Тот же брусок подвесили на этой пружине. В положении равновесия её длина составила 115 мм.</p>
+        <p>С какой силой тянули брусок? Найдите жёсткость пружины и её длину без нагрузки. Примите <span class="value"><i>g</i> = 10 м/с²</span>.</p>
+      </section>
+      <div class="lines"></div>
+      <section class="pair gas">
+        <div>
+          <h2>3</h2>
+          <p>На рисунке показано, как менялось состояние постоянной массы идеального газа. На участках 1–2 и 3–4 давление постоянно, на участке 2–3 постоянна температура. Участок 4–1 прямолинейный.</p>
+          <p>Найдите объём и давление в точке A, если <i>V</i>₀ = 1 л, <span class="value"><i>p</i>₀ = 10⁵ Па</span>.</p>
+        </div>
+        <SheetCycle/>
+      </section>
+      <div class="lines"></div>
+      <footer>Перед проверкой отметьте знаком вопроса строку, в которой сомневаетесь.</footer>
+    </>}
+    {mixed && <>
+      <p>За 3 минуты выберите порядок задач и обозначьте неизвестные. На решение отведите 9 минут, на проверку ещё 3. Объясните первую запись в каждой задаче.</p>
+      <section>
+        <h2>1</h2>
+        <p>Груз массой 2 кг неподвижно висит на динамометре. Жёсткость пружины 5 Н/см. Чему равен вес груза? На сколько удлинилась пружина? Примите <span class="value"><i>g</i> = 10 м/с²</span>.</p>
+      </section>
+      <div class="lines"></div>
+      <section class="pair">
+        <div>
+          <h2>2</h2>
+          {id === '42' ?
+            <p>Что покажут амперметры A₁ и A₂? Их сопротивления пренебрежимо малы по сравнению с сопротивлениями резисторов. Напряжение на клеммах батареи 12 В.</p> :
+            <p>Найдите показания обоих приборов. Сопротивление <i>R</i> = 1 Ом. Приборы и источник напряжения идеальные.</p>}
+        </div>
+        <SheetCircuit id={id === '42' ? '42' : '64'}/>
+      </section>
+      <div class="lines"></div>
+      <section>
+        <h2>3</h2>
+        <p>Один моль идеального газа сжали при постоянной температуре. Объём уменьшился на 0,5 %. Как и на сколько процентов изменилось давление? Подтвердите ответ расчётом. Округлите результат до десятых долей процента.</p>
+      </section>
+      <div class="lines"></div>
+    </>}
+    {id === '17' && <>
+      <p>Начните решение. Покажите на рисунке, какие величины вам понадобятся, и объясните первую запись. Вычисления можно оставить на потом.</p>
+      <section>
+        <p>Сопротивление каждого из четырёх резисторов равно 10 Ом. Напряжение на клеммах источника 30 В. Что покажет идеальный амперметр?</p>
+        <SheetCircuit id="17"/>
+      </section>
+      <div class="lines"></div>
+    </>}
+    {id === '31' && <>
+      <p>К двум клеммам на рисунке подключили источник напряжения 12 В. Полярность указана у клемм. Что покажет идеальный амперметр? В какую сторону через него течёт ток?</p>
+      <SheetCircuit id="31"/>
+      <div class="lines"></div>
+    </>}
+    {id === '53' && <>
+      <section>
+        <h2>1</h2>
+        <p>Нарисуйте две цепи, в которых идеальный вольтметр, подключённый к концам одного и того же идеального провода, покажет одно и то же, хотя токи в проводе будут разными. Для каждого рисунка укажите ток и показание прибора. Обоснуйте ответ.</p>
+      </section>
+      <div class="lines"></div>
+      <section>
+        <h2>2</h2>
+        <p>Два идеальных провода соединены параллельно. Известен общий ток. Можно ли определить ток в каждом проводе? Объясните почему.</p>
+      </section>
+      <div class="lines"></div>
+    </>}
+    {id === '64' && <>
+      <p>Чему равны показания амперметра и вольтметра? Сопротивление <i>R</i> = 1 Ом. Приборы и источник напряжения идеальные.</p>
+      <SheetCircuit id="64"/>
+      <div class="lines"></div>
+    </>}
+    {project && <>
+      <p>Выберите один опыт, расчёт или испытание из своей работы. Приложите к листу график или таблицу с исходными данными. Если данных пока нет, запишите план опыта и дату, когда сможете его провести.</p>
+      <section><h2>10 мин · Что вы проверяете?</h2>
+        <p>Что меняете и что оставляете постоянным? Какой результат заставит вас пересмотреть вывод?</p>
+      </section>
+      <div class="lines"></div>
+      <section><h2>15 мин · С чем сравниваете?</h2>
+        <p>Укажите источник и страницу. Чем ваш опыт или конструкция отличается от известной? Что вы сделали сами и в чём вам помогли?</p>
+      </section>
+      <div class="lines"></div>
+      <section><h2>30 мин · Как получить одну точку на графике?</h2>
+        <p>Выберите точку или строку таблицы. Запишите исходные числа с единицами, условия, ход расчёта и оценку погрешности. Объясните, почему выбрали этот способ.</p>
+      </section>
+      <div class="lines"></div>
+      <section><h2>15 мин · Что видно на графике или в таблице?</h2>
+        <p>Напишите подпись. Насколько различаются результаты? Видна ли разница с учётом погрешности? Как проверить другое возможное объяснение?</p>
+      </section>
+      <div class="lines"></div>
+      <section><h2>5 мин · Где это найти в работе?</h2>
+        <p>Проставьте номера страниц. Цель ___ Метод ___ Данные ___ Источники ___<br/>Границы применимости ___ Практическая польза ___</p>
+      </section>
+      <footer>На следующей встрече дайте наставнику восстановить выбранную точку по вашему тексту. Запишите, каких сведений ему не хватило.</footer>
+    </>}
+  </main>
+  <script>
+    const button = document.querySelector('button');
+    if (button) {
+      button.hidden = false;
+      button.addEventListener('click', () => window.print());
+    }
+  </script>
+</body>
+</html>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; color: #152938; background: #edf2f5; font: 17px/1.4 Arial, sans-serif }
+  aside, main { max-width: 210mm; margin: auto }
+  aside, header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap }
+  aside { padding: 1rem; font-size: 15px }
+  button { border: 0; border-radius: 5px; background: #145181; color: white; padding: .65em 1em; font: inherit; cursor: pointer }
+  button:hover { background: #07375f }
+  main { background: white; padding: min(6vw,14mm); display: flex; flex-direction: column; min-height: 297mm }
+  header { border-bottom: 2px solid; padding-bottom: 3mm; color: #145181 }
+  h1 { font: bold 1.53em Georgia, serif; margin: 0 }
+  h2 { color: #145181; font-size: 1.09em; margin: 0 }
+  p { margin: 2mm 0 0 }
+  section, footer { margin-top: 5mm }
+  .pair { display: grid; grid-template-columns: 1fr 48%; align-items: center; gap: 4mm }
+  .gas { grid-template-columns: 1fr 31% }
+  main :global(svg) { display: block; width: 86%; margin: 8mm auto 0 }
+  .pair :global(svg) { width: 100%; margin: 0 }
+  .lines { flex: 1 0 15mm; border-bottom: 1px solid #96a8b2; margin-top: 2mm; position: relative }
+  .value { white-space: nowrap }
+  .lines::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#b1bfca 1px,transparent 1px) center bottom / 100% 8mm repeat-y;
+    print-color-adjust: exact;
+  }
+  footer { font-size: .9em }
+  @media screen and (max-width: 620px) {
+    .pair { display: block }
+    .pair :global(svg) { margin-top: 1rem; max-width: 360px }
+  }
+  @page { size: A4; margin: 14mm }
+  @media print {
+    aside { display: none }
+    body { background: white; color: black; font-size: 11.5pt; line-height: 1.32 }
+    main { padding: 0; min-height: 263mm }
+    header, h2 { color: black }
+  }
+</style>
