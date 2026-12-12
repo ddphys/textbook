@@ -1,16 +1,17 @@
 ---
 import { getCollection, render } from 'astro:content';
 
+interface Task { id: string; title?: string; anchor: string }
 interface Props { catalog?: boolean }
 const { catalog = false } = Astro.props;
 const entries = (await getCollection('razvoroty')).sort((a, b) => a.data.order - b.data.order);
 const rows = await Promise.all(entries.map(async entry => {
   const { remarkPluginFrontmatter } = await render(entry);
-  return { entry, steps: Number(remarkPluginFrontmatter.stepCount) };
+  return { entry, tasks: remarkPluginFrontmatter.tasks as Task[], steps: Number(remarkPluginFrontmatter.stepCount) };
 }));
 ---
 <ol class="lesson-list">
-  {rows.map(({ entry, steps }) => (
+  {rows.map(({ entry, steps, tasks }) => (
     <li data-record={entry.id}>
       <a class="lesson-row" href={import.meta.env.BASE_URL + 'razvoroty/' + entry.id + '/'}>
         <span class="row-number">{String(entry.data.order).padStart(2, '0')}</span>
@@ -18,7 +19,7 @@ const rows = await Promise.all(entries.map(async entry => {
           <span class="eyebrow">{entry.data.section}</span>
           <strong>{entry.data.title}</strong>
           <span class="row-desc">{entry.data.technique || entry.data.intro}</span>
-          {!catalog && <small>Подсказок: <b data-count>0</b>. Шагов по кнопке «Я не знаю»: <b data-direct-count>0</b></small>}
+          {!catalog && <small>Подсказок: <b data-count>0</b>{steps > 0 && <>. Шагов по кнопке «Я не знаю»: <b data-direct-count>0</b></>}</small>}
         </span>
         <span class="row-progress">
           <span data-status>Ещё не открыт</span>
@@ -29,6 +30,16 @@ const rows = await Promise.all(entries.map(async entry => {
         </span>
         <span class="row-arrow" aria-hidden="true">→</span>
       </a>
+      {!catalog && tasks.length > 0 && <ol class="task-list">
+        {tasks.map(({ id, title, anchor }, index) => (
+          <li>
+            <a data-practice={id} href={import.meta.env.BASE_URL + 'razvoroty/' + entry.id + '/#' + anchor}>
+              <span>{title ?? 'Задача ' + (index + 1)}</span>
+              <span data-state></span>
+            </a>
+          </li>
+        ))}
+      </ol>}
     </li>
   ))}
 </ol>

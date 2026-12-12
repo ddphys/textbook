@@ -89,14 +89,21 @@ export const states = {
 
 ## Самостоятельная задача
 
+{/* Заголовок для ссылки из прогресса. После task- укажите общий id задачи. */}
+<h3 id="task-practice">Задача 1. Название</h3>
+
 {/* Для официальной: kind="official" year="2025/26" variant="1" number="3" href="https://…".
     Для авторской: kind="author" и необязательное note. */}
 <Source kind="author"/>
 {/* Hints: items по порядку, id тот же, что у самостоятельного Answer.
-    Answer: вопрос, correct, абсолютный tolerance и единица unit, указанная после поля.
+    Answer: по умолчанию требуется точное значение correct в единицах unit.
+    Для округления задайте decimals и уже округлённый correct. Для измерения с погрешностью
+    вместо decimals используйте абсолютный tolerance. domain="nonnegative" для модуля.
+    У полей одной задачи общий task, он же id подсказок. Без task используется id поля.
+    Все содержательные подсказки давайте по запросу через Hints.
     Для выбора передайте options и индекс correct, как в Step. */}
 <Hints id="practice" items={['Первая подсказка.','Вторая подсказка.']}/>
-<Answer id="practice" question="Численный вопрос" correct={1} tolerance={0.01} unit="м/с" retry="На что обратить внимание."/>
+<Answer id="practice" question="Численный вопрос" correct={1} domain="nonnegative" unit="м/с"/>
 
 ## Итог
 

@@ -1,7 +1,7 @@
 ---
 type Props =
   | { kind: 'author'; note?: string }
-  | { kind: 'official'; year: string; variant: string; number: string; href: string };
+  | { kind: 'official' | 'adapted'; year: string; variant: string; number: string; href: string };
 
 const p = Astro.props;
 ---
@@ -10,7 +10,7 @@ const p = Astro.props;
     'Авторская задача' + (p.note ? ' · ' + p.note : '')
   ) : (
     <a href={p.href}>
-      Официальная задача · {p.year} · вариант {p.variant} · № {p.number}
+      {p.kind === 'adapted' ? 'Учебная версия по мотивам задачи' : 'Официальная задача'} · {p.year} · вариант {p.variant} · № {p.number}
     </a>
   )}
 </p>
