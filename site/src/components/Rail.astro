@@ -1,0 +1,77 @@
+---
+interface Props {
+  place: 'x' | 'y';
+  arrows?: 'chosen' | 'actual';
+  boundary?: boolean;
+}
+
+const { place, arrows, boundary = false } = Astro.props;
+const meter = place === 'x' ? 131 : 289;
+const branches = [
+  { x: 52, emf: 12, resistance: 2, current: '2,5' },
+  { x: 210, emf: 4, resistance: 4, current: '0,75' },
+  { x: 368, emf: 0, resistance: 4, current: '1,75' },
+];
+const actual = arrows === 'actual';
+const description = [
+  'От A к B три ветви. Слева источник 12 В и 2 Ом, посередине источник 4 В и 4 Ом, справа 4 Ом. Плюсы сверху.',
+  'Верхняя шина от A проходит через x, средний отвод и y. Амперметр в ' + place + ', вольтметр на его клеммах.',
+  actual ? 'Слева 2,5 А вверх, в середине 0,75 А вниз, справа 1,75 А вниз.' :
+    arrows ? 'Все три условные стрелки направлены вниз.' : '',
+  boundary ? 'Пунктир охватывает часть шины слева от прибора.' : '',
+].join(' ');
+---
+<svg viewBox="0 0 420 312" role="img" aria-label={description}>
+  {boundary && <rect x="28" y="65" width={meter - 74} height="56" rx="12" fill="#fff5e6" stroke="#924300" stroke-width="2.5" stroke-dasharray="6 4" />}
+  <g fill="none" stroke="currentColor" stroke-width="2.5">
+    <path d={`M52 92H${meter-18} M${meter+18} 92H368 M52 284H368`}/>
+    <path d={`M${meter-35} 92V32H${meter-18} M${meter+18} 32H${meter+35}V92`}/>
+    <circle cx={meter} cy="32" r="18" fill="white"/>
+    <circle cx={meter} cy="92" r="18" fill="white"/>
+    {[210,meter-35,meter+35].map(x => <circle cx={x} cy="92" r="3" fill="currentColor"/>)}
+    <circle cx="210" cy="284" r="3" fill="currentColor"/>
+  </g>
+  <g text-anchor="middle">
+    <text x={meter} y="39">V</text>
+    <text x={meter} y="99">A</text>
+    <g fill="#613690" font-weight="700">
+      <text x="13" y="99">A</text>
+      <text x="13" y="291">B</text>
+    </g>
+    <g font-style="italic" font-weight="700" fill="#924300">
+      <text x="131" y="135">x</text>
+      <text x="289" y="135">y</text>
+    </g>
+    <path d={`M${420-meter} 85v14`} stroke="#924300" stroke-width="3"/>
+  </g>
+  {branches.map(({x, emf, resistance, current}, i) => (
+    <g transform={`translate(${x} 0)`}>
+      <g fill="none" stroke="currentColor" stroke-width="2.5">
+        {emf ? <>
+          <path d="M0 92V161 M-21 161H21 M0 173V209"/>
+          <path d="M-10 173H10" stroke-width="5"/>
+        </> : <path d="M0 92V209"/>}
+        <rect x="-10" y="209" width="20" height="45"/>
+        <path d="M0 254V284"/>
+      </g>
+      {emf > 0 && <>
+        <text x="-22" y="152">+</text>
+        <text x="-23" y="190">−</text>
+        <text x="29" y="176">{emf} В</text>
+      </>}
+      <text text-anchor={i === 2 ? 'end' : 'start'} x={i === 2 ? -19 : 19} y="239">{resistance} Ом</text>
+      {arrows && <g fill="#005b83">
+        <g transform={`translate(${i === 2 ? 26 : -26} 231) scale(1 ${actual && i === 0 ? -1 : 1})`}>
+          <path d="M0 -17V16" stroke="#005b83" stroke-width="2.6" stroke-dasharray={actual ? undefined : '5 3'}/>
+          <path d="M-5 7L0 17L5 7" stroke="#005b83" stroke-width="2.6" fill={actual ? '#005b83' : 'none'}/>
+        </g>
+        <text x="0" text-anchor="middle" y="40">
+          {actual ? current + ' А' : ['I₁','I₂','I₃'][i]}
+        </text>
+      </g>}
+    </g>
+  ))}
+</svg>
+<style>
+  svg { display: block; width: 100%; height: auto; max-width: 470px; margin: 1rem auto; font: 600 19px Manrope, sans-serif; }
+</style>

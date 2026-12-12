@@ -1,0 +1,88 @@
+---
+import Rail from './Rail.astro';
+---
+<section class="experiment" aria-label="Два положения амперметра">
+  <header>
+    <strong>Один прибор, два измерения</strong>
+    <button hidden type="button" data-print-rail>Распечатать задание</button>
+  </header>
+  <div class="paper">
+    <p>По верхнему проводу переставляют идеальный амперметр вместе с вольтметром.
+    В обоих случаях найдите показания приборов. Прикройте лист ниже первого рисунка.</p>
+    <Rail place="x" />
+    <p>Положите потенциал B равным нулю. Выберите направления токов в трёх ветвях.
+    Составьте уравнение для потенциала A. Найдите токи и проверьте их сумму.</p>
+  </div>
+  <p>На рисунках сплошные стрелки показывают действительные направления. Найдите ток через прибор.
+  Для этого обведите часть верхней шины с одной стороны от амперметра. Какие токи пересекают границу?</p>
+  <fieldset>
+    <legend>Где стоит амперметр?</legend>
+    <label><input type="radio" name="rail-view" value="x" checked /> В x</label>
+    <label><input type="radio" name="rail-view" value="y" /> В y</label>
+    <label><input type="radio" name="rail-view" value="both" /> Сравнить</label>
+  </fieldset>
+  <div class="views">
+    {(['x','y'] as const).map(place => (
+      <div class={place}>
+        <Rail place={place} arrows="actual" boundary />
+        {place === 'x' ? <>
+          <strong>До отвода</strong>
+          <p>Каждую секунду в обведённую часть снизу входит 2,5 Кл. Вправо столько же выходит. До отвода через амперметр идёт 2,5 А.</p>
+        </> : <>
+          <strong>После отвода</strong>
+          <p>Какой отвод добавился? Допишите на бумаге, сколько ампер уйдёт вправо из 2,5 А. Проверьте себя с правого конца провода.</p>
+          <details>
+            <summary>Сверить ток в y</summary>
+            <p>Из 2,5 А через средний отвод ушло 0,75 А. Вправо идёт 2,5 − 0,75 = 1,75 А.
+            Справа этот ток целиком уходит в третий резистор. На вольтметре оба раза 0 В.</p>
+          </details>
+        </>}
+      </div>
+    ))}
+  </div>
+  <p class="paper">В x вправо идёт ____ А. После отвода 2,5 А = ____ А + ____ А. Что покажет вольтметр?
+  Закройте рисунок и объясните, что изменилось при перестановке.</p>
+</section>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-print-rail]')) {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      document.documentElement.classList.add('printing-rail');
+      window.print();
+    });
+  }
+  window.addEventListener('afterprint', () => document.documentElement.classList.remove('printing-rail'));
+</script>
+
+<style>
+  .experiment { margin: 1.5rem auto; max-width: var(--reading); padding: 1.3rem; background: var(--card); border-radius: var(--radius); }
+  header, fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+  header { justify-content: space-between; }
+  legend { margin-bottom: .5rem; }
+  label, button { padding: .55rem .9rem; border-radius: 2rem; background: white; color: var(--accent-hover); font-weight: 700; cursor: pointer; }
+  label:has(:checked) { outline: 2px solid var(--accent); }
+  label:focus-within { box-shadow: 0 0 0 5px white, 0 0 0 7px var(--ink); }
+  .views { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 322px), 1fr)); gap: 1rem; margin-top: 1rem; }
+  .views > div { background: white; padding: 0 1rem 1rem; border-radius: 12px; min-width: 0; }
+  .views p { margin: .45rem 0; }
+  summary { color: var(--accent-hover); font-weight: 700; }
+  .paper { display: none; }
+  @media screen {
+    .experiment:has([value="x"]:checked) .y, .experiment:has([value="y"]:checked) .x { display: none; }
+  }
+  @media print {
+    fieldset, button { display: none; }
+    .views { grid-template-columns: 1fr 1fr; }
+    :global(html.printing-rail body) { display: block; }
+    :global(html.printing-rail body *:has(.experiment)) { display: contents; }
+    :global(html.printing-rail body *:not(:has(.experiment), .experiment, .experiment *)) { display: none; }
+    :global(html.printing-rail) .experiment { font-size: 11pt; background: white; padding: 0; margin: 0; }
+    :global(html.printing-rail) .paper { display: block; }
+    :global(html.printing-rail) .paper:first-of-type { padding-bottom: 15mm; border-bottom: 1px dashed; }
+    :global(html.printing-rail) .paper :global(svg) { max-width: 85mm; }
+    :global(html.printing-rail) .views :is(details, p) { display: none; }
+    :global(html.printing-rail) .views > div { padding: 0; }
+    :global(html.printing-rail) .views { break-inside: avoid; }
+  }
+</style>
