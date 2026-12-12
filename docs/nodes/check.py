@@ -46,7 +46,38 @@ def check(fixed, edges, pairs, target):
         np.testing.assert_allclose(actual, np.array(target, dtype=float), atol=1e-7, rtol=3*r)
 
 
+def worksheets():
+    """Открытая сверка листа 01 и соседних задач на листах 42 и 46."""
+    q = sp.Rational
+    # R принято за единицу. Вольтметр подключён между m и b, ток не отбирает.
+    m, b = sp.symbols('m b')
+    potentials = sp.solve([m + (m-b), b + (b-m) + (b-9)], (m, b))
+    assert (b-m).subs(potentials) == q(9, 5)
+    # Независимый от выбора единиц сопротивления результат при конечном R_V >> R.
+    for r in (1, 1000):
+        rv = r * 1e8
+        current, = network({'p': 9, 'n': 0},
+            [('n','m',r), ('m','b',r), ('n','b',r), ('b','p',r)], [('b','m',rv)])
+        np.testing.assert_allclose(current * rv, 1.8)
+
+    k, length = sp.symbols('k length', positive=True)
+    weight = q(200, 1000) * 10
+    pull = q(4, 10) * weight
+    spring = sp.solve([k*(q(100, 1000)-length) - pull,
+                       k*(q(115, 1000)-length) - weight], (k, length), dict=True)
+    assert pull == q(4, 5) and spring == [{k: 80, length: q(9, 100)}]
+
+    # Относительные координаты v = V/V₀, p = P/P₀.
+    v, p = sp.symbols('v p', positive=True)
+    crossing = sp.solve([v*p-3, (p-1)*2-(v-1)*2], (v, p), dict=True)
+    assert crossing == [{v: sp.sqrt(3), p: sp.sqrt(3)}]
+    assert 2 * 10 / 5 == 4  # Н / (Н/см)
+    pressure_change = 100 * (1 / (1 - q(5, 1000)) - 1)
+    assert round(float(pressure_change), 1) == 0.5
+
+
 if __name__ == '__main__':
+    worksheets()
     Q = sp.Rational
     rail([12, 4, 0], [2, 4, 4], 1, 7, Q(5, 2))
     rail([12, 4, 0], [2, 4, 4], 2, 7, Q(7, 4))
@@ -73,4 +104,4 @@ if __name__ == '__main__':
                               ('a','n',2), ('b','n',2)], [('b','a')], [0.5])
     check({'p': 9, 'n': 0}, [('n','a',1), ('n','b',1), ('a','b',1), ('b','p',4)],
           [('b','a')], [1])
-    print('Проверены пример, две полярности, задачи главы и четыре схемы наблюдения.')
+    print('Проверены глава, диагностика, четыре схемы и соседние задания.')
