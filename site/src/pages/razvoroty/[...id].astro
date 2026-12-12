@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Book from '../../layouts/Book.astro';
+import StudyRoute from '../../components/StudyRoute.astro';
 
 export async function getStaticPaths() {
   return (await getCollection('razvoroty')).map((entry) => ({
@@ -36,6 +37,7 @@ const tasks = remarkPluginFrontmatter.tasks.length;
       </div>
     </header>
     <div class="wrap">
+      <StudyRoute lesson={entry.id} />
       {sections.length > 0 && <nav class="contents" aria-label="Разделы разворота">
         {sections.map(h => <a href={'#' + h.slug}>{h.text}</a>)}
       </nav>}

@@ -1,0 +1,151 @@
+---
+import Rail from './Rail.astro';
+---
+<section id="potential" aria-label="Направление тока в средней ветви">
+  <div class="lab" hidden>
+    <header>
+      <strong>При какой ЭДС ток через второй источник равен нулю?</strong>
+      <button data-expand>Развернуть ⤢</button>
+    </header>
+    <div class="bench">
+      <figure class="diagram">
+        <figcaption>Цепь <span>Положительное направление от A к B</span></figcaption>
+        <Rail lab arrows="actual" />
+      </figure>
+      <figure class="relief">
+        <figcaption>Средняя ветвь <span>Высота — потенциал, В</span></figcaption>
+        <canvas width="1120" height="720" tabindex="0" aria-label="Профиль A, D, B. Поверните мышью или стрелками вправо и влево."></canvas>
+        <div class="view">
+          <button data-motion>Пауза</button>
+          <button data-flat>Вид спереди</button>
+          <span>Ракурс мышью или клавишами ← →</span>
+        </div>
+      </figure>
+    </div>
+    <div class="controls">
+      <div>
+        <label>ЭДС левого источника <i>E</i><sub>1</sub> <output></output>
+          <input aria-label="ЭДС первого источника, В" type="range" min="0" max="16" value="12" step=".5"/>
+        </label>
+        <div class="buttons">
+          <button data-ref>Принять A за ноль</button>
+          <button data-reset>Исходная цепь</button>
+        </div>
+      </div>
+      <div class="reading" aria-live="polite">
+        <div class="formula"><i>I</i><sub>2</sub> =
+          <span class="frac"><span><i>φ</i><sub>D</sub> − <i>φ</i><sub>B</sub></span><span><i>R</i><sub>2</sub></span></span>
+          = <span data-value></span>
+        </div>
+        <div data-direction-text></div>
+      </div>
+    </div>
+  </div>
+  <p>Идеальные приборы на рисунке опущены. На участке A–D источник понижает потенциал на 4 В при обходе сверху вниз. Дальше стоит резистор. Представьте воду в наклонном жёлобе между D и B. По тому, какой конец выше, можно предсказать направление тока в резисторе. Для всей ветви с источником это правило уже не годится.</p>
+  <details>
+    <summary>Как предсказать смену направления без ползунка</summary>
+    <p>Если ток через средний резистор равен нулю, потенциалы D и B совпадают. Тогда между шинами ровно 4 В. В правой ветви течёт 1 А вниз. Сколько вольт при этом приходится на левый резистор сопротивлением 2 Ом? Прибавьте этот перепад к 4 В. Проверьте расчёт на схеме.</p>
+  </details>
+  <a href="#board">↑ К доске решения</a>
+</section>
+<script>
+  import {network,number,profile} from '../lib/potential';
+  const lab=document.querySelector<HTMLElement>('#potential .lab')!;
+  const find=<T extends Element=HTMLElement>(s:string)=>lab.querySelector<T>(s)!;
+  const canvas=find<HTMLCanvasElement>('canvas');
+  const control=find<HTMLInputElement>('input');
+  const motion=find<HTMLButtonElement>('[data-motion]');
+  const zero=find('[data-ref]');
+  const media=matchMedia('(prefers-reduced-motion: reduce)');
+  let reference:'A'|'B'='B';
+  let angle=-.19, phase=0, visible=false, paused=media.matches;
+  let state=network(12,reference);
+  let frame=0, last=0;
+  function draw(){profile(canvas,state,angle,phase);}
+  function tick(now:number) {
+    frame=0;
+    if(!visible || paused || state.currents[1]===0) return;
+    if(now-last>=32) {
+      phase=(phase+Math.min(now-last,50)*.00023*state.currents[1])%1;
+      last=now;
+      draw();
+    }
+    frame=requestAnimationFrame(tick);
+  }
+  function sync(){
+    const e=control.valueAsNumber;
+    state=network(e,reference);
+    const mid=state.currents[1];
+    find('output').textContent=number(e)+' В';
+    find('[data-emf="0"]').textContent=number(e)+' В';
+    state.currents.forEach((i,j)=>{
+      const arrow=find<SVGGElement>('[data-direction="'+j+'"]');
+      arrow.style.visibility=i===0?'hidden':'visible';
+      arrow.setAttribute('transform','translate('+(j===2?32:-32)+' 229) scale(1 '+Math.sign(i)+')');
+      find('[data-amps="'+j+'"]').textContent=number(i)+' А';
+    });
+    find('[data-value]').textContent='('+number(state.d)+' − '+(state.b<0?'('+number(state.b)+')':number(state.b))+') / 4 = '+number(mid)+' А';
+    canvas.setAttribute('aria-label','Потенциалы в вольтах. A '+number(state.a)+', D '+number(state.d)+', B '+number(state.b)+'. Изменить ракурс можно клавишами влево и вправо.');
+    find('[data-direction-text]').textContent=mid===0?'D и B на одной высоте. Через средний резистор ток не идёт.':
+      mid>0?'D выше B. Ток идёт вниз по схеме, от D к B.':'D ниже B. Ток идёт вверх по схеме, от B к D.';
+    find('.diagram svg').setAttribute('aria-label','ЭДС слева '+number(e)+' В, в середине 4 В. Токи вниз в амперах '+state.currents.map(number).join(', ')+'.');
+    zero.textContent=reference==='B'?'Принять A за ноль':'Принять B за ноль';
+    motion.textContent=paused?'Показать поток':'Пауза';
+    motion.disabled=mid===0;
+    draw();
+    if(!frame && visible && !paused && mid!==0) frame=requestAnimationFrame(tick);
+  }
+  control.oninput=sync;
+  zero.onclick=()=>{reference=reference==='B'?'A':'B';sync();};
+  find('[data-reset]').onclick=()=>{reference='B';control.value='12';angle=-.19;sync();};
+  motion.onclick=()=>{paused=!paused;sync();};
+  find('[data-flat]').onclick=()=>{angle=0;draw();};
+  function rotate(dx:number){angle=Math.max(-.27,Math.min(.45,angle+dx));draw();}
+  canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId);
+  canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)) rotate(e.movementX*.008);};
+  canvas.onkeydown=e=>{
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault(); rotate(e.key==='ArrowLeft'?-.09:.09);}
+  };
+  const expand=find('[data-expand]');
+  expand.hidden=!document.fullscreenEnabled;
+  expand.onclick=()=>{if(document.fullscreenElement) document.exitFullscreen(); else lab.requestFullscreen();};
+  document.addEventListener('fullscreenchange',()=>{expand.textContent=document.fullscreenElement?'Свернуть ×':'Развернуть ⤢';});
+  lab.hidden=false;
+  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();}).observe(canvas);
+  media.onchange=()=>{paused=media.matches;sync();};
+  sync();
+</script>
+<style>
+  #potential {margin:20px 0;scroll-margin:16px}
+  .lab {background:#edf3f8; border-radius:20px; padding:16px 22px 20px;color:#233b52}
+  .lab:fullscreen {overflow:auto;display:grid;align-content:safe center;padding:3vw}
+  header,.view,.buttons,figcaption {display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:space-between}
+  header {margin-bottom:14px}
+  header strong {font-size:1.15rem}
+  button {background:white; border-radius:24px; font-size:.87rem; padding:7px 14px; font-weight:700;color:#26498a}
+  button:hover {background:#e0eafb}
+  .bench,.controls {display:grid;grid-template-columns: .9fr 1.1fr;gap:18px}
+  .bench {background:white;border-radius:14px;overflow:hidden}
+  .diagram,.relief {padding:16px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+  figcaption {font-size:1rem;font-weight:700}
+  figcaption span,.view span {font-size:.83rem;font-weight:500}
+  .diagram :global(svg) {margin:auto}
+  .diagram :global([data-wire="2"]) {color:#0f7274}
+  .diagram :global([data-amps]) {font-size:17px;font-style:normal}
+  .relief {background:#f7fafd}
+  canvas {display:block;width:100%;max-height:48vh;object-fit:contain;touch-action:pan-y;cursor:grab}
+  .controls {align-items:center;margin-top:16px}
+  .buttons {justify-content:flex-start}
+  label {display:block;font-weight:600}
+  output {float:right;color:#214e99;font-weight:700}
+  input {display:block;width:100%;margin:10px auto 14px}
+  .reading {padding-left:18px}
+  .formula {font:clamp(1.13rem,1.9vw,1.5rem) var(--math);margin-bottom:6px}
+  .frac {display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.93em}
+  .frac span:first-child {border-bottom:1px solid;padding:0 6px}
+  sub {font-size:.7em}
+  p,details,#potential>a {display:block;max-width:var(--reading);margin:16px auto}
+  summary {font-weight:700}
+  @media(max-width:800px){.bench,.controls {grid-template-columns:1fr}.reading{padding:0}}
+  @media print {.lab {display:none}}
+</style>
