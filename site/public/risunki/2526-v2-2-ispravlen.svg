@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 400" role="img" aria-label="Схема к задаче 2526-v2-2, исправленная под официальный ответ: то же, что в 2526-v1-2, но у источника E1 плюс снизу.">
-<title>Схема к задаче 2526-v2-2, исправленная под официальный ответ: то же, что в 2526-v1-2, но у источника E1 плюс снизу.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 425" role="img" aria-label="Учебная версия задачи 2526-v2-2. Источник E1 перевёрнут, плюс снизу.">
+<title>Учебная версия задачи 2526-v2-2. Источник E1 перевёрнут, плюс снизу.</title>
 <g fill="none" stroke="#1b1d25" stroke-width="2" stroke-linecap="square">
 <path d="M 70 40 H 505 M 70 360 H 269 M 303 360 H 505"/>
 <path d="M 70 40 V 162 M 70 178 V 238 M 70 292 V 360"/>
@@ -41,4 +41,6 @@
 <text x="100" y="200">+</text>
 <text x="245" y="156">+</text>
 <text x="390" y="156">+</text>
-</g></svg>
+</g>
+<text x="285" y="410" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#4c5062">Учебная версия. У источника E₁ плюс снизу.</text>
+</svg>

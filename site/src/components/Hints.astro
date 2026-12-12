@@ -9,10 +9,10 @@ const { id, items } = Astro.props;
 <div class="hints" data-hints={id}>
   <ol>
     {items.map((item) => (
-      <li hidden>{item}</li>
+      <li hidden tabindex="-1">{item}</li>
     ))}
   </ol>
-  <div class="hints-bar">
+  <div class="hints-bar" hidden>
     <button type="button">Подсказка</button>
     <small data-hint-count></small>
   </div>

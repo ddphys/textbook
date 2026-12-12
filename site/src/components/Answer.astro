@@ -1,13 +1,12 @@
 ---
-export interface Props {
+import { validateRule, type AnswerRule } from '../lib/answer';
+export interface Props extends AnswerRule {
   id: string;
   question: string;
   options?: string[];
-  correct: number;
-  tolerance?: number;
+  task?: string;
   unit?: string;
   feedback?: string[];
-  retry?: string;
 }
 
 const {
@@ -18,20 +17,23 @@ const {
   tolerance = 0,
   unit = '',
   feedback = [],
-  retry = 'Попробуйте ещё раз.',
+  decimals, domain, task = id,
 } = Astro.props;
 
+const rule = { correct, decimals, tolerance, domain };
+validateRule(rule);
 const letters = ['А', 'Б', 'В', 'Г', 'Д', 'Е'];
 ---
 <form
   class="answer"
   data-answer={id}
-  data-key={correct}
-  data-tolerance={tolerance}
+  method="dialog"
+  id={id}
+  data-task={task}
+  data-rule={JSON.stringify(rule)}
   data-feedback={JSON.stringify(feedback)}
-  data-retry={retry}
 >
-  <fieldset>
+  <fieldset disabled>
     <legend>{question}</legend>
 
     {options ? (
@@ -51,7 +53,6 @@ const letters = ['А', 'Б', 'В', 'Г', 'Д', 'Е'];
           required
           type="text"
           inputmode="decimal"
-          name="response"
           autocomplete="off"
           placeholder="Введите число"
         />
@@ -61,7 +62,7 @@ const letters = ['А', 'Б', 'В', 'Г', 'Д', 'Е'];
   </fieldset>
 
   <div class="answer-actions">
-    <button type="submit" class="btn-check">Проверить</button>
-    <output aria-live="polite"></output>
+    <button disabled type="submit" class="btn-check">Проверить</button>
+    <output aria-live="polite">Проверка недоступна без JavaScript. Решение можно записать на бумаге.</output>
   </div>
 </form>

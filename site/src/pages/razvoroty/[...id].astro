@@ -14,6 +14,7 @@ const { Content, headings, remarkPluginFrontmatter } = await render(entry);
 const sections = headings.filter((h) => h.depth === 2);
 const number = String(entry.data.order).padStart(2, '0');
 const steps = Number(remarkPluginFrontmatter.stepCount);
+const tasks = remarkPluginFrontmatter.tasks.length;
 ---
 <Book title={entry.data.title} lesson={entry.id}>
   <article>
@@ -25,8 +26,10 @@ const steps = Number(remarkPluginFrontmatter.stepCount);
         <h1>{entry.data.title}</h1>
         <p class="deck">{entry.data.technique || entry.data.intro}</p>
         <dl class="facts">
-          <div><dt>Шагов</dt><dd>{steps}</dd></div>
-          <div><dt>Открыто</dt><dd data-lesson-opened>0</dd></div>
+          {tasks > 0 && <div><dt>Задач</dt><dd>{tasks}</dd></div>}
+          {tasks > 0 && <div><dt>Верно</dt><dd data-solved>0</dd></div>}
+          {steps > 0 && <div><dt>Шагов</dt><dd>{steps}</dd></div>}
+          {steps > 0 && <div><dt>Открыто</dt><dd data-lesson-opened>0</dd></div>}
           <div><dt>Подсказок</dt><dd data-lesson-hints>0</dd></div>
         </dl>
         {steps > 0 && <progress data-lesson-bar max={steps} value="0" aria-label="Открытые шаги"></progress>}
