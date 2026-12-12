@@ -2,24 +2,24 @@
 import Book from '../layouts/Book.astro';
 import Progress from '../components/Progress.astro';
 import CourseCounts from '../components/CourseCounts.astro';
-import Trajectory from '../components/Trajectory.astro';
+import CourseMap from '../components/CourseMap.astro';
 import { getCollection } from 'astro:content';
 const entries = await getCollection('razvoroty');
 ---
 <Book title="Оглавление">
   <header class="cover">
-    <div class="wrap cover-layout">
+    <div class="wrap course-head">
       <div>
         <p class="eyebrow">Физика · Олимпиада МГТУ · 11 класс</p>
         <h1>Шаг в будущее</h1>
-        <p class="deck">В каждом развороте — один приём решения. Разберите пример или сразу перейдите к задачам. Подсказки можно открывать по одной.</p>
-        <CourseCounts total={entries.length} />
+        <p class="deck">Выберите задачу по приёму или пройдите обе темы в три круга.</p>
       </div>
-      <Trajectory />
+      <CourseCounts total={entries.length} />
     </div>
   </header>
-  <section class="wrap listing" aria-labelledby="catalog-title">
-    <h2 id="catalog-title">Развороты</h2>
+  <div class="wrap"><CourseMap /></div>
+  <details class="wrap listing">
+    <summary id="catalog-title">Оглавление и обозначения</summary>
     <Progress catalog />
     <aside class="vector-key" aria-label="Цвета векторов">
       <b>На схемах</b>
@@ -29,5 +29,11 @@ const entries = await getCollection('razvoroty');
       <span><i style="--vector:var(--momentum)">p</i>импульс</span>
       <span><i style="--vector:var(--field)">E, B</i>поле</span>
     </aside>
-  </section>
+  </details>
 </Book>
+<style>
+  .course-head { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; padding-block:24px }
+  .course-head h1 {font-size:clamp(2rem,3.5vw,3.3rem)}
+  .course-head .deck {margin-top:10px;font-size:1rem}
+  .listing {padding-top:16px}
+</style>

@@ -1,0 +1,216 @@
+---
+import {sFormulami} from '../lib/formula';
+import Rail from './Rail.astro';
+import { steps } from '../lib/node-map';
+---
+<section id="board" aria-label="Доска решения">
+  <div class="live" hidden>
+    <header>
+      <strong>Что покажут приборы?</strong>
+      <span data-score></span>
+      <button data-memory aria-pressed="false">Скрыть формулы</button>
+      <button data-restart>Начать заново</button>
+    </header>
+    <div class="workspace">
+      <div class="map">
+        <p>Начните с цели или с шага 1. Ветви можно разбирать в любом порядке.</p>
+        <div class="graph">
+          <svg viewBox="0 0 600 500" preserveAspectRatio="none" aria-hidden="true">
+            <defs><marker id="tip" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <path d="M1 1L6 4L1 7" fill="none" stroke="context-stroke" stroke-width="1.5"/>
+            </marker></defs>
+            {steps.map((step,i) => step.needs.map(parent => {
+              const x = (n:number) => n > 0 && n < 4 ? 100 + (n-1)*200 : 300;
+              const y = i < 4 ? 50 : 150 + (i-4)*100;
+              return <path data-from={parent} data-to={i} d={'M'+x(parent)+' '+(y+30)+' V'+(y+50)+' H'+x(i)+' V'+(y+64)} marker-end="url(#tip)" />;
+            }))}
+          </svg>
+          {steps.map((step,i) => (
+            <button data-node={i} style={'grid-row:'+(i<1?1:i<4?2:i-1)+';grid-column:'+(i>0&&i<4?i:'1 / 4')}>
+              <span><b>{i+1}</b> {step.title}</span>
+              <em hidden set:html={sFormulami(step.result)}/>
+            </button>
+          ))}
+        </div>
+        <a href="#potential">Что меняет ЭДС левого источника? Провести опыт ↓</a>
+      </div>
+      <div class="work">
+        <div class="sketch">
+          <Rail arrows="chosen"/>
+          <div hidden data-actual><Rail arrows="actual" boundary /></div>
+        </div>
+        <div data-panel>
+          <h3 tabindex="-1"></h3>
+          <p data-ask></p>
+          <div class="options"></div>
+          <p role="status"></p>
+          <button data-show>Объяснить этот шаг</button>
+          <a hidden href="#решите-сами">Теперь решите сами →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="plain">
+    <Rail arrows="chosen"/>
+    {steps.map((step,i) => <details><summary>{i+1}. {step.ask}</summary><p>{step.explain}</p></details>)}
+  </div>
+</section>
+<script>
+  import {read, write} from '../lib/storage';
+  import {tone} from '../lib/sound';
+  import {available, restoreBoard, steps} from '../lib/node-map';
+
+  const root = document.querySelector<HTMLElement>('#board')!;
+  const find = <T extends HTMLElement = HTMLElement>(selector:string) => root.querySelector<T>(selector)!;
+  const nodes = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-node]'));
+  const panel = find('[data-panel]');
+  const heading = find('h3');
+  const options = find('.options');
+  const status = find('[role=status]');
+  const key = 'board.rails.1';
+  const {done, direct} = restoreBoard(read(key));
+  let current = 0;
+
+  function action(text:string, run: () => void) {
+    const b = document.createElement('button');
+    b.textContent = text;
+    b.onclick = run;
+    options.append(b);
+    return b;
+  }
+  function finish(shown:boolean) {
+    done.add(current);
+    if (shown) direct.add(current);
+    write(key, JSON.stringify(steps.map((_,i) => direct.has(i) ? 'shown' : done.has(i) ? 'solved' : null)));
+    tone(shown ? 'tap' : 'right');
+    select(current, true);
+  }
+  function select(i:number, focus=false) {
+    if (root.classList.contains('recall')) leaveRecall();
+    current = i;
+    const step = steps[i];
+    const ready = available(i,done);
+    const complete = done.has(i);
+    const actual = (i === 6 && ready) || (i === 5 && complete);
+    find('.sketch > svg').toggleAttribute('hidden',actual);
+    find('[data-actual]').hidden = !actual;
+    root.dataset.branch = String(i);
+    find('[data-score]').textContent = 'Разобрано ' + done.size + ' из 7' + (direct.size ? ' · открыто без ответа ' + direct.size : '');
+    nodes.forEach((node,j) => {
+      node.setAttribute('aria-pressed', String(i===j));
+      node.classList.toggle('done',done.has(j));
+      node.classList.toggle('parent',step.needs.includes(j));
+      node.querySelector('em')!.hidden = !done.has(j);
+    });
+    root.querySelectorAll<SVGPathElement>('path[data-from]').forEach(line => {
+      line.classList.toggle('active',Number(line.dataset.to)===i);
+      line.classList.toggle('used',done.has(Number(line.dataset.from)));
+    });
+    heading.textContent = 'Шаг ' + (i+1) + '. ' + step.title;
+    find('[data-ask]').textContent = ready ? step.ask : step.why;
+    options.replaceChildren();
+    find('[data-show]').hidden = !ready || complete;
+    find('[data-panel] a').hidden = !(complete && i === 6);
+    status.textContent = '';
+    status.className = '';
+    if (!ready) {
+      for (const parent of step.needs.filter(n => !done.has(n))) {
+        action('К шагу '+(parent+1)+' · '+steps[parent].title, () => select(parent,true));
+      }
+    } else if (complete) {
+      status.className = 'success';
+      status.textContent = (direct.has(i) ? 'Разбор. ' : 'Верно. ') + step.explain;
+      steps.forEach((item,j) => {
+        if (!done.has(j) && available(j,done)) action((j+1)+' · '+item.title, () => select(j,true));
+      });
+    } else {
+      step.choices.forEach((choice,j) => {
+        const b = action(choice, () => {
+          if (step.correct === j) return finish(false);
+          tone('wrong');
+          b.classList.add('wrong');
+          status.className = 'retry';
+          status.textContent = step.mistake;
+        });
+      });
+    }
+    if (focus) heading.focus({preventScroll:true});
+    if (focus && (heading.getBoundingClientRect().bottom > innerHeight-150 || heading.getBoundingClientRect().top < 0))
+      panel.scrollIntoView({block:'center'});
+  }
+  nodes.forEach((node,i) => node.onclick = () => { tone(); select(i,true); });
+  find('[data-show]').onclick = () => finish(true);
+  const memory = find('[data-memory]');
+  function leaveRecall() {
+    root.classList.remove('recall');
+    memory.setAttribute('aria-pressed','false');
+    memory.textContent='Скрыть формулы';
+  }
+  memory.onclick = () => {
+    const hide = root.classList.toggle('recall');
+    memory.setAttribute('aria-pressed',String(hide));
+    memory.textContent = hide ? 'Вернуть формулы' : 'Скрыть формулы';
+    if (hide) find('.sketch > svg').removeAttribute('hidden');
+    if (!hide) select(current);
+  };
+  find('[data-restart]').onclick = () => {
+    if (done.size && !confirm('Очистить только эту доску? Ответы к самостоятельным задачам сохранятся.')) return;
+    leaveRecall();
+    done.clear(); direct.clear(); write(key,'[]'); select(0);
+  };
+  find('.live').hidden = false;
+  find('.plain').hidden = true;
+  const first = steps.findIndex((_,i) => !done.has(i));
+  select(first < 0 ? 6 : first);
+</script>
+<style>
+  #board { margin: 1.4rem 0; scroll-margin: 12px }
+  .live { border: 1px solid #c7d3ea; border-radius: 20px; overflow: hidden }
+  header { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px; padding: 16px 24px; background: #1b346d; color: white }
+  header strong { font: 530 1.04rem var(--display); margin-right: auto }
+  header span, header button { font-size: .86rem }
+  header button { background: transparent; text-decoration: underline; text-underline-offset: 4px }
+  header button:focus-visible { outline-color: white }
+  .recall .graph em,.recall [data-panel],.recall [data-actual] { display:none }
+  .recall .work::after {content:'Напишите уравнение для каждой ветви. Как из трёх уравнений получить одно?';display:block;margin-top:18px}
+  .workspace { display: grid; grid-template-columns: 1.25fr 1fr }
+  .map { background: radial-gradient(#c7d6ee 1px, transparent 1.2px) 0 0/18px 18px,#f0f5ff; padding: 16px; display: flex; flex-direction: column; justify-content: center; text-align: center }
+  .map p,.map a { font-size: .91rem; margin: 0; font-weight: 600 }
+  .graph { position: relative; display: grid; grid-template-columns: repeat(3,1fr); grid-template-rows: repeat(5,1fr); height: 490px; align-items: center; justify-items: center }
+  .graph svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+  path[data-from] { fill: none; stroke: #8da4ca; stroke-width: 1.7 }
+  path.used { stroke: #148268 }
+  path.active { stroke: #2f54eb; stroke-width: 2.2 }
+  .graph button { position: relative; display: grid; place-content: center; width: calc(100% - 10px); max-width: 255px; height: 64%; font-size: clamp(.78rem,1.15vw,.98rem); font-weight: 700; color: #213c71; background: white; border: 1px solid #b7c8e3; border-radius: 12px; line-height: 1.15; padding: 2px }
+  .graph b { color: #4a6292; margin-right: 3px }
+  .graph :global(.katex) {font-size:.93em}
+  .graph em { margin-top: 4px; font: 1.12em var(--math) }
+  .graph .done { background: #e2f8f0; color: #005440; border-color: #87c9b5 }
+  .graph .parent,.graph button:hover { border: 2px solid #345de1 }
+  .graph [aria-pressed=true] { background: var(--accent); color: white; border-color: var(--accent) }
+  .graph [aria-pressed=true] b { color: white }
+  .work { padding: 12px clamp(16px,2vw,32px) 20px; font-size: 1rem }
+  .sketch :global(svg) { max-width: 372px; margin: auto }
+  .sketch :global(g[data-wire]) { transition: opacity .15s }
+  [data-branch="1"] .sketch :global(g[data-wire]:not([data-wire="1"])),
+  [data-branch="2"] .sketch :global(g[data-wire]:not([data-wire="2"])),
+  [data-branch="3"] .sketch :global(g[data-wire]:not([data-wire="3"])) { opacity: .48 }
+  [data-panel] { padding-top: 14px; border-top: 1px solid var(--line); margin-top: 10px }
+  h3 { font-size: 1.1rem; letter-spacing: -.02em }
+  [role=status]:empty {display:none}
+  .work p { margin: .7rem 0 }
+  .options { display: flex; gap: 8px; flex-wrap: wrap }
+  .options :global(button) { padding: 9px 15px; color: #1b408d; background: #eaf0ff; border-radius: 10px; font-weight: 700 }
+  .options :global(button:hover) { background: #d5e2ff }
+  .options :global(.wrong) { color: #992b12; background: #ffede9 }
+  .retry { color: #982e18 }
+  .success { color: #065443 }
+  [data-show] {margin-top:12px; font-size: .9rem; background: none; text-decoration: underline; padding: 0; color: #425578 }
+  [data-panel]:has(.success) { display: flex; flex-direction: column }
+  [data-panel]:has(.success) .options { order: 1 }
+  .plain { max-width: var(--reading); margin: auto }
+  .plain details { margin: 12px 0 }
+  @media(max-width: 880px) { .workspace { grid-template-columns: 1fr } .map { padding: 10px } }
+  @media(max-width: 510px) { .graph button { font-size: .72rem } .graph {height: 520px} }
+  @media print { .live {display:none} .plain[hidden] {display:block!important} }
+</style>

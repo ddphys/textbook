@@ -1,0 +1,185 @@
+---
+import {topics, rounds} from '../lib/course';
+const base=import.meta.env.BASE_URL;
+---
+<section id="map" data-base={base} aria-label="Карта задач">
+  <div class="bar">
+    <h2>Карта задач</h2>
+    <div hidden data-switch>
+      {['Все связи','1 · Разбор','2 · Повторение','3 · Углубление'].map((label,n)=>
+        <button data-round={n} aria-pressed={n===0}>{label}</button>)}
+    </div>
+  </div>
+  <p role="status">{rounds[0]}</p>
+  {topics.map(({slug,title,field,links},i)=>{
+    const url=base+'razvoroty/'+slug+'/';
+    return <section class="row" data-topic={i}>
+      <div class="topic">
+        <small>{field}</small><a href={url}>{title}</a>
+        <span data-stats>{links.length-1} задачи</span>
+        {i===1?<a class="aside" href={url+'#potential'}>Опыт со знаком тока</a>:
+          <a class="aside" href={url+'#где-ещё-работает-это-условие'}>Предел и отрыв</a>}
+      </div>
+      <div class="chart">
+        <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true" class="lines">
+          <defs><marker id={'to'+i} markerWidth="6" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0L6 3.5L0 7Z" fill="#768da8"/></marker></defs>
+          {links.map(({from},j)=>from!==undefined&&
+            <path data-edge={j} d={['','M295 150C330 150 317 75 351 75','M295 150C330 150 317 225 351 225','M648 75H703','M648 75C683 75 670 225 703 225'][j]}
+              fill="none" stroke="#768da8" stroke-width="1.8" marker-end={'url(#to'+i+')'} />)}
+        </svg>
+        {links.map(({title,source,id,from,idea,given,round},j)=>
+          <a href={url+'#'+id} data-point={j} data-go={round} data-id={id}
+            class:list={['card',{'long':i===1&&j===2}]}>
+            <div class="meta"><small>{source}</small><small data-state></small></div>
+            <div class="content">
+              <div><strong>{title}</strong><span>{given}</span></div>
+              <svg viewBox="0 0 82 66" aria-hidden="true" class="mini">
+                {i===0 ? <>
+                  {j<3 && <>
+                    <path d={j===1?'M3 52Q41 32 79 52':'M3 57Q41 16 79 57'}/>
+                    <rect x="32" y={j===1?32:26} width="18" height="10" rx="3"/>
+                    <path d="M41 25V6m-4 5 4-5 4 5M41 38V61m-4-5 4 5 4-5"/>
+                  </>}
+                  {j===3 && <><path d="M2 5Q10 56 34 56H80"/><circle cx="46" cy="34" r="22"/><rect x="39" y="13" width="14" height="7" rx="2"/></>}
+                  {j===4 && <><path d="M6 56A35 35 0 0 1 76 56ZM41 56L63 29M41 56V21" /><circle cx="66" cy="25" r="4"/></>}
+                </> : j===2 ? <>
+                  <path d="M12 6H68V60H12ZM12 33H68"/>
+                  {[12,68].map(x=>[13,41].map(y=><rect x={x-4} y={y} width="8" height="12"/>))}
+                  <rect x="31" y="29" width="18" height="8"/>
+                </> : <>
+                  <path d="M7 9H75M7 57H75"/>
+                  {(j===0?[7,41,75]:[7,30,52,75]).map(x=><>
+                    <path d={'M'+x+' 9V57'}/>
+                    {x!==75&&<g transform={'translate('+x+' 23) scale(1 '+(j===3&&x===7?-1:1)+')'}>
+                      <path stroke="white" stroke-width="4" d="M0 -2V2"/>
+                      <path d="M-7 -2H7M-3 2H3"/>
+                    </g>}
+                    <rect x={x-4} y="35" width="8" height="13"/>
+                  </>)}
+                </>}
+              </svg>
+            </div>
+            <div class="why">{from!==undefined&&<span class="origin">Из «{links[from].title}» · </span>}{idea}</div>
+          </a>)}
+      </div>
+    </section>
+  })}
+  <details>
+    <summary>Почему минус в этих двух темах читается по-разному?</summary>
+    Отрицательный ток течёт против выбранной стрелки. Отрицательная реакция при расчёте на выпуклом мосту означала бы, что дорога должна тянуть колёса вниз. Без крепления это невозможно. Проверьте, сохраняется ли контакт.
+  </details>
+</section>
+<script>
+  import {topics,rounds,roundNumber,destination} from '../lib/course';
+  import {record} from '../lib/storage';
+  const map=document.querySelector<HTMLElement>('#map')!;
+  const rows=map.querySelectorAll<HTMLElement>('[data-topic]');
+  const buttons=map.querySelectorAll<HTMLButtonElement>('[data-round]');
+  function select(n:number,save=true){
+    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===n)));
+    map.querySelector('[role=status]')!.textContent=rounds[n];
+    rows.forEach((row,i)=>{
+      row.querySelectorAll<HTMLAnchorElement>('[data-point]').forEach(link=>{
+        const selected=n!==0 && Number(link.dataset.go)===n;
+        link.classList.toggle('chosen',selected);
+        link.href=map.dataset.base!+(selected?destination(i,n):'razvoroty/'+topics[i].slug+'/#'+link.dataset.id);
+      });
+    });
+    if(save) history.replaceState(null,'',location.pathname+(n?'?round='+n:'')+'#map');
+  }
+  // Focus a task to trace the ideas it draws on. Never hide alternative entries.
+  rows.forEach((row,i)=>{
+    const nodes=row.querySelectorAll<HTMLElement>('[data-point]');
+    const edges=row.querySelectorAll<SVGPathElement>('[data-edge]');
+    function trace(target?:number) {
+      const chain=new Set<number>();
+      while(target!==undefined && !chain.has(target)){
+        chain.add(target);
+        target=topics[i].links[target].from;
+      }
+      nodes.forEach((node,j)=>node.classList.toggle('path',chain.has(j)));
+      edges.forEach(edge=>edge.classList.toggle('path',chain.has(Number(edge.dataset.edge))));
+    }
+    nodes.forEach((node,j)=>{
+      node.onmouseenter=node.onfocus=()=>trace(j);
+      node.onmouseleave=node.onblur=()=>trace();
+    });
+  });
+  function report(){
+    rows.forEach((row,i)=>{
+      const {slug,links}=topics[i];
+      const book=record(slug);
+      let solved=0;
+      row.querySelectorAll<HTMLElement>('[data-point]').forEach((link,j)=>{
+        if(!j) return;
+        const task=links[j].id.slice(5);
+        const state=book.practice?.[task];
+        if(state) solved++;
+        const hints=book.hints[task]?.length;
+        link.querySelector('[data-state]')!.textContent=(state?'Верно':state===false?'Проверить':'')+
+          (hints?(state==null?'':' · ')+'подсказок '+hints:'');
+      });
+      row.querySelector('[data-stats]')!.textContent='Решено '+solved+' из '+(links.length-1);
+    });
+  }
+  buttons.forEach((button,i)=>button.onclick=()=>select(i));
+  map.querySelector<HTMLElement>('[data-switch]')!.hidden=false;
+  select(roundNumber(),false);
+  report();
+  window.addEventListener('pageshow',report);
+  window.addEventListener('storage',report);
+</script>
+<style>
+  #map {margin:24px auto;scroll-margin:12px}
+  .bar,.meta,.content {display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .bar,.meta {flex-wrap:wrap}
+  h2 {font-size:1.5rem}
+  button {padding:7px 15px;border-radius:7px;background:white;font-size:.9rem;font-weight:700}
+  button:hover {background:var(--card)}
+  button[aria-pressed=true] {color:white;background:#254db9}
+  p {margin:12px 0 16px;color:var(--secondary);font-size:.94rem}
+  .row {display:grid;grid-template-columns:17% 1fr;gap:12px;padding:16px 10px 16px 0;border-top:1px solid #c8d3e6;--tone:#254b9d}
+  [data-topic="1"] {--tone:#076c69}
+  .topic {display:flex;flex-direction:column;gap:6px;align-self:center;align-items:flex-start}
+  .topic>a:first-of-type:hover {text-decoration:underline}
+  .topic>a:first-of-type {color:var(--tone);font:550 1.06rem/1.35 var(--display);letter-spacing:-.04em}
+  .topic small,.meta {color:var(--tone);font-weight:700}
+  .topic span,.aside {font-size:.86rem}
+  .topic .aside {margin-top:10px;text-decoration:underline}
+  a {text-decoration:none;color:inherit}
+  a:hover {color:var(--tone);text-decoration:underline}
+  .chart {position:relative;display:grid;grid-template-columns:repeat(3,29.5%);justify-content:space-between;grid-template-rows:1fr 1fr;background:radial-gradient(#d8e1f1 .8px,transparent 1px) 0 0/16px 16px}
+  .lines {position:absolute;width:100%;height:100%;pointer-events:none}
+  .card {position:relative;display:flex;flex-direction:column;justify-content:center;gap:6px;background:white;border:1px solid #c2cfe2;border-left:3px solid var(--tone);border-radius:9px;padding:10px 13px;margin:6px 0;line-height:1.32}
+  [data-point="0"] {grid-column:1;grid-row:1/3;align-self:center}
+  [data-point="1"],[data-point="2"] {grid-column:2}
+  [data-point="3"],[data-point="4"] {grid-column:3}
+  [data-point="1"],[data-point="3"] {grid-row:1}
+  [data-point="2"],[data-point="4"] {grid-row:2}
+  .card.long {grid-column:2/4}
+  .card.path {border-color:var(--tone);background:#f5f9ff}
+  .lines .path {stroke:var(--tone);stroke-width:3}
+  .card:hover,.card.chosen {outline:2px solid var(--tone);outline-offset:1px;text-decoration:none}
+  .card.chosen {background:#eff6ff}
+  .mini {width:26%;min-width:52px;max-width:90px;fill:none;stroke:var(--tone);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+  .mini :is(circle,rect) {fill:#f2f6fc}
+  .content strong {display:block;margin-bottom:4px;font-size:1rem;line-height:1.2}
+  .content span,.why {font-size:.85rem}
+  .why {color:var(--tone);font-weight:600;border-top:1px solid #e4eaf5;padding-top:6px}
+  .origin {display:none}
+  .meta small {font-size:.75rem}
+  [data-state] {font-weight:600;color:#455675}
+  details {border-block:1px solid #dce5f1;padding:14px 0}
+  summary {font-weight:700}
+  @media(max-width:1100px) {
+    .row {grid-template-columns:1fr}
+    .topic {flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 18px}
+    .topic .aside {margin-top:0}
+  }
+  @media(max-width:850px) {
+    .chart {display:block}
+    .lines {display:none}
+    .origin {display:inline}
+    .row {padding-right:0}
+  }
+</style>
