@@ -1,6 +1,6 @@
 # Состояние проекта
 
-Актуально на: 2026-12-12, владелец уточнил цель и принцип карты знаний. [Переработка главы #49](https://github.com/ddphys/textbook/pull/49) [опубликована](https://github.com/ddphys/textbook/actions/runs/48994892806) из main (`250e018`).
+Актуально на: 2026-12-12, составлен [план пробы](docs/nodes/map-plan.md). [Переработка главы #49](https://github.com/ddphys/textbook/pull/49) [опубликована](https://github.com/ddphys/textbook/actions/runs/48994892806) из main (`250e018`).
 
 ## Направления
 
