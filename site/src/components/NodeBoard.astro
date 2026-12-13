@@ -244,6 +244,7 @@ import { steps } from '../lib/node-map';
   dialog form {text-align:right}
   dialog button {color:#1b408d;background:#eaf0ff;padding:8px 18px;border-radius:18px}
   :global(body:has(#board dialog[open])) {overflow:hidden}
+  [data-branch="0"]:not(.recall) .sketch :global([data-conductors]) {display:inline}
   .sketch :global(g[data-wire]) { transition: opacity .15s }
   [data-branch="1"] .sketch :global(g[data-wire]:not([data-wire="1"])),
   [data-branch="2"] .sketch :global(g[data-wire]:not([data-wire="2"])),
