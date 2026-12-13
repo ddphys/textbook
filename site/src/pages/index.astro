@@ -2,39 +2,31 @@
 import Book from '../layouts/Book.astro';
 import Progress from '../components/Progress.astro';
 import CourseCounts from '../components/CourseCounts.astro';
-import CourseMap from '../components/CourseMap.astro';
 import { getCollection } from 'astro:content';
+import { proveritZadachnik } from '../lib/zadachnik';
+await proveritZadachnik();
 const entries = await getCollection('razvoroty');
 ---
-<Book title="Оглавление">
+<Book title="Задачник">
   <header class="cover">
     <div class="wrap course-head">
       <div>
         <p class="eyebrow">Физика · Олимпиада МГТУ · 11 класс</p>
         <h1>Шаг в будущее</h1>
-        <p class="deck">Выберите задачу по приёму или пройдите обе темы в три круга.</p>
+        <p class="deck">Задачник к олимпиаде: идеи, разборы и настоящие задачи МГТУ. Сейчас он собирается, здесь появится карта задач по разделам и идеям.</p>
       </div>
       <CourseCounts total={entries.length} />
     </div>
   </header>
-  <div class="wrap"><CourseMap /></div>
-  <details class="wrap listing">
-    <summary id="catalog-title">Оглавление и обозначения</summary>
-    <Progress catalog />
-    <aside class="vector-key" aria-label="Цвета векторов">
-      <b>На схемах</b>
-      <span><i style="--vector:var(--velocity)">v</i>скорость</span>
-      <span><i style="--vector:var(--acceleration)">a</i>ускорение</span>
-      <span><i style="--vector:var(--force)">F</i>сила</span>
-      <span><i style="--vector:var(--momentum)">p</i>импульс</span>
-      <span><i style="--vector:var(--field)">E, B</i>поле</span>
-    </aside>
-  </details>
+  <section class="wrap listing" aria-labelledby="catalog-title">
+    <h2 id="catalog-title">Темы</h2>
+    <Progress />
+  </section>
 </Book>
 <style>
   .wrap {width: min(94%, 1720px)}
   .course-head { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; padding-block:24px }
   .course-head h1 {font-size:clamp(2rem,3.5vw,3.3rem)}
-  .course-head .deck {margin-top:10px;font-size:1rem}
+  .course-head .deck {margin-top:10px;font-size:1rem;max-width:70ch}
   .listing {padding-top:16px}
 </style>

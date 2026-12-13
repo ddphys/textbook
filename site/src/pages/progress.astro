@@ -7,13 +7,13 @@ const entries = await getCollection('razvoroty');
 ---
 <Book title="Мой прогресс">
   <header class="wrap journal-head">
-    <a class="back" href={import.meta.env.BASE_URL}>← Все развороты</a>
+    <a class="back" href={import.meta.env.BASE_URL}>← К задачнику</a>
     <h1>Мой прогресс</h1>
     <p class="deck">«Верно» означает, что в каждом поле задачи последний проверенный ответ совпал с эталоном. Отметка о подсказке остаётся, если вы открывали её хотя бы раз. Ответы хранятся в этом браузере.</p>
     <CourseCounts total={entries.length} />
   </header>
   <section class="wrap listing" aria-labelledby="progress-title">
-    <h2 id="progress-title">По разворотам</h2>
+    <h2 id="progress-title">По темам</h2>
     <Progress />
   </section>
 </Book>
