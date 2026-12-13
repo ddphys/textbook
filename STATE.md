@@ -1,6 +1,6 @@
 # Состояние проекта
 
-Актуально на: 2026-12-13, вторая проба [карты задач](https://ddphys.github.io/textbook/#map), [полноэкранной доски](https://ddphys.github.io/textbook/razvoroty/potencialy-uzlov/#board) и [отдельной демонстрации](https://ddphys.github.io/textbook/demonstracii/tok/).
+Актуально на: 2026-12-13, [предупреждение повторных ошибок](docs/lessons.md) и вторая проба [карты задач](https://ddphys.github.io/textbook/#map), [полноэкранной доски](https://ddphys.github.io/textbook/razvoroty/potencialy-uzlov/#board) и [отдельной демонстрации](https://ddphys.github.io/textbook/demonstracii/tok/).
 
 ## Направления
 
