@@ -1,6 +1,6 @@
 # Состояние проекта
 
-Актуально на: 2026-12-13, база `71590ff` в `main`, [предупреждение повторных ошибок](docs/lessons.md) и вторая проба [карты задач](https://ddphys.github.io/textbook/#map), [полноэкранной доски](https://ddphys.github.io/textbook/razvoroty/potencialy-uzlov/#board) и [отдельной демонстрации](https://ddphys.github.io/textbook/demonstracii/tok/).
+Актуально на: 2026-12-13, база `2a9c085` в `main`, [предупреждение повторных ошибок](docs/lessons.md) и вторая проба [карты задач](https://ddphys.github.io/textbook/#map), [полноэкранной доски](https://ddphys.github.io/textbook/razvoroty/potencialy-uzlov/#board) и [отдельной демонстрации](https://ddphys.github.io/textbook/demonstracii/tok/).
 
 ## Направления
 
