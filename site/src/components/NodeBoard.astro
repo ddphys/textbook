@@ -8,6 +8,8 @@ import { steps } from '../lib/node-map';
     <header>
       <strong>Что покажут приборы?</strong>
       <span data-score></span>
+      <button data-immerse>Во весь экран</button>
+      <button data-zoom aria-haspopup="dialog">Увеличить схему</button>
       <button data-memory aria-pressed="false">Скрыть формулы</button>
       <button data-restart>Начать заново</button>
     </header>
@@ -32,16 +34,23 @@ import { steps } from '../lib/node-map';
             </button>
           ))}
         </div>
-        <a href="#potential">Что меняет ЭДС левого источника? Провести опыт ↓</a>
+        <a href={import.meta.env.BASE_URL+'demonstracii/tok/'}>Демонстрация · Смена направления тока →</a>
       </div>
       <div class="work">
         <div class="sketch">
           <Rail arrows="chosen"/>
           <div hidden data-actual><Rail arrows="actual" boundary /></div>
         </div>
-        <div data-panel>
+        <dialog aria-label="Увеличенная схема">
+          <form method="dialog"><button>Закрыть ×</button></form>
+        </dialog>
+      </div>
+      <div data-panel>
+        <div>
           <h3 tabindex="-1"></h3>
           <p data-ask></p>
+        </div>
+        <div class="responses">
           <div class="options"></div>
           <p role="status"></p>
           <button data-show>Объяснить этот шаг</button>
@@ -56,21 +65,49 @@ import { steps } from '../lib/node-map';
   </div>
 </section>
 <script>
+  import {roundNumber} from '../lib/course';
   import {read, write} from '../lib/storage';
   import {tone} from '../lib/sound';
   import {available, restoreBoard, steps} from '../lib/node-map';
-
   const root = document.querySelector<HTMLElement>('#board')!;
   const find = <T extends HTMLElement = HTMLElement>(selector:string) => root.querySelector<T>(selector)!;
   const nodes = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-node]'));
+  const dialog = find<HTMLDialogElement>('dialog');
+  const sketch = find('.sketch');
+  find('[data-zoom]').onclick = () => {
+    dialog.append(sketch);
+    dialog.showModal();
+  };
+  dialog.onkeydown = event => {
+    if (event.key === 'Escape') dialog.close();
+  };
+  dialog.onclose = () => dialog.before(sketch);
+  const expand = find('[data-immerse]');
+  expand.hidden = !document.fullscreenEnabled;
+  expand.onclick = () => {
+    if(document.fullscreenElement) document.exitFullscreen();
+    else root.requestFullscreen();
+  };
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && dialog.open) dialog.close();
+    expand.textContent = document.fullscreenElement ? 'Свернуть' : 'Во весь экран';
+  });
   const panel = find('[data-panel]');
+  const practice = find<HTMLAnchorElement>('[data-panel] a');
+  practice.onclick = async event => {
+    if (document.fullscreenElement !== root) return;
+    event.preventDefault();
+    await document.exitFullscreen();
+    location.hash = practice.hash;
+  };
+  const demo = find<HTMLAnchorElement>('.map a');
+  const round = roundNumber();
   const heading = find('h3');
   const options = find('.options');
   const status = find('[role=status]');
   const key = 'board.rails.1';
   const {done, direct} = restoreBoard(read(key));
   let current = 0;
-
   function action(text:string, run: () => void) {
     const b = document.createElement('button');
     b.textContent = text;
@@ -88,6 +125,7 @@ import { steps } from '../lib/node-map';
   function select(i:number, focus=false) {
     if (root.classList.contains('recall')) leaveRecall();
     current = i;
+    demo.search = '?step='+(i+1)+(round?'&round='+round:'');
     const step = steps[i];
     const ready = available(i,done);
     const complete = done.has(i);
@@ -135,8 +173,8 @@ import { steps } from '../lib/node-map';
       });
     }
     if (focus) heading.focus({preventScroll:true});
-    if (focus && (heading.getBoundingClientRect().bottom > innerHeight-150 || heading.getBoundingClientRect().top < 0))
-      panel.scrollIntoView({block:'center'});
+    if (focus && (panel.getBoundingClientRect().bottom > innerHeight || heading.getBoundingClientRect().top < 0))
+      panel.scrollIntoView({block:'nearest'});
   }
   nodes.forEach((node,i) => node.onclick = () => { tone(); select(i,true); });
   find('[data-show]').onclick = () => finish(true);
@@ -161,10 +199,19 @@ import { steps } from '../lib/node-map';
   find('.live').hidden = false;
   find('.plain').hidden = true;
   const first = steps.findIndex((_,i) => !done.has(i));
-  select(first < 0 ? 6 : first);
+  const back = Number(new URLSearchParams(location.search).get('step')) - 1;
+  select(Number.isInteger(back) && steps[back] ? back : first < 0 ? 6 : first);
 </script>
 <style>
-  #board { margin: 1.4rem 0; scroll-margin: 12px }
+  #board {width:min(95vw,1900px);position:relative;left:50%;transform:translateX(-50%);margin:1.4rem 0;scroll-margin:10px;background:white}
+  #board:fullscreen {width:100%;margin:0;left:0;transform:none;overflow:auto;display:grid;align-items:safe center}
+  #board:fullscreen .live {border:none;border-radius:0}
+  #board:fullscreen .workspace {grid-template-columns:37% 63%}
+  #board:fullscreen .graph {height:clamp(425px,61vh,800px)}
+  #board:fullscreen .work > .sketch :global(svg) {max-height:calc(100vh - 235px)}
+  #board:fullscreen [data-panel] {font-size:clamp(1rem,1.2vw,1.35rem)}
+  #board:fullscreen .graph button {max-width:340px;font-size:clamp(.85rem,1.04vw,1.2rem)}
+  #board:fullscreen .work {padding:6px}
   .live { border: 1px solid #c7d3ea; border-radius: 20px; overflow: hidden }
   header { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px; padding: 16px 24px; background: #1b346d; color: white }
   header strong { font: 530 1.04rem var(--display); margin-right: auto }
@@ -173,15 +220,15 @@ import { steps } from '../lib/node-map';
   header button:focus-visible { outline-color: white }
   .recall .graph em,.recall [data-panel],.recall [data-actual] { display:none }
   .recall .work::after {content:'Напишите уравнение для каждой ветви. Как из трёх уравнений получить одно?';display:block;margin-top:18px}
-  .workspace { display: grid; grid-template-columns: 1.25fr 1fr }
-  .map { background: radial-gradient(#c7d6ee 1px, transparent 1.2px) 0 0/18px 18px,#f0f5ff; padding: 16px; display: flex; flex-direction: column; justify-content: center; text-align: center }
+  .workspace { display: grid; grid-template-columns: 41% 59%; align-items:stretch }
+  .map { background: radial-gradient(#c7d6ee 1px, transparent 1.2px) 0 0/18px 18px,#f0f5ff; padding: 12px; display: flex; flex-direction: column; justify-content: center; text-align: center }
   .map p,.map a { font-size: .91rem; margin: 0; font-weight: 600 }
-  .graph { position: relative; display: grid; grid-template-columns: repeat(3,1fr); grid-template-rows: repeat(5,1fr); height: 490px; align-items: center; justify-items: center }
+  .graph { position: relative; display: grid; grid-template-columns: repeat(3,1fr); grid-template-rows: repeat(5,1fr); height: clamp(415px,52vh,735px); align-items: center; justify-items: center }
   .graph svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
   path[data-from] { fill: none; stroke: #8da4ca; stroke-width: 1.7 }
   path.used { stroke: #148268 }
   path.active { stroke: #2f54eb; stroke-width: 2.2 }
-  .graph button { position: relative; display: grid; place-content: center; width: calc(100% - 10px); max-width: 255px; height: 64%; font-size: clamp(.78rem,1.15vw,.98rem); font-weight: 700; color: #213c71; background: white; border: 1px solid #b7c8e3; border-radius: 12px; line-height: 1.15; padding: 2px }
+  .graph button { position: relative; display: grid; place-content: center; width: calc(100% - 10px); max-width: 310px; height: 64%; font-size: clamp(.75rem,1.04vw,1.12rem); font-weight: 700; color: #213c71; background: white; border: 1px solid #b7c8e3; border-radius: 12px; line-height: 1.15; padding: 2px }
   .graph b { color: #4a6292; margin-right: 3px }
   .graph :global(.katex) {font-size:.93em}
   .graph em { margin-top: 4px; font: 1.12em var(--math) }
@@ -189,16 +236,27 @@ import { steps } from '../lib/node-map';
   .graph .parent,.graph button:hover { border: 2px solid #345de1 }
   .graph [aria-pressed=true] { background: var(--accent); color: white; border-color: var(--accent) }
   .graph [aria-pressed=true] b { color: white }
-  .work { padding: 12px clamp(16px,2vw,32px) 20px; font-size: 1rem }
-  .sketch :global(svg) { max-width: 372px; margin: auto }
+  .work {display:grid;align-content:center;padding:8px 10px}
+  .sketch :global(svg) {max-width:100%;width:100%;max-height:clamp(415px,60vh,820px);margin:auto}
+  dialog {width:min(97vw,128vh);max-height:98vh;max-width:98vw;padding:12px 18px 24px;border:none;border-radius:16px}
+  #board dialog .sketch :global(svg) {max-height:calc(95vh - 75px)}
+  dialog::backdrop {background:#1422409c}
+  dialog form {text-align:right}
+  dialog button {color:#1b408d;background:#eaf0ff;padding:8px 18px;border-radius:18px}
+  :global(body:has(#board dialog[open])) {overflow:hidden}
+  [data-branch="0"]:not(.recall) .sketch :global([data-conductors]) {display:inline}
   .sketch :global(g[data-wire]) { transition: opacity .15s }
   [data-branch="1"] .sketch :global(g[data-wire]:not([data-wire="1"])),
   [data-branch="2"] .sketch :global(g[data-wire]:not([data-wire="2"])),
   [data-branch="3"] .sketch :global(g[data-wire]:not([data-wire="3"])) { opacity: .48 }
-  [data-panel] { padding-top: 14px; border-top: 1px solid var(--line); margin-top: 10px }
+  [data-panel] { grid-column:1/-1;display:grid; grid-template-columns: 41% 1fr;gap:22px;padding:18px 24px;border-top:1px solid var(--line);scroll-margin-bottom:12px }
+  [data-panel] p {margin:.5rem 0 0}
+  .responses {display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+  .responses:has(.success) .options {order:1;margin-top:8px}
+  .responses .success {margin:0}
+  .responses a {margin-top:8px}
   h3 { font-size: 1.1rem; letter-spacing: -.02em }
   [role=status]:empty {display:none}
-  .work p { margin: .7rem 0 }
   .options { display: flex; gap: 8px; flex-wrap: wrap }
   .options :global(button) { padding: 9px 15px; color: #1b408d; background: #eaf0ff; border-radius: 10px; font-weight: 700 }
   .options :global(button:hover) { background: #d5e2ff }
@@ -206,11 +264,10 @@ import { steps } from '../lib/node-map';
   .retry { color: #982e18 }
   .success { color: #065443 }
   [data-show] {margin-top:12px; font-size: .9rem; background: none; text-decoration: underline; padding: 0; color: #425578 }
-  [data-panel]:has(.success) { display: flex; flex-direction: column }
-  [data-panel]:has(.success) .options { order: 1 }
   .plain { max-width: var(--reading); margin: auto }
   .plain details { margin: 12px 0 }
-  @media(max-width: 880px) { .workspace { grid-template-columns: 1fr } .map { padding: 10px } }
+  @media(max-width:1050px) { .workspace {grid-template-columns:44% 56%} .graph button {width:95%} }
+  @media(max-width: 880px) { .workspace,#board:fullscreen .workspace,[data-panel] { grid-template-columns: minmax(0,1fr);gap:12px } .map { padding: 10px } }
   @media(max-width: 510px) { .graph button { font-size: .72rem } .graph {height: 520px} }
   @media print { .live {display:none} .plain[hidden] {display:block!important} }
 </style>

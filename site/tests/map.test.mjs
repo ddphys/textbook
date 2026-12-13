@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {steps, available, restoreBoard} from '../src/lib/node-map.ts';
-import {topics, destination} from '../src/lib/course.ts';
-import {network} from '../src/lib/potential.ts';
+import {topics, destination, comparisons, target} from '../src/lib/course.ts';
+import {network, projection} from '../src/lib/potential.ts';
 
 test('К цели ведут все шесть порядков разбора ветвей', () => {
   for (const order of ['123','132','213','231','312','321']) {
@@ -60,4 +60,29 @@ test('Баланс, знаки, смена нуля и точки переход
     assert.equal(emf*l+4*m+2*l*l+4*m*m+4*r*r,0);
   }
   assert.deepEqual(network(12,'B').currents,[-2.5,0.75,1.75]);
+});
+
+test('Каждая задача появляется ровно в одной паре. Опыт открывается отдельно', () => {
+  for(const [i,topic] of topics.entries()) {
+    const indices=comparisons.flatMap(row=>row.points[i]);
+    assert.deepEqual(indices.sort((a,b)=>a-b),topic.links.map((_,j)=>j));
+    for(const [j,{id}] of topic.links.entries()) {
+      assert.equal(target(i,j),id==='potential'?'demonstracii/tok/':'razvoroty/'+topic.slug+'/#'+id);
+    }
+  }
+});
+
+test('Высоты A, D, B следуют потенциалам. Уклон резистора задаёт знак тока', () => {
+  for(let emf=0;emf<=16;emf+=.5) {
+    for(const ref of ['A','B']) {
+      const {u,a,b,d,currents}=network(emf,ref);
+      const start=projection(u,0);
+      assert.equal(start.left,start.x);
+      const end=projection(u,1);
+      assert.equal(end.y-end.a,(a-b)*22);
+      assert.equal(end.y-end.d,(d-b)*22);
+      assert.equal(Math.sign(end.angle),Math.sign(currents[1]));
+      for(let t=0;t<=1;t+=.125) assert.ok(projection(u,t).length>80);
+    }
+  }
 });

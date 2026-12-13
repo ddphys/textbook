@@ -1,151 +1,223 @@
 ---
 import Rail from './Rail.astro';
 ---
-<section id="potential" aria-label="Направление тока в средней ветви">
-  <div class="lab" hidden>
-    <header>
-      <strong>При какой ЭДС ток через второй источник равен нулю?</strong>
-      <button data-expand>Развернуть ⤢</button>
-    </header>
-    <div class="bench">
-      <figure class="diagram">
-        <figcaption>Цепь <span>Положительное направление от A к B</span></figcaption>
-        <Rail lab arrows="actual" />
-      </figure>
-      <figure class="relief">
-        <figcaption>Средняя ветвь <span>Высота — потенциал, В</span></figcaption>
-        <canvas width="1120" height="720" tabindex="0" aria-label="Профиль A, D, B. Поверните мышью или стрелками вправо и влево."></canvas>
-        <div class="view">
-          <button data-motion>Пауза</button>
-          <button data-flat>Вид спереди</button>
-          <span>Ракурс мышью или клавишами ← →</span>
-        </div>
-      </figure>
+<section class="lab" hidden aria-label="Опыт со средней ветвью">
+  <div class="scene">
+    <div class="views" role="group" aria-label="Представление цепи">
+      <button data-mode="0" aria-pressed="true">Вся цепь</button>
+      <button data-mode="1" aria-pressed="false">Средняя ветвь</button>
+      <button data-mode="2" aria-pressed="false">По высоте</button>
+      <button data-expand>Во весь экран</button>
     </div>
-    <div class="controls">
-      <div>
-        <label>ЭДС левого источника <i>E</i><sub>1</sub> <output></output>
-          <input aria-label="ЭДС первого источника, В" type="range" min="0" max="16" value="12" step=".5"/>
-        </label>
-        <div class="buttons">
-          <button data-ref>Принять A за ноль</button>
-          <button data-reset>Исходная цепь</button>
-        </div>
-      </div>
-      <div class="reading" aria-live="polite">
-        <div class="formula"><i>I</i><sub>2</sub> =
-          <span class="frac"><span><i>φ</i><sub>D</sub> − <i>φ</i><sub>B</sub></span><span><i>R</i><sub>2</sub></span></span>
-          = <span data-value></span>
-        </div>
-        <div data-direction-text></div>
-      </div>
-    </div>
+    <svg viewBox="0 0 760 436" role="img" aria-label="Цепь с тремя ветвями">
+      <defs>
+        <linearGradient id="resistor" x2="0" y2="1">
+          <stop stop-color="#d5f9f0"/><stop offset="1" stop-color="#79cebf"/>
+        </linearGradient>
+      </defs>
+      <g data-scale opacity="0">
+        {[-4,-2,0,2,4,6,8,10].map(v=>
+          <g transform={'translate(0 '+(270-22*v)+')'}>
+            <path d="M82 0H734" stroke="#cfdae8" stroke-width="1.2"/>
+            <text x="56" y="6" data-level={v}>{v}</text>
+          </g>)}
+        <text x="54" y="24">φ, В</text>
+        <path data-datum d="M82 0H734" stroke="#7886b4" stroke-dasharray="6 6" stroke-width="1.6"/>
+      </g>
+      <g data-outer class="outer">
+        <path d="M110 125V82Q110 58 134 58H626Q650 58 650 82V276M110 147V276M110 326V360Q110 384 134 384H626Q650 384 650 360V326"/>
+        <path d="M82 125H138M95 147H125" stroke-width="4"/>
+        <text x="68" y="131">+</text><text x="68" y="157">−</text>
+        <text x="171" y="144" data-emf></text>
+        {[110,650].map((x,i)=><>
+          <rect x={x-14} y="270" width="28" height="62" rx="6" fill="#f3f6fa"/>
+          <text x={x+(i?-62:62)} y="309">{i?4:2} Ом</text>
+        </>)}
+      </g>
+      <g data-drop opacity="0">
+        <path d="M492 58H505V216H492" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="615" y="123">От A до D</text>
+        <text x="615" y="161" data-calc></text>
+      </g>
+      <g class="active">
+        <path data-supply/>
+        <g data-source>
+          <path d="M-28 -10H28M-14 10H14" stroke-width="4.5"/>
+          <text x="-44" y="-4">+</text><text x="-44" y="19">−</text>
+          <text x="66" y="8">4 В</text>
+        </g>
+        <g data-span>
+          <path data-lead/>
+          <g data-resistor>
+            <rect x="-40" y="-15" width="80" height="30" rx="6" fill="url(#resistor)"/>
+            <path data-arrow d="M-40 47H40M28 40L40 47L28 54"/>
+          </g>
+        </g>
+        <text data-ohm>4 Ом</text>
+        <text data-amps></text>
+      </g>
+      {['A','D','B'].map((key,j)=>
+        <g data-node={key} class:list={['point',{inner:j===1}]}>
+          <circle r="7"/><text class="letter">{key}</text>
+          <text data-phi></text>
+        </g>)}
+    </svg>
+    <div class="caption-line" data-caption></div>
   </div>
-  <p>Идеальные приборы на рисунке опущены. На участке A–D источник понижает потенциал на 4 В при обходе сверху вниз. Дальше стоит резистор. Представьте воду в наклонном жёлобе между D и B. По тому, какой конец выше, можно предсказать направление тока в резисторе. Для всей ветви с источником это правило уже не годится.</p>
-  <details>
-    <summary>Как предсказать смену направления без ползунка</summary>
-    <p>Если ток через средний резистор равен нулю, потенциалы D и B совпадают. Тогда между шинами ровно 4 В. В правой ветви течёт 1 А вниз. Сколько вольт при этом приходится на левый резистор сопротивлением 2 Ом? Прибавьте этот перепад к 4 В. Проверьте расчёт на схеме.</p>
-  </details>
-  <a href="#board">↑ К доске решения</a>
+  <div class="controls">
+    <h2 data-question></h2>
+    <p data-guide></p>
+    <button class="switch" data-next></button>
+    <div class="tune">
+      <label for="emf">ЭДС слева <i>E</i><sub>1</sub></label>
+      <output for="emf"></output>
+      <input id="emf" type="range" min="0" max="16" step=".5" value="12"/>
+      <div class="ticks"><span>0 В</span><span>8 В</span><span>16 В</span></div>
+    </div>
+    <div class="reading" role="status">
+      <small>Считаем ток от D к B положительным.</small>
+      <div class="formula"><i>I</i><sub>2</sub> =
+        <span class="frac"><span><i>φ</i><sub>D</sub> − <i>φ</i><sub>B</sub></span><span><i>R</i><sub>2</sub></span></span>
+        = <span data-value></span>
+      </div>
+      <p data-direction></p>
+    </div>
+    <div class="buttons"><button data-ref>Принять A за ноль</button><button data-reset>Сбросить</button></div>
+  </div>
 </section>
+<noscript>
+  <Rail/>
+  В средней ветви назовём точку над резистором D. При движении от A до D потенциал падает на 4 В. Сравните потенциалы D и B. Через резистор ток течёт к меньшему потенциалу.
+</noscript>
 <script>
-  import {network,number,profile} from '../lib/potential';
-  const lab=document.querySelector<HTMLElement>('#potential .lab')!;
-  const find=<T extends Element=HTMLElement>(s:string)=>lab.querySelector<T>(s)!;
-  const canvas=find<HTMLCanvasElement>('canvas');
-  const control=find<HTMLInputElement>('input');
-  const motion=find<HTMLButtonElement>('[data-motion]');
-  const zero=find('[data-ref]');
-  const media=matchMedia('(prefers-reduced-motion: reduce)');
-  let reference:'A'|'B'='B';
-  let angle=-.19, phase=0, visible=false, paused=media.matches;
-  let state=network(12,reference);
-  let frame=0, last=0;
-  function draw(){profile(canvas,state,angle,phase);}
-  function tick(now:number) {
-    frame=0;
-    if(!visible || paused || state.currents[1]===0) return;
-    if(now-last>=32) {
-      phase=(phase+Math.min(now-last,50)*.00023*state.currents[1])%1;
-      last=now;
-      draw();
-    }
-    frame=requestAnimationFrame(tick);
+  import {network,number,projection} from '../lib/potential';
+  const lab=document.querySelector<HTMLElement>('.lab')!;
+  const get=<T extends Element=HTMLElement>(s:string)=>lab.querySelector<T>(s)!;
+  const control=get<HTMLInputElement>('#emf');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let reference:'A'|'B'='B', mode=0, fraction=0, request=0;
+  const descriptions=[
+    ['Найдите точку D','Она лежит между источником на 4 В и резистором. Следите за двумя концами резистора — D и B.','Выделить среднюю ветвь','Идеальный амперметр заменён проводом. Вольтметр с бесконечным сопротивлением убран.'],
+    ['Откуда берётся ток?','От A до D потенциал падает на 4 В. Сравните потенциалы D и B. Уменьшайте ЭДС слева. При каком значении ток исчезнет?','Развернуть по высоте','Остальные ветви продолжают работать. Мы только убрали их с рисунка.'],
+    ['Какой конец выше?','Теперь высота каждой точки равна её потенциалу в выбранном масштабе. Двигайте ползунок, пока резистор не станет горизонтальным.','Вернуться к цепи','В резисторе ток направлен от большего потенциала к меньшему. На источник это правило не распространяется.'],
+  ];
+  function move(selector:string,x:number,y:number,angle=0){
+    get(selector).setAttribute('transform','translate('+x+' '+y+') rotate('+angle+')');
   }
-  function sync(){
+  function label(el:Element,x:number,y:number,content?:string) {
+    el.setAttribute('x',String(x));el.setAttribute('y',String(y));
+    if(content!==undefined) el.textContent=content;
+  }
+  function render() {
     const e=control.valueAsNumber;
-    state=network(e,reference);
-    const mid=state.currents[1];
-    find('output').textContent=number(e)+' В';
-    find('[data-emf="0"]').textContent=number(e)+' В';
-    state.currents.forEach((i,j)=>{
-      const arrow=find<SVGGElement>('[data-direction="'+j+'"]');
-      arrow.style.visibility=i===0?'hidden':'visible';
-      arrow.setAttribute('transform','translate('+(j===2?32:-32)+' 229) scale(1 '+Math.sign(i)+')');
-      find('[data-amps="'+j+'"]').textContent=number(i)+' А';
-    });
-    find('[data-value]').textContent='('+number(state.d)+' − '+(state.b<0?'('+number(state.b)+')':number(state.b))+') / 4 = '+number(mid)+' А';
-    canvas.setAttribute('aria-label','Потенциалы в вольтах. A '+number(state.a)+', D '+number(state.d)+', B '+number(state.b)+'. Изменить ракурс можно клавишами влево и вправо.');
-    find('[data-direction-text]').textContent=mid===0?'D и B на одной высоте. Через средний резистор ток не идёт.':
-      mid>0?'D выше B. Ток идёт вниз по схеме, от D к B.':'D ниже B. Ток идёт вверх по схеме, от B к D.';
-    find('.diagram svg').setAttribute('aria-label','ЭДС слева '+number(e)+' В, в середине 4 В. Токи вниз в амперах '+state.currents.map(number).join(', ')+'.');
-    zero.textContent=reference==='B'?'Принять A за ноль':'Принять B за ноль';
-    motion.textContent=paused?'Показать поток':'Пауза';
-    motion.disabled=mid===0;
-    draw();
-    if(!frame && visible && !paused && mid!==0) frame=requestAnimationFrame(tick);
+    const state=network(e,reference);
+    const {a,b,d,u,currents}=state;
+    const i=currents[1];
+    const volts=(n:number)=>number(n)+' В';
+    const g=projection(u,fraction);
+    const {left,x,y,angle,length}=g;
+    get('[data-outer]').setAttribute('opacity',mode===0&&fraction===0?'1':'0');
+    get('[data-drop]').setAttribute('opacity',mode===1&&fraction===0?'1':'0');
+    get('[data-calc]').textContent=number(a)+' − 4 = '+volts(d);
+    get('[data-scale]').setAttribute('opacity',String(fraction));
+    get('[data-datum]').setAttribute('transform','translate(0 '+(270+22*b)+')');
+    lab.querySelectorAll<SVGTextElement>('[data-level]').forEach(t=>t.textContent=number(Number(t.dataset.level)+b));
+    const center=(g.a+g.d)/2;
+    get('[data-supply]').setAttribute('d','M'+left+' '+g.a+'V'+(center-10)+'M'+left+' '+(center+10)+'V'+g.d);
+    move('[data-source]',left,center);
+    move('[data-span]',left,g.d,angle);
+    get('[data-lead]').setAttribute('d','M0 0H'+(length/2-40)+'M'+(length/2+40)+' 0H'+length);
+    move('[data-resistor]',length/2,0);
+    get('[data-arrow]').setAttribute('transform','scale('+(i<0?-1:1)+' 1)');
+    get('[data-arrow]').setAttribute('visibility',i===0?'hidden':'visible');
+    const midX=(left+x)/2, midY=(g.d+y)/2;
+    const nx=(y-g.d)/length, ny=(x-left)/length;
+    label(get('[data-ohm]'),midX+nx*69,midY-ny*44+8);
+    label(get('[data-amps]'),midX-nx*119,midY+ny*84+7,number(i)+' А');
+    for(const [name,xx,yy,value] of [['A',left,g.a,a],['D',left,g.d,d],['B',x,y,b]] as const){
+      const point=get('[data-node="'+name+'"]');
+      move('[data-node="'+name+'"]',xx,yy);
+      const offset=name==='A'?-18:name==='B'?33-54*fraction:7;
+      const side=name==='D'? -1:1;
+      label(point.querySelector('.letter')!,side*(name==='D'?29:-20),offset);
+      label(point.querySelector('[data-phi]')!,side*(name==='D'?95:54),offset,volts(value));
+    }
+    get('output').textContent=get('[data-emf]').textContent=volts(e);
+    get('[data-value]').textContent=number(i)+' А';
+    get('[data-direction]').textContent=i===0?'Потенциалы D и B равны. Тока в средней ветви нет.':
+      (i>0?'Ток идёт от D к B. ':'Ток идёт от B к D. ')+
+      (i>0?'В точке D потенциал выше на ':'В точке B потенциал выше на ')+number(Math.abs(d-b))+' В.';
+    get('[data-ref]').textContent=reference==='B'?'Принять A за ноль':'Принять B за ноль';
+    get('svg').setAttribute('aria-label','Потенциалы в вольтах. A '+number(a)+', D '+number(d)+', B '+number(b)+'. Источник между A и D, резистор между D и B. Ток от D к B '+number(i)+' А.');
   }
-  control.oninput=sync;
-  zero.onclick=()=>{reference=reference==='B'?'A':'B';sync();};
-  find('[data-reset]').onclick=()=>{reference='B';control.value='12';angle=-.19;sync();};
-  motion.onclick=()=>{paused=!paused;sync();};
-  find('[data-flat]').onclick=()=>{angle=0;draw();};
-  function rotate(dx:number){angle=Math.max(-.27,Math.min(.45,angle+dx));draw();}
-  canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId);
-  canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)) rotate(e.movementX*.008);};
-  canvas.onkeydown=e=>{
-    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault(); rotate(e.key==='ArrowLeft'?-.09:.09);}
-  };
-  const expand=find('[data-expand]');
+  const modes=lab.querySelectorAll<HTMLButtonElement>('[data-mode]');
+  function select(index:number) {
+    mode=index;
+    modes.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===index)));
+    const [title,guide,action,caption]=descriptions[index];
+    get('[data-question]').textContent=title;
+    get('[data-guide]').textContent=guide;
+    get('[data-next]').textContent=action;
+    get('[data-caption]').textContent=caption;
+    cancelAnimationFrame(request);
+    const start=fraction,target=Number(mode===2);
+    const begin=performance.now();
+    function frame(t:number) {
+      const p=reduced.matches || start===target ? 1 : Math.max(0,Math.min(1,(t-begin)/950));
+      fraction=start+(target-start)*p*p*(3-2*p);
+      render();
+      if(p<1)request=requestAnimationFrame(frame);
+    }
+    frame(begin);
+  }
+  modes.forEach((button,j)=>button.onclick=()=>select(j));
+  control.oninput=render;
+  get('[data-next]').onclick=()=>select((mode+1)%3);
+  get('[data-ref]').onclick=()=>{reference=reference==='A'?'B':'A';render();};
+  get('[data-reset]').onclick=()=>{reference='B';control.value='12';select(0);};
+  const expand=get('[data-expand]');
   expand.hidden=!document.fullscreenEnabled;
   expand.onclick=()=>{if(document.fullscreenElement) document.exitFullscreen(); else lab.requestFullscreen();};
-  document.addEventListener('fullscreenchange',()=>{expand.textContent=document.fullscreenElement?'Свернуть ×':'Развернуть ⤢';});
+  document.addEventListener('fullscreenchange',()=>{expand.textContent=document.fullscreenElement?'Свернуть':'Во весь экран';});
   lab.hidden=false;
-  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();}).observe(canvas);
-  media.onchange=()=>{paused=media.matches;sync();};
-  sync();
+  select(0);
 </script>
 <style>
-  #potential {margin:20px 0;scroll-margin:16px}
-  .lab {background:#edf3f8; border-radius:20px; padding:16px 22px 20px;color:#233b52}
-  .lab:fullscreen {overflow:auto;display:grid;align-content:safe center;padding:3vw}
-  header,.view,.buttons,figcaption {display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:space-between}
-  header {margin-bottom:14px}
-  header strong {font-size:1.15rem}
-  button {background:white; border-radius:24px; font-size:.87rem; padding:7px 14px; font-weight:700;color:#26498a}
-  button:hover {background:#e0eafb}
-  .bench,.controls {display:grid;grid-template-columns: .9fr 1.1fr;gap:18px}
-  .bench {background:white;border-radius:14px;overflow:hidden}
-  .diagram,.relief {padding:16px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
-  figcaption {font-size:1rem;font-weight:700}
-  figcaption span,.view span {font-size:.83rem;font-weight:500}
-  .diagram :global(svg) {margin:auto}
-  .diagram :global([data-wire="2"]) {color:#0f7274}
-  .diagram :global([data-amps]) {font-size:17px;font-style:normal}
-  .relief {background:#f7fafd}
-  canvas {display:block;width:100%;max-height:48vh;object-fit:contain;touch-action:pan-y;cursor:grab}
-  .controls {align-items:center;margin-top:16px}
-  .buttons {justify-content:flex-start}
-  label {display:block;font-weight:600}
-  output {float:right;color:#214e99;font-weight:700}
-  input {display:block;width:100%;margin:10px auto 14px}
-  .reading {padding-left:18px}
-  .formula {font:clamp(1.13rem,1.9vw,1.5rem) var(--math);margin-bottom:6px}
+  .lab {display:grid;grid-template-columns:minmax(0,1fr) clamp(335px,29vw,500px);border:1px solid #cedae9;border-radius:20px;overflow:hidden;background:white;color:#173249}
+  .lab:fullscreen {overflow:auto;align-content:safe center;border:none;border-radius:0}
+  .scene {display:flex;flex-direction:column;justify-content:space-between;min-width:0;background:#f4f8fc}
+  .views,.buttons,.ticks {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .views {padding:18px 20px 0}
+  button {padding:8px 13px;font-size:.9rem;font-weight:700;border-radius:9px;color:#254a84;background:#e4edf7}
+  button[aria-pressed=true] {color:white;background:#244974}
+  button:hover {text-decoration:underline}
+  [data-expand] {margin-left:auto;background:transparent}
+  svg {display:block; width:100%;height:auto;max-height:64vh;overflow:visible}
+  .lab:fullscreen svg {max-height:80vh}
+  svg path {fill:none;stroke-linejoin:round;stroke-linecap:round}
+  .outer,.active {fill:none;stroke:currentColor;stroke-width:3.2;color:#415e8a}
+  .active {color:#006b63;stroke-width:3.8}
+  svg text {fill:currentColor;stroke:none;text-anchor:middle;font:600 23px Manrope,sans-serif}
+  [data-drop] {color:#80501a}
+  .point {color:#3f54ae;fill:currentColor}
+  .inner {color:#a24a14}
+  .point .letter {font:italic 28px var(--math)}
+  [data-scale] text {font-size:16px;color:#4d657e}
+  .caption-line {min-height:4.7rem;font-size:.92rem;max-width:70ch;margin:0 auto;text-align:center;padding:10px 18px 18px}
+  .controls {align-self:center;padding:clamp(18px,2.3vw,48px)}
+  h2 {font-size:clamp(1.18rem,1.65vw,1.65rem)}
+  p {margin:12px 0}
+  .switch {padding:11px 17px;color:white;background:#2651d6}
+  .tune {margin:24px 0 12px;padding-top:16px;border-top:1px solid #cfdeeb;font-weight:700}
+  output {float:right;color:#254db9}
+  input {display:block;width:100%;margin:10px 0 2px;cursor:pointer}
+  .ticks {justify-content:space-between;color:#557089;font-size:.77rem}
+  .reading {color:#005e57}
+  .reading small {display:block;margin:14px 0 4px}
+  .formula {font:1.55rem var(--math)}
   .frac {display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.93em}
   .frac span:first-child {border-bottom:1px solid;padding:0 6px}
   sub {font-size:.7em}
-  p,details,#potential>a {display:block;max-width:var(--reading);margin:16px auto}
-  summary {font-weight:700}
-  @media(max-width:800px){.bench,.controls {grid-template-columns:1fr}.reading{padding:0}}
-  @media print {.lab {display:none}}
+  .buttons button {font-size:.84rem;padding:8px 10px}
+  @media(max-width:900px){.lab {grid-template-columns:minmax(0,1fr)} .views{padding:12px;gap:4px}.views button {font-size:.78rem;padding:6px}}
 </style>

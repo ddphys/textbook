@@ -6,11 +6,19 @@ interface Props {
 }
 const {arrows,boundary=false,lab=false}=Astro.props;
 const actual=arrows==='actual';
-const description='Шины A и B соединены тремя ветвями. В левой и средней плюс источника сверху. '+
+const description='Точка A на верхнем проводе, точка B на нижнем. Между проводами три ветви. В левой и средней плюс источника сверху. '+
   (lab?'Средняя точка D под источником 4 В.':'Слева 12 В и 2 Ом, в середине 4 В и 4 Ом, справа 4 Ом. Приборы на верхнем проводе слева от среднего отвода.')+
   (actual?' Слева 2,5 А вверх, в середине 0,75 А вниз, справа 1,75 А вниз.':arrows?' Положительное направление вниз.':'');
 ---
 <svg viewBox={lab?"0 64 464 260":"0 0 464 320"} role="img" aria-label={description}>
+  {arrows==='chosen' && <g data-conductors aria-hidden="true">
+    <g fill="none" stroke-width="10" stroke-linecap="round" opacity=".25">
+      <path stroke="#4364da" d="M67 148V117Q67 95 89 95H129 M167 95H375Q397 95 397 117V208 M232 95V148 M103 95V52Q103 34 121 34H129 M167 34H175Q193 34 193 52V95"/>
+      <path stroke="#c37a13" d="M67 253V271Q67 292 89 292H375Q397 292 397 271V253 M232 253V292"/>
+    </g>
+    <text x="328" y="80" color="#3451a4">верхний провод</text>
+    <text x="328" y="313" color="#875211">нижний провод</text>
+  </g>}
   <g class="wire">
     {boundary&&<rect x="42" y="71" width="70" height="60" rx="20" stroke="#b07c44" stroke-dasharray="5 5" fill="#fff8ec"/>}
     <path d="M67 148V117Q67 95 89 95H129 M167 95H375Q397 95 397 117V148 M67 244V271Q67 292 89 292H375Q397 292 397 271V244"/>
@@ -48,7 +56,7 @@ const description='Шины A и B соединены тремя ветвями.
           <path d="M0 -18V17" stroke-dasharray={actual?undefined:'4 5'}/>
           <path d="M-5 9Q-2 12 0 18Q2 12 5 9"/>
         </g>
-        <text data-amps={i} x={i===2?-36:39} y="123">
+        <text data-amps={i} x={i===2?-36:boundary&&i===0?87:39} y={boundary&&i===0?136:123}>
           {actual?['2,5 А','0,75 А','1,75 А'][i]:<>I<tspan dy="5" font-size="14">{i+1}</tspan></>}
         </text>
       </g>}
@@ -63,4 +71,5 @@ const description='Шины A и B соединены тремя ветвями.
   .nodes,.middle {font-style:italic;font-size:22px;color:#4859ad;fill:currentColor}
   .middle {color:#a9551e}
   .sign {font-size:18px}
+  [data-conductors] {display:none;font:600 13px Manrope,sans-serif}
 </style>

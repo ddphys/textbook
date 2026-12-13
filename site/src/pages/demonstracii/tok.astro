@@ -1,0 +1,39 @@
+---
+import Book from '../../layouts/Book.astro';
+import PotentialLab from '../../components/PotentialLab.astro';
+const chapter=import.meta.env.BASE_URL+'razvoroty/potencialy-uzlov/';
+---
+<Book title="Когда ток меняет направление">
+  <article class="wrap">
+    <nav><a href={chapter+'#board'}>← К доске решения</a><a href={import.meta.env.BASE_URL+'#map'}>Карта задач</a></nav>
+    <h1>Когда ток меняет направление?</h1>
+    <p>В средней ветви источник на 4 В и резистор на 4 Ом. Менять будем только левый источник. Можно ли так развернуть ток в средней ветви?</p>
+    <PotentialLab />
+    <details>
+      <summary>Проверить расчётом без ползунка</summary>
+      <p>Когда ток в средней ветви равен нулю, на её резисторе нет падения напряжения. У D и B одинаковый потенциал. Значит, между A и B ровно 4 В.</p>
+      <p>Через правую ветвь тогда идёт 1 А вниз. Значит, через левую идёт 1 А вверх. На левом резисторе напряжение 2 В. Какую ЭДС должен иметь левый источник, чтобы между A и B осталось 4 В?</p>
+      <details><summary>Сверить значение</summary><p>Нужно 4 + 2 = 6 В. Установите это значение и проверьте знак тока при небольшом изменении ЭДС в каждую сторону.</p></details>
+    </details>
+    <nav><a href={chapter+'#board'}>Вернуться к разбору</a><a href={chapter+'#решите-сами'}>К самостоятельным задачам →</a></nav>
+  </article>
+</Book>
+<script>
+  import {roundNumber} from '../../lib/course';
+  const step=new URLSearchParams(location.search).get('step');
+  const round=roundNumber();
+  document.querySelectorAll<HTMLAnchorElement>('article nav a').forEach(link=>{
+    const params=new URLSearchParams();
+    if(round) params.set('round',String(round));
+    if(step && /^[1-7]$/.test(step) && link.hash==='#board') params.set('step',step);
+    link.search=params.toString();
+  });
+</script>
+<style>
+  .wrap {width: min(96%, 1920px)}
+  nav {display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:18px 0;font-size:.9rem;font-weight:600}
+  h1 {font-size:clamp(1.6rem,3vw,2.55rem)}
+  article>p {max-width:86ch;margin:12px 0 22px;font-size:1.05rem}
+  details {padding:14px 0;max-width:78ch}
+  summary {font-weight:700}
+</style>
