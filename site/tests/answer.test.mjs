@@ -3,12 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { checkAnswer, gradeTasks, validateRule } from '../src/lib/answer.ts';
 
-// Exercise the actual numeric rules in both published chapters.
+// Exercise the actual numeric rules in the published chapter.
 const cases = {
-  'most-90': ['30', '29.5', '30.5'],
-  'ves-na-mostu': ['12', '11.9', '12.1'],
-  'mertvaya-petlya': ['25', '24.5', '25.5'],
-  'shayba-na-polusfere': ['20', '19.9', '20.1'],
   'uzly-v1-v': ['0', '-0.009', '0.001'],
   'uzly-v1-a': ['3.438', '3.43', '3.439'],
   'uzly-v1-r4': ['10', '9.5', '10.5'],
@@ -18,7 +14,7 @@ const cases = {
   'uzly-most': ['0.857', '0.856', '0.866'],
 };
 const rules = new Map();
-for (const chapter of ['uslovie-otryva', 'potencialy-uzlov']) {
+for (const chapter of ['potencialy-uzlov']) {
   const url = new URL('../src/content/razvoroty/' + chapter + '.mdx', import.meta.url);
   for (const [tag] of readFileSync(url, 'utf8').matchAll(/<Answer\s[^>]*\/>/g)) {
     const id = /id="([^"]+)"/.exec(tag)[1];
