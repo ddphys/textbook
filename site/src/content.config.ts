@@ -4,7 +4,7 @@ import { glob, file } from 'astro/loaders';
 
 // Задачник (решение владельца 2026-12-13): раздел → очаг → идея → задача.
 // Порядок заполнения и требования — docs/tasks/15-chatgpt-zadachnik.md.
-const razdel = z.enum(['mehanika', 'termodinamika', 'elektrodinamika', 'optika', 'kvantovaya']);
+const razdel = z.enum(['mehanika', 'termodinamika', 'elektrodinamika', 'optika', 'kvantovaya', 'drugoe']);
 // id записи — имя файла как есть: коды идей пишутся заглавными (E-NODE).
 const asIs = ({ entry }: { entry: string }) => entry.replace(/\.md$/, '');
 const svg = z.string().regex(/^[0-9a-z-]+\.svg$/, 'Рисунок — SVG из site/public/risunki/');
@@ -89,19 +89,21 @@ export const collections = {
   zadachi: defineCollection({
     loader: glob({ pattern: '*.md', base: './src/content/zadachi', generateId: asIs }),
     schema: z.object({
-      nazvanie: z.string().max(60),
+      nazvanie: z.string().max(80),
       razdel,
       istochnik,
       // Совпадающие постановки из индекса: отдельных файлов у них нет.
       dubli: z.array(z.string()).default([]),
       tekst: z.enum(['doslovno', 'net']),
       risunki: z.array(z.object({ fajl: svg, chto: z.enum(['uslovie', 'reshenie']) })).default([]),
-      razbor: z.array(shag).min(1).max(8).refine(
+      // Раскладка на идеи. Пусто, пока задача только перенесена.
+      razbor: z.array(shag).max(8).default([]).refine(
         steps => steps.filter(s => s.rol === 'klyuchevaya').length <= 2,
         'Не больше двух ключевых идей на задачу',
       ),
       otvet_oficialnyj: z.string().optional(),
-      reshenie_oficialnoe: z.boolean().default(false),
+      // Официальное решение дословно, если оно есть в источнике.
+      reshenie_oficialnoe: z.string().optional(),
       kriterii: z.array(z.object({ opisanie: z.string(), bally: z.number().int() })).default([]),
       proverka: z.array(proverka).default([]),
       pometki: z.string().optional(),
