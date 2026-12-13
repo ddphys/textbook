@@ -14,7 +14,6 @@ import Shpargalka from '../../components/Shpargalka.astro';
 import Criteria from '../../components/Criteria.astro';
 import Rail from '../../components/Rail.astro';
 import NodeBoard from '../../components/NodeBoard.astro';
-import PotentialLab from '../../components/PotentialLab.astro';
 import RailExperiment from '../../components/RailExperiment.astro';
 
 <Karta
@@ -43,7 +42,9 @@ import RailExperiment from '../../components/RailExperiment.astro';
 
 Оставим средний источник прежним, а ЭДС левого будем менять. Может ли от этого ток в средней ветви пойти в другую сторону? Найдите значение $E_1$, при котором ток в ней исчезает. Затем проверьте свой прогноз.
 
-<PotentialLab />
+<div id="potential">
+  <a class="btn-run" href="/textbook/demonstracii/tok/">Открыть демонстрацию →</a>
+</div>
 
 ## Зачем нужен потенциал узла
 

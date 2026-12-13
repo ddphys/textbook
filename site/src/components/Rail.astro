@@ -48,7 +48,7 @@ const description='Шины A и B соединены тремя ветвями.
           <path d="M0 -18V17" stroke-dasharray={actual?undefined:'4 5'}/>
           <path d="M-5 9Q-2 12 0 18Q2 12 5 9"/>
         </g>
-        <text data-amps={i} x={i===2?-36:39} y="123">
+        <text data-amps={i} x={i===2?-36:boundary&&i===0?87:39} y={boundary&&i===0?136:123}>
           {actual?['2,5 А','0,75 А','1,75 А'][i]:<>I<tspan dy="5" font-size="14">{i+1}</tspan></>}
         </text>
       </g>}

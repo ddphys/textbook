@@ -1,127 +1,119 @@
 ---
-import {topics, rounds} from '../lib/course';
+import {topics, comparisons, rounds, target} from '../lib/course';
 const base=import.meta.env.BASE_URL;
 ---
-<section id="map" data-base={base} aria-label="Карта задач">
-  <div class="bar">
+<section id="map" aria-label="Карта задач" data-base={base}>
+  <header>
     <h2>Карта задач</h2>
     <div hidden data-switch>
-      {['Все связи','1 · Разбор','2 · Повторение','3 · Углубление'].map((label,n)=>
+      {['Все задачи','1 · Разбор','2 · Повторение','3 · Углубление'].map((label,n)=>
         <button data-round={n} aria-pressed={n===0}>{label}</button>)}
     </div>
-  </div>
+  </header>
   <p role="status">{rounds[0]}</p>
-  {topics.map(({slug,title,field,links},i)=>{
-    const url=base+'razvoroty/'+slug+'/';
-    return <section class="row" data-topic={i}>
-      <div class="topic">
-        <small>{field}</small><a href={url}>{title}</a>
-        <span data-stats>{links.length-1} задачи</span>
-        {i===1?<a class="aside" href={url+'#potential'}>Опыт со знаком тока</a>:
-          <a class="aside" href={url+'#где-ещё-работает-это-условие'}>Предел и отрыв</a>}
-      </div>
-      <div class="chart">
-        <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true" class="lines">
-          <defs><marker id={'to'+i} markerWidth="6" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0L6 3.5L0 7Z" fill="#768da8"/></marker></defs>
-          {links.map(({from},j)=>from!==undefined&&
-            <path data-edge={j} d={['','M295 150C330 150 317 75 351 75','M295 150C330 150 317 225 351 225','M648 75H703','M648 75C683 75 670 225 703 225'][j]}
-              fill="none" stroke="#768da8" stroke-width="1.8" marker-end={'url(#to'+i+')'} />)}
-        </svg>
-        {links.map(({title,source,id,from,idea,given,round},j)=>
-          <a href={url+'#'+id} data-point={j} data-go={round} data-id={id}
-            class:list={['card',{'long':i===1&&j===2}]}>
-            <div class="meta"><small>{source}</small><small data-state></small></div>
-            <div class="content">
-              <div><strong>{title}</strong><span>{given}</span></div>
-              <svg viewBox="0 0 82 66" aria-hidden="true" class="mini">
-                {i===0 ? <>
-                  {j<3 && <>
-                    <path d={j===1?'M3 52Q41 32 79 52':'M3 57Q41 16 79 57'}/>
-                    <rect x="32" y={j===1?32:26} width="18" height="10" rx="3"/>
-                    <path d="M41 25V6m-4 5 4-5 4 5M41 38V61m-4-5 4 5 4-5"/>
-                  </>}
-                  {j===3 && <><path d="M2 5Q10 56 34 56H80"/><circle cx="46" cy="34" r="22"/><rect x="39" y="13" width="14" height="7" rx="2"/></>}
-                  {j===4 && <><path d="M6 56A35 35 0 0 1 76 56ZM41 56L63 29M41 56V21" /><circle cx="66" cy="25" r="4"/></>}
-                </> : j===2 ? <>
-                  <path d="M12 6H68V60H12ZM12 33H68"/>
-                  {[12,68].map(x=>[13,41].map(y=><rect x={x-4} y={y} width="8" height="12"/>))}
-                  <rect x="31" y="29" width="18" height="8"/>
-                </> : <>
-                  <path d="M7 9H75M7 57H75"/>
-                  {(j===0?[7,41,75]:[7,30,52,75]).map(x=><>
-                    <path d={'M'+x+' 9V57'}/>
-                    {x!==75&&<g transform={'translate('+x+' 23) scale(1 '+(j===3&&x===7?-1:1)+')'}>
-                      <path stroke="white" stroke-width="4" d="M0 -2V2"/>
-                      <path d="M-7 -2H7M-3 2H3"/>
-                    </g>}
-                    <rect x={x-4} y="35" width="8" height="13"/>
-                  </>)}
-                </>}
-              </svg>
-            </div>
-            <div class="why">{from!==undefined&&<span class="origin">Из «{links[from].title}» · </span>}{idea}</div>
-          </a>)}
-      </div>
-    </section>
-  })}
-  <details>
-    <summary>Почему минус в этих двух темах читается по-разному?</summary>
-    Отрицательный ток течёт против выбранной стрелки. Отрицательная реакция при расчёте на выпуклом мосту означала бы, что дорога должна тянуть колёса вниз. Без крепления это невозможно. Проверьте, сохраняется ли контакт.
-  </details>
+  <div class="atlas">
+    <div class="heading">
+      <div class="guide">Приём решения</div>
+      {topics.map(({slug,title,field},i)=>
+        <a class="subject" data-subject={i} href={base+'razvoroty/'+slug+'/'}>
+          <div>
+            <small>{field} <span data-stats></span></small>
+            <h3>{title}</h3>
+          </div>
+          <svg class="drawing" viewBox="0 0 174 100" aria-hidden="true">
+            {i===0 ? <>
+              <path d="M3 82 Q84 23 171 82" stroke-width="3"/>
+              <path d="M4 87 Q84 28 170 87" opacity=".45"/>
+              <path d="M86 55V97 M47 62L70 97 M125 62L102 97" stroke-dasharray="3 4" opacity=".55"/>
+              <path d="M60 45 Q60 41 65 40L72 39L78 32H95Q99 32 107 40L113 42V48H60Z" fill="currentColor"/>
+              <path d="M76 39L81 34H94L101 39Z" fill="white" stroke="none"/>
+              <circle cx="72" cy="48" r="4" fill="white"/><circle cx="103" cy="48" r="4" fill="white"/>
+              <path d="M86 28V4M82 10L86 4L90 10M86 56V83M82 77L86 83L90 77"/>
+            </> : <>
+              <path d="M18 37V24Q18 13 29 13H145Q156 13 156 24V76Q156 87 145 87H29Q18 87 18 76V44 M87 13V37M87 44V87"/>
+              {[18,87].map(x=><path d={'M'+(x-12)+' 37h24m-18 7h12'} stroke-width="2.5"/>)}
+              {[18,87,156].map(x=><rect x={x-6} y="54" width="12" height="22" rx="2.5" fill="white"/>)}
+              {[13,87].map(y=><circle cx="87" cy={y} r="3" fill="currentColor"/>)}
+              <path d="M35 66V45l-4 6m4-6 4 6M137 45V66l-4-6m4 6 4-6"/>
+            </>}
+          </svg>
+        </a>)}
+    </div>
+    {comparisons.map(({name,question,points,contrast},row)=>
+      <section class="pair" aria-labelledby={'pair-'+row}>
+        <div class="skill">
+          <h3 id={'pair-'+row}>{name}</h3>
+          <p>{question}</p>
+          <button hidden data-compare aria-controls={'contrast-'+row} aria-expanded="false">Сопоставить</button>
+        </div>
+        {points.map((ids,i)=>{
+          const topic=topics[i];
+
+          return <div class="study" data-topic={i}>
+            {ids.map(j=>{
+              const {title,source,given,round,from,idea}=topic.links[j];
+              return <a class="entry" href={base+target(i,j)} data-link={j} data-go={round}>
+                <small><span class="field">{topic.field} · </span>{source}<span data-state></span></small>
+                <strong>{title}</strong>
+                <span>{given}</span>
+                <span class="relation">{from===undefined ? idea : topic.links[from].title+' → '+idea}</span>
+              </a>
+            })}
+          </div>
+        })}
+        <p class="contrast" id={'contrast-'+row} hidden>{contrast}</p>
+      </section>)}
+  </div>
 </section>
 <script>
-  import {topics,rounds,roundNumber,destination} from '../lib/course';
+  import {topics,rounds,roundNumber,destination,target} from '../lib/course';
   import {record} from '../lib/storage';
   const map=document.querySelector<HTMLElement>('#map')!;
-  const rows=map.querySelectorAll<HTMLElement>('[data-topic]');
   const buttons=map.querySelectorAll<HTMLButtonElement>('[data-round]');
+  const links=map.querySelectorAll<HTMLAnchorElement>('[data-link]');
+  const topicId=(a:HTMLElement)=>Number(a.parentElement!.dataset.topic);
+
   function select(n:number,save=true){
     buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===n)));
     map.querySelector('[role=status]')!.textContent=rounds[n];
-    rows.forEach((row,i)=>{
-      row.querySelectorAll<HTMLAnchorElement>('[data-point]').forEach(link=>{
-        const selected=n!==0 && Number(link.dataset.go)===n;
-        link.classList.toggle('chosen',selected);
-        link.href=map.dataset.base!+(selected?destination(i,n):'razvoroty/'+topics[i].slug+'/#'+link.dataset.id);
-      });
+    links.forEach(link=>{
+      const i=topicId(link);
+
+      const selected=n!==0 && Number(link.dataset.go)===n;
+      link.classList.toggle('chosen',selected);
+      link.href=map.dataset.base!+(selected ? destination(i,n) :
+        target(i,Number(link.dataset.link)));
     });
     if(save) history.replaceState(null,'',location.pathname+(n?'?round='+n:'')+'#map');
   }
-  // Focus a task to trace the ideas it draws on. Never hide alternative entries.
-  rows.forEach((row,i)=>{
-    const nodes=row.querySelectorAll<HTMLElement>('[data-point]');
-    const edges=row.querySelectorAll<SVGPathElement>('[data-edge]');
-    function trace(target?:number) {
-      const chain=new Set<number>();
-      while(target!==undefined && !chain.has(target)){
-        chain.add(target);
-        target=topics[i].links[target].from;
-      }
-      nodes.forEach((node,j)=>node.classList.toggle('path',chain.has(j)));
-      edges.forEach(edge=>edge.classList.toggle('path',chain.has(Number(edge.dataset.edge))));
-    }
-    nodes.forEach((node,j)=>{
-      node.onmouseenter=node.onfocus=()=>trace(j);
-      node.onmouseleave=node.onblur=()=>trace();
-    });
-  });
   function report(){
-    rows.forEach((row,i)=>{
-      const {slug,links}=topics[i];
+    const stats=map.querySelectorAll('[data-stats]');
+    topics.forEach(({slug,links:tasks},i)=>{
       const book=record(slug);
       let solved=0;
-      row.querySelectorAll<HTMLElement>('[data-point]').forEach((link,j)=>{
-        if(!j) return;
-        const task=links[j].id.slice(5);
+      links.forEach(link=>{
+        if(topicId(link)!==i) return;
+        const {id}=tasks[Number(link.dataset.link)];
+        if(!id.startsWith('task-')) return;
+        const task=id.slice(5);
         const state=book.practice?.[task];
         if(state) solved++;
         const hints=book.hints[task]?.length;
-        link.querySelector('[data-state]')!.textContent=(state?'Верно':state===false?'Проверить':'')+
-          (hints?(state==null?'':' · ')+'подсказок '+hints:'');
+        const marks=[state?'Верно':state===false?'Проверить':'',hints?'Подсказок '+hints:''].filter(Boolean);
+        link.querySelector('[data-state]')!.textContent=marks.length?' · '+marks.join(' · '):'';
       });
-      row.querySelector('[data-stats]')!.textContent='Решено '+solved+' из '+(links.length-1);
+      stats[i].textContent=' · Решено '+solved+' из '+tasks.filter(t=>t.id.startsWith('task-')).length;
     });
   }
+  map.querySelectorAll<HTMLButtonElement>('[data-compare]').forEach(button=>{
+    const note=document.getElementById(button.getAttribute('aria-controls')!)!;
+    button.hidden=false;
+    button.onclick=()=>{
+      note.hidden=!note.hidden;
+      button.textContent=note.hidden?'Сопоставить':'Скрыть пояснение';
+      button.setAttribute('aria-expanded',String(!note.hidden));
+    };
+  });
   buttons.forEach((button,i)=>button.onclick=()=>select(i));
   map.querySelector<HTMLElement>('[data-switch]')!.hidden=false;
   select(roundNumber(),false);
@@ -130,56 +122,51 @@ const base=import.meta.env.BASE_URL;
   window.addEventListener('storage',report);
 </script>
 <style>
-  #map {margin:24px auto;scroll-margin:12px}
-  .bar,.meta,.content {display:flex;align-items:center;justify-content:space-between;gap:6px}
-  .bar,.meta {flex-wrap:wrap}
-  h2 {font-size:1.5rem}
-  button {padding:7px 15px;border-radius:7px;background:white;font-size:.9rem;font-weight:700}
+  #map { margin-top:28px;scroll-margin-top:16px }
+  header,.subject {display:flex;align-items:center;justify-content:space-between;gap:10px}
+  header {flex-wrap:wrap}
+  h2 {font-size:1.55rem}
+  button {padding:7px 14px;background:white;border-radius:24px;font-size:.9rem;font-weight:700}
   button:hover {background:var(--card)}
-  button[aria-pressed=true] {color:white;background:#254db9}
-  p {margin:12px 0 16px;color:var(--secondary);font-size:.94rem}
-  .row {display:grid;grid-template-columns:17% 1fr;gap:12px;padding:16px 10px 16px 0;border-top:1px solid #c8d3e6;--tone:#254b9d}
-  [data-topic="1"] {--tone:#076c69}
-  .topic {display:flex;flex-direction:column;gap:6px;align-self:center;align-items:flex-start}
-  .topic>a:first-of-type:hover {text-decoration:underline}
-  .topic>a:first-of-type {color:var(--tone);font:550 1.06rem/1.35 var(--display);letter-spacing:-.04em}
-  .topic small,.meta {color:var(--tone);font-weight:700}
-  .topic span,.aside {font-size:.86rem}
-  .topic .aside {margin-top:10px;text-decoration:underline}
-  a {text-decoration:none;color:inherit}
-  a:hover {color:var(--tone);text-decoration:underline}
-  .chart {position:relative;display:grid;grid-template-columns:repeat(3,29.5%);justify-content:space-between;grid-template-rows:1fr 1fr;background:radial-gradient(#d8e1f1 .8px,transparent 1px) 0 0/16px 16px}
-  .lines {position:absolute;width:100%;height:100%;pointer-events:none}
-  .card {position:relative;display:flex;flex-direction:column;justify-content:center;gap:6px;background:white;border:1px solid #c2cfe2;border-left:3px solid var(--tone);border-radius:9px;padding:10px 13px;margin:6px 0;line-height:1.32}
-  [data-point="0"] {grid-column:1;grid-row:1/3;align-self:center}
-  [data-point="1"],[data-point="2"] {grid-column:2}
-  [data-point="3"],[data-point="4"] {grid-column:3}
-  [data-point="1"],[data-point="3"] {grid-row:1}
-  [data-point="2"],[data-point="4"] {grid-row:2}
-  .card.long {grid-column:2/4}
-  .card.path {border-color:var(--tone);background:#f5f9ff}
-  .lines .path {stroke:var(--tone);stroke-width:3}
-  .card:hover,.card.chosen {outline:2px solid var(--tone);outline-offset:1px;text-decoration:none}
-  .card.chosen {background:#eff6ff}
-  .mini {width:26%;min-width:52px;max-width:90px;fill:none;stroke:var(--tone);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
-  .mini :is(circle,rect) {fill:#f2f6fc}
-  .content strong {display:block;margin-bottom:4px;font-size:1rem;line-height:1.2}
-  .content span,.why {font-size:.85rem}
-  .why {color:var(--tone);font-weight:600;border-top:1px solid #e4eaf5;padding-top:6px}
-  .origin {display:none}
-  .meta small {font-size:.75rem}
-  [data-state] {font-weight:600;color:#455675}
-  details {border-block:1px solid #dce5f1;padding:14px 0}
-  summary {font-weight:700}
-  @media(max-width:1100px) {
-    .row {grid-template-columns:1fr}
-    .topic {flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 18px}
-    .topic .aside {margin-top:0}
+  button[aria-pressed=true] {background:var(--accent);color:white}
+  [role=status] {font-size:.96rem;margin:10px 0 20px;color:var(--secondary)}
+  .heading,.pair {display:grid;grid-template-columns:21% 1fr 1fr}
+  .heading {align-items:stretch}
+  .guide {align-self:end;font-weight:700;font-size:.87rem;color:var(--secondary);padding-bottom:18px}
+  .subject,.study {--tone:#264899;--paper:#e6eeff}
+  [data-topic="1"],[data-subject="1"] {--tone:#00645e;--paper:#def5ef}
+  .subject {color:var(--tone);text-decoration:none;background:var(--paper);padding:14px 20px 14px 24px;border-top:3px solid}
+  .subject h3 {font-size:clamp(1rem,1.4vw,1.27rem);margin-top:6px}
+  .drawing {width:32%;max-width:150px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .pair {border-top:1px solid #c9d2e1}
+  .skill {padding:22px 18px 18px 0}
+  .skill h3 {font-size:1rem;line-height:1.3}
+  .skill p {margin:6px 0;color:var(--secondary);font-size:.9rem}
+  [data-compare] {padding:5px 0;color:var(--accent-hover);font-size:.84rem}
+  [data-compare]::after {content:' +'}
+  [data-compare][aria-expanded=true]::after {content:' −'}
+  .study {border-left:1px solid var(--line);display:flex;flex-direction:column}
+  .entry {display:block;flex:1;padding:16px 24px;color:var(--ink);text-decoration:none;font-size:.94rem;line-height:1.42}
+  .entry + .entry {border-top:1px dashed #cbd6e1}
+  small {font-size:.78rem;color:var(--tone);font-weight:700}
+  .entry strong {display:block;margin:3px 0;font-size:1.1rem}
+  .relation {display:block;margin-top:8px;color:var(--tone);font-size:.85rem;font-weight:600}
+  .subject:hover h3,.entry:hover strong {text-decoration:underline;text-underline-offset:3px}
+  .entry:hover,.entry.chosen {background:var(--paper)}
+  .entry.chosen {box-shadow:inset 4px 0 var(--tone)}
+  .field {display:none}
+  .contrast {grid-column:1/-1;background:#f5f6f9;padding:16px 24px;margin:0;font-size:1.04rem}
+  .atlas {border-bottom:1px solid #c9d2e1}
+  @media(max-width:900px) {
+    .heading,.pair {grid-template-columns:1fr 1fr}
+    .guide {display:none}
+    .skill {grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 12px;padding:14px 0 4px}
+    .entry,.subject {padding:12px}
   }
-  @media(max-width:850px) {
-    .chart {display:block}
-    .lines {display:none}
-    .origin {display:inline}
-    .row {padding-right:0}
+  @media(max-width:590px) {
+    .pair,.heading {display:block}
+    .field {display:inline}
+    .study {border-left:2px solid var(--tone);margin-bottom:10px}
+    .drawing {width:26%}
   }
 </style>
