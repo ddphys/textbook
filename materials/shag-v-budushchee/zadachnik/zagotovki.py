@@ -78,9 +78,15 @@ def kriterii(section):
     return out
 
 
+# У второго варианта тот же рисунок, что у первого (сверено с PDF).
+TOT_ZHE_RISUNOK = {'2526-v2-2': '2526-v1-2', '2324-v2-5': '2324-v1-5', '2425-v2-4': '2425-v1-4'}
+# Отдельного «Ответа» в источнике нет: ответ собран из конечных выражений решения.
+OTVET_IZ_RESHENIYA = {'2324-v1-3', '2324-v1-4', '2324-v1-5', '2324-v2-5'}
+
+
 def risunki(tid):
     found = []
-    src = '2526-v1-2' if tid == '2526-v2-2' else tid  # у второго варианта та же схема
+    src = TOT_ZHE_RISUNOK.get(tid, tid)
     if (SVG / f'{src}.svg').exists():
         found.append((f'{src}.svg', 'uslovie'))
     for f in sorted(SVG.glob(f'{tid}-reshenie*.svg')):
@@ -106,6 +112,8 @@ def zagotovka(row, dubli, texts):
             lines += [f'  - {{ fajl: {f}, chto: {c} }}' for f, c in figs]
         answer = doslovno(t.get('Ответ (официальный)'))
         if answer:
+            if row['id'] in OTVET_IZ_RESHENIYA or row['id'].startswith('2425-'):
+                lines.append('otvet_iz_resheniya: true')
             lines.append(f'otvet_oficialnyj: {q(answer)}')
         solution = doslovno(t.get('Решение (официальное)'))
         if solution and solution != 'нет':

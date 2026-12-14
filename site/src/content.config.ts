@@ -101,6 +101,8 @@ export const collections = {
         steps => steps.filter(s => s.rol === 'klyuchevaya').length <= 2,
         'Не больше двух ключевых идей на задачу',
       ),
+      // true, если отдельного «Ответа» в источнике нет и otvet_oficialnyj собран из конечных выражений решения.
+      otvet_iz_resheniya: z.boolean().default(false),
       otvet_oficialnyj: z.string().optional(),
       // Официальное решение дословно, если оно есть в источнике.
       reshenie_oficialnoe: z.string().optional(),

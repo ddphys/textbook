@@ -54,6 +54,11 @@ def parse(tid, body, problems):
             task['gde'] = value
         elif name in ('УСЛОВИЕ', 'ОТВЕТ', 'РЕШЕНИЕ'):
             task[name] = '' if text == NET else text
+            if name == 'ОТВЕТ' and value:
+                if value == 'из решения':
+                    task['otvet_iz_resheniya'] = True
+                else:
+                    problems.append(f'{tid}: после «@@ ОТВЕТ» допустимо только «: из решения»')
         elif name == 'КРИТЕРИИ':
             task['kriterii'] = []
             for line in text.splitlines() if text != NET else []:
@@ -110,6 +115,8 @@ def frontmatter(row, dubli, task, files):
         lines.append('risunki:')
         lines += [f'  - {{ fajl: {f}, chto: {c} }}' for f, c in files]
     if task.get('ОТВЕТ'):
+        if task.get('otvet_iz_resheniya'):
+            lines.append('otvet_iz_resheniya: true')
         lines.append(f'otvet_oficialnyj: {q(task["ОТВЕТ"])}')
     if task.get('РЕШЕНИЕ'):
         lines.append(f'reshenie_oficialnoe: {q(task["РЕШЕНИЕ"])}')
