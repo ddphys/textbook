@@ -1,29 +1,29 @@
-# Задача 04: все годы в текст, дословно
+# Task 04 — Verbatim transcripts for all years
 
-**Кому:** ChatGPT, Astra, усилие High, с поиском и файлами, в том же чате, что задачи 02 и 03.
-**Вложения:** нет. Индекс и образец формата у ChatGPT уже есть: это его собственные `index.md`, `2526.md` и `2425.md`.
-**Что вернуть Claude:** файлы по мере готовности, можно по одному. Claude сверит их с индексом: id, баллы, разделы, повторы, нет ли пересказа. Числа и физику на этом шаге не проверяет ([план](../plan.md#проверка-физики)).
+**ChatGPT, Astra, High, search and files.** Continue the chat for 02 and 03. No initial attachments. ChatGPT already has its own `index.md`, `2526.md` and `2425.md` as format examples.
 
-**Дословно.** В задаче 03 ChatGPT пересказал условия и решения своими словами, хотя просили дословно. Владельцу нужны полные условия, поэтому 2025/26 и 2024/25 переделываются первыми. Из интернета ChatGPT дословно не переписывает, только из файлов, приложенных к чату. Поэтому владелец прикладывает PDF или ZIP каждого года. 2025/26, 2024/25 и 2023/24 так и получены (приняты 2026-12-05). Остальные годы отложены владельцем 2026-12-05, следующий был бы 2022/23.
+Send Claude files as ready, individually if needed. Check against the index for IDs, points, sections, duplicates and paraphrasing. Defer numeric and physics checks per the [plan](../plan.md#проверка-физики).
 
-**Проверка физики** — отдельно, у Gemini: 2024–26 — [задача 05](05-gemini-fizika-2024-26.md).
+**Verbatim required.** Despite instructions, task 03 paraphrased statements and solutions. The owner needs full wording. Redo 2025/26 and 2024/25 first. ChatGPT needs attached files for verbatim transcription. The owner supplies each year's PDF or ZIP. This produced 2025/26, 2024/25 and 2023/24, accepted 2026-12-05. The owner deferred remaining years on 2026-12-05. Next would be 2022/23.
 
-Порядок — от свежих лет к старым: 2023/24 и 2022/23 нужны для сверки сборника, остальных лет текстом у нас нет. Повторы «= id» переписываются коротко. Численные близнецы нужны учебнику: одну задачу пары ученик разбирает, вторую решает сам.
+Gemini checks physics separately for 2024–26 in [task 05](05-gemini-fizika-2024-26.md).
+
+Work newest first. Use 2023/24 and 2022/23 to verify the collection. Other years lack text. Abbreviate `= id` repeats. Keep numeric twins so students can study one and solve the other independently.
 
 ---
 
-## Текст для ChatGPT (копировать отсюда до конца файла)
+## ChatGPT prompt (copy through end of file)
 
-~~~
-Продолжаем. Нужно перевести в текст все годы из твоего index.md.
+```
+Transcribe every year in your index.md.
 
-Главное: условия, решения и критерии — ДОСЛОВНО, слово в слово, как в PDF. Не пересказывай, не сокращай, не излагай своими словами. В 2526.md и 2425.md ты пересказал — так не годится: учебник разбирает именно формулировки задач. Это открытые задания олимпиады, они нужны для внутренней подготовки учеников. Если какой-то фрагмент дословно дать не можешь, так и напиши в «Пометках» и укажи страницу — не заменяй его пересказом.
+Copy statements, solutions and criteria WORD FOR WORD from the PDFs. Never paraphrase, shorten or rephrase. Redo your paraphrases in 2526.md and 2425.md because the textbook examines exact wording. These public olympiad problems serve internal student preparation. If verbatim transcription is impossible, flag the passage and page in notes. Do not substitute a paraphrase.
 
-Порядок и имена файлов (один год — один файл):
-2526.md и 2425.md заново (дословно; твои «Пометки» сохрани), затем 2324.md, 2223.md, 2122.md, 2021.md, 1920.md, 1819.md, 1718.md, 1617.md, 1516.md, 1415.md, 1213.md.
-Если год не помещается в один ответ, дели по вариантам: 1516-1.md, 1516-2.md и т. д. В начале каждого файла укажи, какие варианты в нём. После каждого файла напиши, что осталось; я отвечу «дальше».
+One file per year, in order.
+Redo 2526.md and 2425.md verbatim, keeping your notes. Then 2324.md, 2223.md, 2122.md, 2021.md, 1920.md, 1819.md, 1718.md, 1617.md, 1516.md, 1415.md, 1213.md.
+Split oversized years by variant (1516-1.md, 1516-2.md, etc.). Start each file with the variants covered. Report what remains after each file. I will reply “continue”.
 
-Формат задачи:
+Use this exact Russian record format.
 
 ## <id> (<баллы> баллов)
 Раздел: <раздел>
@@ -39,15 +39,14 @@
 ### Пометки
 <опечатки, противоречия, неразборчивые места; или «нет»>
 
-Правила:
-1. id и баллы — точно как в index.md. Если при переписывании выяснилось, что в индексе ошибка (балл, раздел, повтор), исправь в файле года и перечисли такие исправления в конце файла.
-2. Повторы «= id» переписывай коротко:
+1. Match index.md IDs and points. If a score, section or duplicate is wrong in the index, correct it in the year file and list corrections at the end.
+2. Abbreviate “= id” repeats as follows.
    ## <id> (<баллы> баллов) = <id исходной>
    Отличия: <какие числа или детали другие>
    ### Ответ (официальный)
    ### Пометки
-   Рисунок и решение — только если они отличаются от исходной.
-3. Ничего не исправляй и не решай за авторов. Заметил ошибку или противоречие — отметь в «Пометках». Отдельно задачи не перерешивай.
-4. Скан не разобрать — пиши [неразборчиво: что видно]. Ничего не додумывай.
-5. Для 2023/24 и 2022/23 есть решения и критерии МГТУ — перенеси их полностью: по ним будет сверяться сборник.
-~~~
+   Include diagram and solution only if different from the original.
+3. Never correct source errors or solve problems for the authors. Flag errors and inconsistencies in notes. Do not solve separately.
+4. Mark illegible scans [неразборчиво: что видно]. Never guess.
+5. Include full BMSTU solutions and rubrics for 2023/24 and 2022/23 to check the collection.
+```

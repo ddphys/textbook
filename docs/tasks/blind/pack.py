@@ -1,4 +1,4 @@
-"""Сборка изолированных входов задания 14. Только стандартная библиотека."""
+"""Build isolated task 14 inputs using only the standard library."""
 
 import argparse
 from hashlib import sha256
@@ -11,17 +11,17 @@ CONDITIONS = ROOT / "docs/tasks/14-usloviya-2023-26.md"
 IMAGES = ROOT / "materials/shag-v-budushchee/risunki/originaly"
 TEXT_SHA = "0443c0c23e25c5b03b626d8e32dd678de21cb1fd27b0dcb84481985d5632868e"
 IMAGE_SHA = "02bcfb2b148a0ba8597d0351bcecfc622703ff75cc4767c31dc2d68657f9f1f2"
-PROMPT = """Решите приложенные задачи по физике для 11 класса самостоятельно.
-Используйте только приложенные условия и изображения. Не ищите источники или
-разборы. Сверяйте описание с рисунком, при расхождении укажите его и опирайтесь
-на рисунок. Если данных недостаточно, явно запишите допущения и границы вывода.
-Для каждой задачи приведите номер, ход решения в 5–15 строк, ответ с единицами,
-проверку размерности и предельного случая. Числа проверьте кодом Python, укажите
-метод и результат проверки. Если рисунок недоступен, сообщите об этом.
-Сдайте одну полную первую версию в Markdown.
+PROMPT = """Solve the attached grade 11 physics problems independently.
+Use only the supplied statements and images. Do not search for sources or
+solutions. Compare descriptions with diagrams. Report conflicts and follow
+the diagram. If data are insufficient, state assumptions and limits explicitly.
+Give each problem number, 5–15 lines of reasoning, an answer with units,
+a dimensional check and a limiting case. Check numbers in Python and report
+the method and result. Flag any inaccessible diagram.
+Submit one complete first draft in Markdown.
 """
-# В источнике семь повторов даны только различиями. Подстановки однозначны
-# внутри соответствующего условия. Рисунки берутся по собственным ссылкам.
+# Seven repeats specify differences only. Each replacement is unique
+# within its statement. Use each problem’s own figure link.
 CHANGES = {
     "2324-v2-3": [("L_0=0{,}2", "L_0=0{,}1"), ("V_0=0{,}15", "V_0=0{,}20"),
                   (r"L_{\text{MIN}}=2", r"L_{\text{MIN}}=1{,}5")],
@@ -47,7 +47,7 @@ def inventory(files):
 def inputs():
     data = CONDITIONS.read_bytes()
     if digest(data) != TEXT_SHA:
-        raise ValueError("Повторно проверьте версию условий и все семь наборов отличий")
+        raise ValueError("Recheck the statement version and all seven sets of differences")
     tasks, pictures = {}, {}
     for block in data.decode().split("\n## ")[1:]:
         title, body = block.split("\n", 1)
@@ -69,7 +69,7 @@ def inputs():
         if re.search(r"https?:|Отличия|решени|критери|\d{4}-v[12]-", body, re.I):
             raise ValueError(key)
         if bool(url) == ("Рисунок: нет." in body):
-            raise ValueError(f"Проверьте рисунок {key}")
+            raise ValueError(f"Check the diagram for {key}")
         if url:
             name = url.strip().rsplit("/", 1)[-1]
             if not re.fullmatch(r"\d{4}-v[12]-[1-5]-uslovie\.png", name):
@@ -79,10 +79,10 @@ def inputs():
     expected = {f"{year}-v{v}-{n}" for year in (2324, 2425, 2526)
                 for v in (1, 2) for n in range(1, 6)}
     if tasks.keys() != expected or len(pictures) != 18:
-        raise ValueError("Проверьте состав")
+        raise ValueError("Check the problem and figure inventory")
     images = {name: (IMAGES / name).read_bytes() for name in set(pictures.values())}
     if digest(inventory(images).encode()) != IMAGE_SHA:
-        raise ValueError("Повторно проверьте оригинальные вырезки")
+        raise ValueError("Recheck the original image crops")
     return tasks, pictures, images
 
 
@@ -95,17 +95,17 @@ def assemble(count):
         if key in pictures:
             name = pictures[key]
             files[name] = images[name]
-            pages.append(f"![Рисунок к {key}]({name})\n")
+            pages.append(f"![Figure for {key}]({name})\n")
     files["start.md"] = "\n".join(pages).encode()
     return files
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("directory", type=Path, help="Новый каталог вне рабочей копии")
+    parser.add_argument("directory", type=Path, help="New directory outside the working copy")
     dest = parser.parse_args().directory.resolve()
     if dest.is_relative_to(ROOT):
-        parser.error("Выберите каталог вне репозитория")
+        parser.error("Choose a directory outside the repository")
     bundles = {n: assemble(n) for n in (10, 30)}
     dest.mkdir(parents=True, exist_ok=False)
     for count, files in bundles.items():
@@ -116,7 +116,7 @@ def main():
         with ZipFile(path) as archive:
             if set(archive.namelist()) != files.keys() or any(
                     archive.read(k) != v for k, v in files.items()):
-                raise ValueError("Архив не прошёл проверку")
+                raise ValueError("Archive verification failed")
         path.with_suffix(".sha256").write_text(inventory(files), encoding="utf-8")
         print(path.name, len(files), digest(path.read_bytes()))
 

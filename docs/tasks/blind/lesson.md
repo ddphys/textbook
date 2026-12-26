@@ -1,33 +1,33 @@
-# Условия
+# Problems
 
-Решите каждую задачу независимо, пользуясь только этим листом. Покажите выбранные направления, ход решения, проверку размерности и численную проверку кодом. Явно перечислите необходимые допущения. При неоднозначности укажите, какие результаты зависят от прочтения. Не ищите другие материалы. Верните одним сообщением полное решение в Markdown с номерами задач.
+Solve each problem independently using only this sheet. Show your chosen directions, reasoning, dimensional check and numerical verification in code. State necessary assumptions. For ambiguous wording, identify results that depend on interpretation. Do not consult other materials. Return complete numbered solutions in one Markdown message.
 
-Во всех схемах ток установился. Соединительные провода, источники напряжения и измерительные приборы идеальны, если не сказано иначе. Показания приборов дать по модулю, для токов отдельно указать направления. В каждом номере буквенные обозначения вводятся заново.
+All circuits are in steady state. Unless specified otherwise, connecting wires, voltage sources and meters are ideal. Report meter reading magnitudes and give current directions separately. Symbols are local to each problem.
 
 ## 12
 
-Два горизонтальных провода соединены тремя вертикальными ветвями. Слева и в середине сверху вниз стоят источник и резистор. ЭДС соответственно 12 и 4 В, сопротивления 2 и 4 Ом, оба плюса сверху. Справа только резистор 4 Ом. На верхнем проводе между левой и средней ветвями стоит амперметр, на его клеммах вольтметр. Найдите разность потенциалов верхнего и нижнего провода, токи во всех трёх ветвях и показания приборов. Затем оба прибора переставили на верхнем проводе за среднюю ветвь, перед правой. Прежнее место соединено проводом. Повторите расчёт.
+Three vertical branches connect two horizontal wires. From top to bottom, the left and middle branches each have a source followed by a resistor. Their EMFs are 12 and 4 V respectively, with both positive terminals at the top. The resistances are 2 and 4 Ω respectively. The right branch contains only a 4 Ω resistor. An ammeter sits in the upper wire between the left and middle branches, with a voltmeter across its terminals. Find the potential difference between the upper and lower wires, all three branch currents and both meter readings. Then move both meters along the upper wire to between the middle and right branches. Replace their original connection with wire. Repeat the calculation.
 
 ## 23
 
-Между верхним и нижним проводами идут четыре вертикальные ветви. В первых трёх ветвях (считая слева) сверху вниз стоят источник и резистор, в последней только резистор. ЭДС 100, 50 и 200 В. У первого источника плюс снизу, у остальных сверху. Сопротивления слева направо 10, 25, 16 и 10 Ом. Амперметр включён в нижний провод между второй и третьей ветвями. Вольтметр подключён к концам участка сплошного верхнего провода между теми же ветвями. Определите показания в СИ до тысячных. При каком сопротивлении третьего резистора ток через четвёртый станет нулевым? Сопротивление выразите в омах до целых.
+Four vertical branches connect the upper and lower wires. From top to bottom each of the first three branches from the left contains a source and a resistor. The last has only a resistor. The EMFs are 100, 50 and 200 V. The first source has its positive terminal at the bottom, the others at the top. Resistances from left to right are 10, 25, 16 and 10 Ω. An ammeter sits in the lower wire between branches two and three. A voltmeter spans the continuous upper wire between the same branches. Give readings in SI units to three decimal places. What resistance of the third resistor makes the current through the fourth zero? Give the nearest whole ohm.
 
 ## 35
 
-От верхнего провода к нижнему идут две ветви. В левой сверху вниз стоят резисторы 2 Ом и 6 Ом, в правой 6 Ом и 2 Ом. Середины соединены резистором 4 Ом. Верхний провод подключён к плюсу источника 12 В, нижний к минусу. Найдите ток через средний резистор в амперах до тысячных.
+Two branches connect the upper wire to the lower wire. From top to bottom the left branch contains 2 Ω and 6 Ω resistors, the right 6 Ω and 2 Ω. A 4 Ω resistor joins their midpoints. The upper wire connects to the positive terminal of a 12 V source, the lower to the negative terminal. Find the current through the middle resistor in amperes to three decimal places.
 
 ## 17
 
-Между минусом и плюсом источника 30 В вдоль одной линии нарисованы три резистора по 10 Ом. Обозначим места соединений вдоль этой линии минус, C, D, плюс. Дополнительно минус и D соединены резистором 10 Ом, C и плюс соединены амперметром. Каково его показание?
+Three 10 Ω resistors lie in a line from the negative to the positive terminal of a 30 V source. Label the successive connection points negative, C, D, positive. Another 10 Ω resistor connects negative to D. An ammeter connects C to positive. What does it read?
 
 ## 42
 
-Между минусом и плюсом батареи 12 В вдоль одной линии расположены три резистора 1 Ом, 2 Ом, 2 Ом в указанном порядке. Первый амперметр соединяет точку между первым и вторым резисторами с плюсом. Второй амперметр соединяет точку между вторым и третьим резисторами с минусом. Сопротивления амперметров много меньше сопротивлений резисторов. Найдите показания обоих приборов.
+Three resistors of 1 Ω, 2 Ω and 2 Ω lie in that order along a line from the negative to the positive terminal of a 12 V battery. One ammeter connects the junction of the first two resistors to positive. A second connects the junction of the last two to negative. Ammeter resistances are much smaller than resistor resistances. Find both readings.
 
 ## 31
 
-Между левой и правой вертикальными шинами три ряда по два резистора. Слева направо в верхнем ряду 6 и 2 Ом, в среднем 1 и 3 Ом, в нижнем 3 и 2 Ом. Амперметр соединяет середины верхнего и нижнего рядов. Источник 12 В подключён между серединой среднего ряда и правой шиной. Для указания направления считайте положительным выводом середину среднего ряда. Что покажет прибор?
+Three rows of two resistors connect left and right vertical rails. From left to right, resistances are 6 and 2 Ω in the top row, 1 and 3 Ω in the middle, and 3 and 2 Ω in the bottom row. An ammeter joins the midpoints of the top and bottom rows. A 12 V source connects the middle row's midpoint to the right rail. For direction, take the middle row's midpoint as positive. What does the meter read?
 
 ## 64
 
-Источник 9 В. Между минусом и точкой C стоит резистор 1 Ом, между минусом и D ещё один резистор 1 Ом. Между C и D подключены и амперметр, и резистор 1 Ом. Между D и плюсом подключены и вольтметр, и резистор 4 Ом. Найдите показания приборов.
+A 9 V source has a 1 Ω resistor from negative to C and another 1 Ω resistor from negative to D. Both an ammeter and a 1 Ω resistor connect C to D. Both a voltmeter and a 4 Ω resistor connect D to positive. Find both readings.

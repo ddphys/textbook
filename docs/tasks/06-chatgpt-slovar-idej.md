@@ -1,60 +1,56 @@
-# Задача 06: словарь идей и матрица «задачи × идеи»
+# Task 06 — Idea glossary and problem-by-idea matrix
 
-**Кому:** ChatGPT, Astra, усилие High, в том же чате, что задачи 03 и 04: там уже есть его `index.md`.
-**Вложения:** нет.
-**Зачем:** шаг 3 [плана](../plan.md#порядок). Единица учебника — разворот-идея ([метод](../shag-v-budushchee.md#метод), пп. 2–4). Словарь решает, какие развороты делать и в каком порядке. Утверждает владелец.
-**Что вернуть Claude:** ответ целиком, можно двумя сообщениями (см. текст). Claude сверит матрицу с индексом (все уникальные id, баллы) и пересчитает сводку.
+ChatGPT, Astra, High. Continue the chat for tasks 03 and 04 containing `index.md`. No attachments.
 
-Тексты остальных лет (задача 04) для этой задачи не нужны: хватает сюжетов и приёмов из индекса. Задачи 04 и 06 идут параллельно.
+[Plan step 3](../plan.md#порядок) uses one idea per spread ([method](../shag-v-budushchee.md#метод), items 2–4). The glossary determines spreads and sequence. The owner approves.
+
+Return the full response to Claude, in two messages if needed. Claude checks every unique ID and score against the index and recomputes the summary.
+
+Run 04 and 06 concurrently. Index scenarios and techniques suffice without the remaining transcripts.
 
 ---
 
-## Текст для ChatGPT (копировать отсюда до конца файла)
+## ChatGPT prompt (copy through end of file)
 
-~~~
-Новая задача, параллельно с переписыванием годов. Нужен черновик словаря идей по твоему index.md.
+```
+Draft an idea glossary from your index.md while transcribing the years.
 
-Зачем. Мы делаем учебник к заключительному этапу «Шага в будущее» (физика, 11 класс). Ученик знает школьную программу на уровне ЕГЭ; механику — неплохо, МКТ, термодинамику и электродинамику — слабее. До финала около 3 месяцев. Учебник состоит из разворотов, один разворот — одна идея.
+We are preparing a textbook for the Step into the Future grade 11 physics final in about three months. The student knows the Unified State Exam syllabus and is stronger in mechanics than in molecular kinetic theory, thermodynamics and electrodynamics. Each spread covers one idea.
 
-Что такое идея. Переносимый приём решения, который ученик должен узнать в незнакомой задаче. Примеры:
-- кольцо с малым вырезом = целое кольцо + точечный заряд обратного знака;
-- условие отрыва N = 0;
-- КПД считается только по полученной теплоте.
-Сюжет («сосуд в воде», «линзы в среде») — не идея. Раздел («электростатика») — тоже не идея.
+An idea is a technique students should recognize in unfamiliar problems. Examples include modeling a ring with a small gap as a complete ring plus an opposite point charge, using N = 0 for loss of contact, and counting only heat received in the efficiency denominator. Scenarios (a vessel in water, lenses in a medium) and sections (electrostatics) are distinct from ideas.
 
-Правила словаря:
-1. 20–30 идей на весь корпус 2012/13–2025/26.
-2. Всё, что есть в кодификаторе ЕГЭ по физике, — пометка «база ЕГЭ». Такие вещи не дроби: например, «законы Ньютона для связанных тел» — одна идея, а не пять.
-3. Идеи сверх кодификатора (олимпиадные приёмы, нестандартные модели, нужная математика) — пометка «сверх ЕГЭ». Именно они главные для учебника.
-4. Задача, которая не ложится ни в одну идею, не растягивает словарь: перечисли такие отдельно и предложи новую идею строкой.
+1. Use 20–30 ideas across 2012/13–2025/26.
+2. Label everything in the physics exam specification “exam basics”. Group related basics, e.g. Newton's laws for connected bodies count as one idea.
+3. Mark olympiad techniques, unusual models and required mathematics outside the specification “beyond the exam”. Prioritize these.
+4. List unmatched problems separately with a one-line proposal for each new idea. Keep them outside the glossary.
 
-Сообщение 1.
+Message 1
 
-## Словарь
+## Glossary
 
-| код | идея | приём одним предложением | раздел | база ЕГЭ / сверх ЕГЭ | примеры id (2–4, свежие годы первыми) |
+| Code | Idea | Technique in one sentence | Section | Exam basics / beyond the exam | 2–4 example IDs, newest first |
 
-Код — латиницей, коротко, с буквой раздела: M- механика, T- МКТ и термодинамика, E- электродинамика, O- оптика, Q- квантовая, X- другое.
+Use short Latin codes prefixed M- mechanics, T- molecular kinetic theory and thermodynamics, E- electrodynamics, O- optics, Q- quantum physics or X- other.
 
-## Сводка
+## Summary
 
-| код | уникальных задач (главная идея) | ещё как доп. идея | сумма баллов (главная) | задач 2022/23–2025/26 |
+| Code | Unique problems as main idea | Additional appearances | Total points as main idea | Problems in 2022/23–2025/26 |
 
-## Не легло в словарь
+## Unmatched
 
-| id | почему | предложенная идея |
+| id | Reason | Proposed idea |
 
-## Первые три разворота
+## First three spreads
 
-Для каждого: код идеи; почему она (частота × баллы × слабые разделы ученика × свежие годы); пара официальных задач — одна для пошагового разбора, другая (вариант того же года) для самостоятельного решения; незнакомая задача той же идеи для проверки без подсказок.
+For each, give the code and rationale (frequency × points × weak sections × recency), a pair of official problems for walkthrough and independent work (same year, different variants) and an unfamiliar problem testing the same idea without hints.
 
-Сообщение 2 (после «дальше»).
+Message 2 (after “continue”)
 
-## Матрица
+## Matrix
 
-Одна строка на каждую уникальную задачу индекса, повторы «= id» пропусти. Порядок — как в индексе.
+One row per unique indexed problem, in index order. Skip “= id” repeats.
 
-| id | баллы | раздел | главная идея | доп. идеи (0–2) | уверенность (высокая / средняя / низкая) |
+| id | Points | Section | Main idea | Additional ideas (0–2) | Confidence (high / medium / low) |
 
-После матрицы — ничего.
-~~~
+Stop after the matrix.
+```

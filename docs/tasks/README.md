@@ -1,43 +1,42 @@
-# Задачи для других ИИ
+# Assignments for ChatGPT and Gemini
 
-Задания для ChatGPT и Gemini.
+**ChatGPT uses GitHub** (owner decision, 2026-12-05).
 
-**ChatGPT — через GitHub** (решение владельца 2026-12-05):
-1. Claude пишет задание в этой папке и сливает его в `main`.
-2. Claude даёт владельцу одну строку для ChatGPT: «Задача NN: <ссылка на файл в main>».
-3. ChatGPT читает задание и нужные файлы прямо из репозитория. Работу сдаёт веткой `chatgpt/NN-...` с PR в `main`, в описании PR — отчёт. Если менял `site/`, перед слиянием проверяет `npm ci` и `npm run build`. PR сливает сам.
-4. Владелец пишет Claude «ChatGPT сдал NN». Claude проверяет уже слитую работу и исправляет отдельным PR или ставит ChatGPT задачу на исправление.
+1. Claude writes the brief here and merges it into `main`.
+2. Claude gives the owner one line for ChatGPT, “Task NN — <link to file on main>”.
+3. ChatGPT reads the brief and relevant files in the repository, submits a `chatgpt/NN-...` branch and PR to `main`, and reports in the PR description. For `site/` changes run `npm ci` and `npm run build` before merging. ChatGPT merges its PR.
+4. The owner tells Claude “ChatGPT submitted NN”. Claude checks the merged work and fixes issues in a separate PR or assigns corrections to ChatGPT.
 
-Если у ChatGPT нет записи в репозиторий, ответ идёт файлами через владельца, как раньше.
+If ChatGPT lacks write access, return files through the owner as before.
 
-**Gemini** читает открытый репозиторий по ссылкам, но менять его не может. В задании для него — все нужные ссылки (raw.githubusercontent.com), результат он выдаёт файлом; владелец вставляет текст задания целиком и пересылает файл Claude, Claude кладёт его в репозиторий и проверяет. 2026-12-07 Gemini временно подменяет Astra.
+**Gemini** reads public repository links but cannot edit the repository. Include every required `raw.githubusercontent.com` link. The owner pastes the full brief and forwards Gemini's output file to Claude, who adds it to the repository and checks it. On 2026-12-07 Gemini temporarily substitutes for Astra.
 
-Тексты для ученика исполнитель пишет по [памятке](../stil-teksta.md), после слияния Claude правит язык отдельным PR. Тексты задач олимпиады — всегда дословные: ChatGPT склонен пересказывать, это надо прямо запрещать в задании и проверять при приёмке. Порядок работ — в [плане](../plan.md).
+Contributors follow the [style guide](../stil-teksta.md) for student prose. Claude edits language in a separate PR after merge. Require verbatim olympiad statements explicitly and check on receipt because ChatGPT tends to paraphrase. See the [plan](../plan.md).
 
-## Что включить в новое задание
+## New assignments
 
-При постановке и приёмке сверься с [разобранными ошибками](../lessons.md). Если есть близкий случай, добавь в задание конкретную проверку. Исполнителю без доступа к репозиторию передай её текстом. Пример для автора разбора цепи приведён ниже.
+Check [past cases](../lessons.md) when assigning and accepting work. Include a specific check for each relevant precedent. Copy it into the brief for contributors without repository access. For a circuit walkthrough, for example, use this instruction.
 
-> Сверьте термины первого шага с исходным условием. Отдельно проверьте, не взято ли слово только из нашей подписи к рисунку. Если оно необходимо, покажите на схеме, что оно обозначает. Если без него можно точно назвать предмет школьными словами, используйте их. Сохраните дословное условие. Проверьте подсказки и печать тем же способом.
+> Compare first-step terminology with the original statement. Check whether a term comes only from our diagram caption. If essential, point out its meaning on the circuit. Otherwise use precise school vocabulary. Preserve the verbatim statement. Apply the same check to hints and print.
 
-Для методической задачи укажите, что ученик должен суметь сделать сам. Например, попросите предсказать направление тока до появления стрелки. Это указание получает автор или редактор. В [слепые задания](blind/README.md) её не добавляем.
+For teaching tasks, specify what students must do independently, e.g. predict current direction before the arrow appears. Give this to authors or editors. Omit it from [blind assignments](blind/README.md).
 
-## Задания
+## Assignments
 
-| № | Задача | Кому | Статус |
+| No. | Task | Assignee | Status |
 | --- | --- | --- | --- |
-| 01 | [Сканы 16 полных вариантов → текст](01-gemini-skany.md) | Gemini | отменена |
-| 02 | [Полнота архива, финал 2025/26 и 2026/27, условие 2024–25 в. 1 № 3](02-chatgpt-arhiv.md), [ответ](02-otvet.md) | ChatGPT (Astra, High, поиск) | выполнена |
-| 03 | [Индекс всех задач, текст 2025/26 и 2024/25](03-chatgpt-indeks.md) | ChatGPT (Astra, High, поиск, файлы) | выполнена |
-| 04 | [Все годы в текст дословно, 2024–26 заново](04-chatgpt-tekst-let.md) | ChatGPT (Astra, High, поиск, файлы) | отложена; 2526, 2425, 2324 приняты |
-| 05 | [Независимая проверка физики 2024–26](05-gemini-fizika-2024-26.md), [ответ](05-otvet.md) | Gemini (рассуждение, код) | выполнена |
-| 06 | [Словарь идей и матрица «задачи × идеи»](06-chatgpt-slovar-idej.md), [ответ](06-otvet.md) | ChatGPT (Astra, High) | словарь получен; продолжение — задача 15 |
-| 07 | [Каркас сайта и общий движок](07-chatgpt-karkas-sajta.md), [ответ](07-otvet.md) | ChatGPT (Astra, High, код, файлы) | выполнена |
-| 08 | [Gemini перерабатывает вид сайта](08-gemini-dizajn-sajta.md), [ответ](08-otvet.md) | Gemini (рассуждение) | выполнена; вид не принят владельцем |
-| 09 | [Вид сайта как у ddphys.ru](09-chatgpt-vid-kak-ddphys.md) | ChatGPT (Astra, High, код) | выполнена, проверена Claude |
-| 10 | [Поиск образцов: интерактивные сайты из любых областей](10-poisk-obrazcov.md) | ChatGPT и Gemini (поиск) | выполнена; [ответ ChatGPT](10-otvet-chatgpt.md), [ответ Gemini](10-otvet-gemini.md), отбор — в [референсах](../references.md#отбор-образцов-задача-10) |
-| 11 | [Сквозная сцена в развороте](11-chatgpt-skvoznaya-scena.md) | ChatGPT (Astra, High, код) | выполнена; интерактива вышло слишком много, дальше — сначала текст |
-| 12 | [Демо-разворот как глава учебника](12-chatgpt-glava-otryv.md) | ChatGPT не сдал; сделал Gemini ([вариант для Gemini](12-chatgpt-glava-otryv.md#вариант-для-gemini-2026-12-07-gemini-подменяет-astra)), Claude поправил язык и вёрстку формул | выполнена |
-| 13 | [Глава «Потенциалы узлов»](13-gemini-glava-potencialy-uzlov.md) | Gemini (файлом через владельца) | принята: Claude вернул потерянные рисунки задач, поправил язык и вёрстку |
-| 14 | [Слепая проверка ошибок 2023–26](14-gemini-chatgpt-slepaya-proverka.md), [условия](14-usloviya-2023-26.md) | ChatGPT (все 30) и Gemini (2023/24), самые сильные режимы | выдана |
-| 15 | [Банк задач и карта идей](15-chatgpt-zadachnik.md): [перенос всех задач](15/README.md), словарь идей и раскладка | Gemini (9 чатов) → ChatGPT (проверка) → Claude; раскладка — ChatGPT | выдана: перенос |
+| 01 | [Transcribe 16 scanned papers](01-gemini-skany.md) | Gemini | Canceled |
+| 02 | [Archive coverage, 2025/26 and 2026/27 finals, 2024–25 variant 1 problem 3](02-chatgpt-arhiv.md), [reply](02-otvet.md) | ChatGPT (Astra, High, search) | Done |
+| 03 | [Index all problems and transcribe 2025/26 and 2024/25](03-chatgpt-indeks.md) | ChatGPT (Astra, High, search, files) | Done |
+| 04 | [Transcribe all years verbatim, redo 2024–26](04-chatgpt-tekst-let.md) | ChatGPT (Astra, High, search, files) | Deferred. 2526, 2425 and 2324 accepted |
+| 05 | [Independent physics review for 2024–26](05-gemini-fizika-2024-26.md), [reply](05-otvet.md) | Gemini (reasoning, code) | Done |
+| 06 | [Idea glossary and problem-by-idea matrix](06-chatgpt-slovar-idej.md), [reply](06-otvet.md) | ChatGPT (Astra, High) | Glossary received. Continue in task 15 |
+| 07 | [Site skeleton and shared engine](07-chatgpt-karkas-sajta.md), [reply](07-otvet.md) | ChatGPT (Astra, High, code, files) | Done |
+| 08 | [Site redesign](08-gemini-dizajn-sajta.md), [reply](08-otvet.md) | Gemini (reasoning) | Done. Owner declined design |
+| 09 | [Match ddphys.ru styling](09-chatgpt-vid-kak-ddphys.md) | ChatGPT (Astra, High, code) | Done, checked by Claude |
+| 10 | [Find interactive references across fields](10-poisk-obrazcov.md) | ChatGPT and Gemini (search) | Done. [ChatGPT](10-otvet-chatgpt.md), [Gemini](10-otvet-gemini.md), [shortlist](../references.md#отбор-образцов-задача-10) |
+| 11 | [Continuous scene across a spread](11-chatgpt-skvoznaya-scena.md) | ChatGPT (Astra, High, code) | Done. Too much interaction. Write text first going forward |
+| 12 | [Demo spread as a chapter](12-chatgpt-glava-otryv.md) | ChatGPT did not submit. Gemini completed the [adapted brief](12-chatgpt-glava-otryv.md#вариант-для-gemini-2026-12-07-gemini-подменяет-astra). Claude edited prose and formula layout | Done |
+| 13 | [Node Potentials chapter](13-gemini-glava-potencialy-uzlov.md) | Gemini (file via owner) | Accepted. Claude restored missing diagrams and edited prose and layout |
+| 14 | [Blind error review for 2023–26](14-gemini-chatgpt-slepaya-proverka.md), [statements](14-usloviya-2023-26.md) | ChatGPT (all 30) and Gemini (2023/24), strongest modes | Assigned |
+| 15 | [Problem bank and idea map](15-chatgpt-zadachnik.md), [full transfer](15/README.md), glossary and classification | Gemini (9 chats) → ChatGPT review → Claude. ChatGPT classifies | Transfer assigned |

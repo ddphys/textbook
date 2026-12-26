@@ -1,66 +1,63 @@
-# Задача 10: поиск образцов — интерактивные сайты из любых областей
+# Task 10 — Find interactive references across fields
 
-**Кому:** ChatGPT (Astra, High, поиск) и Gemini (поиск) — один и тот же текст, отдельно, чтобы получить два независимых списка.
-**Зачем:** владельцу нужны образцы вида и подачи шире физики и учебников ([референсы](../references.md), [видение](../vision.md#визуал)). Из найденного Claude соберёт общий список и вынесет приёмы в видение.
-**Что вернуть:**
-- ChatGPT — PR из ветки `chatgpt/10-obrazcy` с файлом `docs/tasks/10-otvet-chatgpt.md` (ответ целиком), сливает сам;
-- Gemini — владелец вставляет текст ниже, ответ целиком передаёт Claude, Claude кладёт его в `docs/tasks/10-otvet-gemini.md`.
+Send the same brief separately to ChatGPT (Astra, High, search) and Gemini (search) for independent lists. The owner wants [references](../references.md) and [presentation ideas](../vision.md#визуал) beyond textbooks and physics. Claude consolidates them and records techniques in the vision.
+
+- ChatGPT submits the complete response in `docs/tasks/10-otvet-chatgpt.md` from `chatgpt/10-obrazcy` and merges its PR.
+- The owner pastes the brief into Gemini and forwards the full response to Claude for `docs/tasks/10-otvet-gemini.md`.
 
 ---
 
-## Текст задания (копировать отсюда до конца файла)
+## Prompt (copy through end of file)
 
-~~~
-Найди мне образцы сайтов, от которых захочется сделать так же. Я делаю интерактивный учебник: длинные страницы, по одной идее на страницу, с живыми моделями, вопросами по ходу текста и пошаговым разбором. Учебник — для подготовки школьников 11 класса к олимпиаде по физике, ученик проходит его сам, с компьютера. Но образцы НЕ обязаны быть про физику и вообще про учёбу. Нужны сайты, где форма подачи сама по себе сильная.
+```
+Find websites whose presentation I would want to emulate. My interactive textbook uses one long page per idea with live models, inline questions and step-by-step walkthroughs. Grade 11 students work independently on desktop to prepare for a physics olympiad. Look beyond physics and education. The presentation itself must stand out.
 
-Что искать — из любых областей, вперемешку:
-- интерактивные объяснения (explorable explanations) по математике, информатике, экономике, биологии, музыке;
-- интерактивная журналистика и рассказ прокруткой (scrollytelling), инфографика;
-- страницы продуктов, где продукт объясняют, а не просто рекламируют: Apple, автомобили, техника, приложения;
-- образовательные платформы и курсы с сильной подачей;
-- музеи, выставки, документация, туториалы в играх — где учат через действие;
-- победители и номинанты конкурсов: Awwwards (Site of the Day/Year), The FWA, Webby Awards, CSS Design Awards, Information is Beautiful Awards, Malofiej, SND, Red Dot (communication design) и похожих. Ищи по архивам наград, а не по памяти.
+Mix fields
 
-Что мне важно в образце (хотя бы одно из):
-1. Вид: современно, дорого, «не квадратно», много воздуха, сильная типографика, светлая основа.
-2. Чередование: короткие порции сменяются крупной общей картиной; ритм страницы разный, а не столбик одинаковых карточек.
-3. Интерактив прямо в тексте: ползунки, «запусти», переключатели условий, модели, которые можно крутить.
-4. Учит через действие: сначала угадай или попробуй, потом объяснение.
-5. Микроотклик: звук, анимация верного и неверного ответа, прогресс.
-6. 3D, которое и есть материал, а не украшение.
+- Explorable explanations in mathematics, computer science, economics, biology and music
+- Interactive journalism, scrollytelling and infographics
+- Product pages explaining how things work (Apple, cars, technology, apps)
+- Well-presented education platforms and courses
+- Museums, exhibitions, documentation and game tutorials that teach through action
+- Winners and nominees from Awwwards (Site of the Day/Year), The FWA, Webby Awards, CSS Design Awards, Information is Beautiful Awards, Malofiej, SND, Red Dot (communication design) and similar competitions. Search award archives directly.
 
-Чего не надо:
-- нейрослоп: одинаковые скруглённые карточки с тенью, градиенты-«конфетки», эмодзи, сетки «иконка + заголовок + две строки»;
-- сайты, которые красивы только на видео, а изнутри — пустые;
-- эти я уже знаю, не включай: ciechanowski.me (Bartosz Ciechanowski), newtons-lab.netlify.app, ddphys.ru.
+Require at least one strength
 
-Правила:
-1. Каждую ссылку открой и проверь, что сайт жив и работает сейчас. Мёртвые не включай; если есть только архив (web.archive.org) — пометь.
-2. Награду указывай, только если нашёл её на странице конкурса, со ссылкой на эту страницу. Не выдумывай.
-3. Не набивай список ради числа. Лучше 20 сильных, чем 50 средних. Цель — 25–40.
-4. Разные области: не больше трети из одной категории.
-5. Для каждого пиши конкретный приём, который стоит взять, а не «красивый дизайн».
+1. Modern, premium, airy, light design with strong typography and soft shapes.
+2. Varied pacing, alternating short passages with overviews.
+3. Inline sliders, run controls, condition switches or rotatable models.
+4. A prediction or attempt before explanation.
+5. Brief sound, correct/incorrect animation or progress feedback.
+6. 3D essential to the subject.
 
-Формат ответа — Markdown, строго так:
+Exclude generic AI styling (identical rounded shadow cards, candy gradients, emoji, icon/title/two-line grids), empty sites impressive only on video, and known examples ciechanowski.me (Bartosz Ciechanowski), newtons-lab.netlify.app and ddphys.ru.
 
-## Лучшие 10
-Таблица: | № | название | ссылка | область | что взять одним предложением |
-Первая строка — самый сильный образец для моего учебника.
+Open every link and check current functionality. Exclude dead sites. Mark archive-only web.archive.org copies. Claim an award only with a link to the competition's own award page. Aim for 25–40 examples. Prefer 20 strong examples to 50 average ones. Cap each category at one third. Name a concrete technique per site.
 
-## Все образцы
-Для каждого:
+Use this Markdown structure.
 
-### <название>
-Ссылка: <URL>
-Область: <объяснение / журналистика / продукт / платформа / музей / игра / другое>
-Награда: <конкурс, год, ссылка на страницу награды — или «нет»>
-Что посмотреть: <конкретная страница или раздел, если сайт большой>
-Что взять: <1–3 конкретных приёма: что именно происходит на экране>
-Чего не брать: <если есть>
-Проверено: <дата, открывается ли без входа и VPN, нужен ли мощный компьютер>
+## Top 10
 
-## Направления
-3–6 общих выводов: какие приёмы повторяются у лучших и как их применить к интерактивному учебнику физики.
+| No. | Name | Link | Field | One technique in a sentence |
 
-После раздела «Направления» — ничего.
-~~~
+Put the strongest fit first.
+
+## All examples
+
+For each site give
+
+### <Name>
+Link — <URL>
+Field — <explanation / journalism / product / platform / museum / game / other>
+Award — <competition, year, award page URL or “none”>
+Where to look — <specific page or section on a large site>
+Adopt — <1–3 techniques describing exactly what happens on screen>
+Avoid — <if applicable>
+Checked — <date, access without login or VPN, hardware demands>
+
+## Directions
+
+Give 3–6 recurring techniques from the strongest examples and how to apply them to an interactive physics book.
+
+Stop after Directions.
+```

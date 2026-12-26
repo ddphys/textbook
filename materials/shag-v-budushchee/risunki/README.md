@@ -1,75 +1,77 @@
-# Рисунки задач «Шаг в будущее»
+# Step into the Future diagrams
 
-Рисунки к условиям и решениям заключительного этапа 2023/24–2025/26, вырезанные из официальных PDF. В текстах задач ([`text/`](../text/README.md)) рисунки пока только описаны словами. Эти вырезки — оригиналы для сверки описаний и для перерисовки в SVG.
+Crops from the official 2023/24–2025/26 final PDFs cover statements and solutions. The [transcripts](../text/README.md) currently describe diagrams in words. Use these originals to check descriptions and redraw SVGs.
 
-Как сделано: страницы PDF отрисованы с разрешением 200 точек на дюйм, рисунки вырезаны и сохранены в цвете: в решениях 2023/24 пометки цветные (красные точки, цифры и нагрузочные прямые, зелёная точка O). В самих PDF рисунки — вставленные картинки из Word, поэтому векторных оригиналов нет.
+PDF pages were rendered at 200 dpi and cropped in color to retain 2023/24 solution annotations (red dots, numerals and load lines, green point O). The PDFs contain Word images without vector originals.
 
-Повторы не вырезаны:
-- 2425-v2-5: рисунок в решении тот же, что в 2425-v1-5;
-- 2526-v2-2: схема та же, что в 2526-v1-2;
-- в решениях 2023/24 повторены рисунки условий (кольцо, шарики, схемы) — взяты только новые рисунки решений.
+Repeated figures omitted
 
-Задач без рисунка в оригинале: 2324-v1-3, 2324-v2-3, 2425-v1-2, 2425-v1-3, 2425-v2-2, 2425-v2-3, 2526-v1-1, 2526-v2-1, 2526-v1-3, 2526-v2-3. У 2425-v1-5 и 2425-v2-5 рисунок только в решении.
+- 2425-v2-5 reuses the 2425-v1-5 solution diagram.
+- 2526-v2-2 reuses the 2526-v1-2 circuit.
+- Only new solution figures were extracted for 2023/24. The ring, balls and circuits repeat the statements.
 
-| Задача | Что | Файл | Источник |
+No original figure for 2324-v1-3, 2324-v2-3, 2425-v1-2, 2425-v1-3, 2425-v2-2, 2425-v2-3, 2526-v1-1, 2526-v2-1, 2526-v1-3 or 2526-v2-3. Only solutions have figures for 2425-v1-5 and 2425-v2-5.
+
+| Problem | Location | File | Source |
 | --- | --- | --- | --- |
-| 2324-v1-1 | условие | [2324-v1-1-uslovie.png](originaly/2324-v1-1-uslovie.png) | [задания 2023/24](https://tasks.olimpiada.ru/upload/files/tasks/170/2023/170-tasks-tit-11-phys_cp-final-23-24.pdf), с. 1 |
-| 2324-v2-1 | условие | [2324-v2-1-uslovie.png](originaly/2324-v2-1-uslovie.png) | [задания 2023/24](https://tasks.olimpiada.ru/upload/files/tasks/170/2023/170-tasks-tit-11-phys_cp-final-23-24.pdf), с. 1 |
-| 2324-v1-2 | условие | [2324-v1-2-uslovie.png](originaly/2324-v1-2-uslovie.png) | [задания 2023/24](https://tasks.olimpiada.ru/upload/files/tasks/170/2023/170-tasks-tit-11-phys_cp-final-23-24.pdf), с. 1 |
-| 2324-v2-2 | условие | [2324-v2-2-uslovie.png](originaly/2324-v2-2-uslovie.png) | [задания 2023/24](https://tasks.olimpiada.ru/upload/files/tasks/170/2023/170-tasks-tit-11-phys_cp-final-23-24.pdf), с. 2 |
-| 2324-v1-4 | условие | [2324-v1-4-uslovie.png](originaly/2324-v1-4-uslovie.png) | [задания 2023/24](https://tasks.olimpiada.ru/upload/files/tasks/170/2023/170-tasks-tit-11-phys_cp-final-23-24.pdf), с. 3 |
-| 2324-v2-4 | условие | [2324-v2-4-uslovie.png](originaly/2324-v2-4-uslovie.png) | [задания 2023/24](https://tasks.olimpiada.ru/upload/files/tasks/170/2023/170-tasks-tit-11-phys_cp-final-23-24.pdf), с. 3 |
-| 2324-v1-5 | условие | [2324-v1-5-uslovie.png](originaly/2324-v1-5-uslovie.png) | [задания 2023/24](https://tasks.olimpiada.ru/upload/files/tasks/170/2023/170-tasks-tit-11-phys_cp-final-23-24.pdf), с. 4 |
-| 2324-v2-5 | условие | [2324-v2-5-uslovie.png](originaly/2324-v2-5-uslovie.png) | [задания 2023/24](https://tasks.olimpiada.ru/upload/files/tasks/170/2023/170-tasks-tit-11-phys_cp-final-23-24.pdf), с. 4 |
-| 2324-v1-1 | решение | [2324-v1-1-reshenie.png](originaly/2324-v1-1-reshenie.png) | [решения 2023/24](https://tasks.olimpiada.ru/upload/files/tasks/170/2023/170-sol-tit-11-phys_cp-final-23-24.pdf), с. 1 |
-| 2324-v1-2 | решение | [2324-v1-2-reshenie.png](originaly/2324-v1-2-reshenie.png) | [решения 2023/24](https://tasks.olimpiada.ru/upload/files/tasks/170/2023/170-sol-tit-11-phys_cp-final-23-24.pdf), с. 2 |
-| 2324-v1-2 | решение, второй рисунок | [2324-v1-2-reshenie-2.png](originaly/2324-v1-2-reshenie-2.png) | [решения 2023/24](https://tasks.olimpiada.ru/upload/files/tasks/170/2023/170-sol-tit-11-phys_cp-final-23-24.pdf), с. 3 |
-| 2324-v2-2 | решение | [2324-v2-2-reshenie.png](originaly/2324-v2-2-reshenie.png) | [решения 2023/24](https://tasks.olimpiada.ru/upload/files/tasks/170/2023/170-sol-tit-11-phys_cp-final-23-24.pdf), с. 3 |
-| 2324-v2-2 | решение, второй рисунок | [2324-v2-2-reshenie-2.png](originaly/2324-v2-2-reshenie-2.png) | [решения 2023/24](https://tasks.olimpiada.ru/upload/files/tasks/170/2023/170-sol-tit-11-phys_cp-final-23-24.pdf), с. 4 |
-| 2425-v1-1 | условие | [2425-v1-1-uslovie.png](originaly/2425-v1-1-uslovie.png) | [`idph11v1.pdf` в ZIP 2024/25](https://olymp.bmstu.ru/sites/default/files/olymp2024-25/zadania/ID/IDPH11.zip), с. 1 |
-| 2425-v2-1 | условие | [2425-v2-1-uslovie.png](originaly/2425-v2-1-uslovie.png) | [`idph11v2.pdf` в ZIP 2024/25](https://olymp.bmstu.ru/sites/default/files/olymp2024-25/zadania/ID/IDPH11.zip), с. 1 |
-| 2425-v1-4 | условие | [2425-v1-4-uslovie.png](originaly/2425-v1-4-uslovie.png) | [`idph11v1.pdf` в ZIP 2024/25](https://olymp.bmstu.ru/sites/default/files/olymp2024-25/zadania/ID/IDPH11.zip), с. 9 |
-| 2425-v2-4 | условие | [2425-v2-4-uslovie.png](originaly/2425-v2-4-uslovie.png) | [`idph11v2.pdf` в ZIP 2024/25](https://olymp.bmstu.ru/sites/default/files/olymp2024-25/zadania/ID/IDPH11.zip), с. 8 |
-| 2425-v1-5 | решение | [2425-v1-5-reshenie.png](originaly/2425-v1-5-reshenie.png) | [`idph11v1.pdf` в ZIP 2024/25](https://olymp.bmstu.ru/sites/default/files/olymp2024-25/zadania/ID/IDPH11.zip), с. 11 |
-| 2526-v1-2 | условие | [2526-v1-2-uslovie.png](originaly/2526-v1-2-uslovie.png) | [`Физ ИД 11 класс 1 вар.pdf` в ZIP 2025/26](https://olymp.bmstu.ru/sites/default/files/olymp2025-26/zadania/ID/Fiz/%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0%20%D0%98%D0%94%2011%20%D0%BA%D0%BB%D0%B0%D1%81%D1%81.zip), с. 1 |
-| 2526-v1-4 | условие | [2526-v1-4-uslovie.png](originaly/2526-v1-4-uslovie.png) | [`Физ ИД 11 класс 1 вар.pdf` в ZIP 2025/26](https://olymp.bmstu.ru/sites/default/files/olymp2025-26/zadania/ID/Fiz/%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0%20%D0%98%D0%94%2011%20%D0%BA%D0%BB%D0%B0%D1%81%D1%81.zip), с. 3 |
-| 2526-v2-4 | условие | [2526-v2-4-uslovie.png](originaly/2526-v2-4-uslovie.png) | [`Физ ИД 11 класс 2 вар.pdf` в ZIP 2025/26](https://olymp.bmstu.ru/sites/default/files/olymp2025-26/zadania/ID/Fiz/%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0%20%D0%98%D0%94%2011%20%D0%BA%D0%BB%D0%B0%D1%81%D1%81.zip), с. 3 |
-| 2526-v1-5 | условие | [2526-v1-5-uslovie.png](originaly/2526-v1-5-uslovie.png) | [`Физ ИД 11 класс 1 вар.pdf` в ZIP 2025/26](https://olymp.bmstu.ru/sites/default/files/olymp2025-26/zadania/ID/Fiz/%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0%20%D0%98%D0%94%2011%20%D0%BA%D0%BB%D0%B0%D1%81%D1%81.zip), с. 3 |
-| 2526-v2-5 | условие | [2526-v2-5-uslovie.png](originaly/2526-v2-5-uslovie.png) | [`Физ ИД 11 класс 2 вар.pdf` в ZIP 2025/26](https://olymp.bmstu.ru/sites/default/files/olymp2025-26/zadania/ID/Fiz/%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0%20%D0%98%D0%94%2011%20%D0%BA%D0%BB%D0%B0%D1%81%D1%81.zip), с. 3 |
+| 2324-v1-1 | Statement | [2324-v1-1-uslovie.png](originaly/2324-v1-1-uslovie.png) | [Problems 2023/24](https://tasks.olimpiada.ru/upload/files/tasks/170/2023/170-tasks-tit-11-phys_cp-final-23-24.pdf), p. 1 |
+| 2324-v2-1 | Statement | [2324-v2-1-uslovie.png](originaly/2324-v2-1-uslovie.png) | [Problems 2023/24](https://tasks.olimpiada.ru/upload/files/tasks/170/2023/170-tasks-tit-11-phys_cp-final-23-24.pdf), p. 1 |
+| 2324-v1-2 | Statement | [2324-v1-2-uslovie.png](originaly/2324-v1-2-uslovie.png) | [Problems 2023/24](https://tasks.olimpiada.ru/upload/files/tasks/170/2023/170-tasks-tit-11-phys_cp-final-23-24.pdf), p. 1 |
+| 2324-v2-2 | Statement | [2324-v2-2-uslovie.png](originaly/2324-v2-2-uslovie.png) | [Problems 2023/24](https://tasks.olimpiada.ru/upload/files/tasks/170/2023/170-tasks-tit-11-phys_cp-final-23-24.pdf), p. 2 |
+| 2324-v1-4 | Statement | [2324-v1-4-uslovie.png](originaly/2324-v1-4-uslovie.png) | [Problems 2023/24](https://tasks.olimpiada.ru/upload/files/tasks/170/2023/170-tasks-tit-11-phys_cp-final-23-24.pdf), p. 3 |
+| 2324-v2-4 | Statement | [2324-v2-4-uslovie.png](originaly/2324-v2-4-uslovie.png) | [Problems 2023/24](https://tasks.olimpiada.ru/upload/files/tasks/170/2023/170-tasks-tit-11-phys_cp-final-23-24.pdf), p. 3 |
+| 2324-v1-5 | Statement | [2324-v1-5-uslovie.png](originaly/2324-v1-5-uslovie.png) | [Problems 2023/24](https://tasks.olimpiada.ru/upload/files/tasks/170/2023/170-tasks-tit-11-phys_cp-final-23-24.pdf), p. 4 |
+| 2324-v2-5 | Statement | [2324-v2-5-uslovie.png](originaly/2324-v2-5-uslovie.png) | [Problems 2023/24](https://tasks.olimpiada.ru/upload/files/tasks/170/2023/170-tasks-tit-11-phys_cp-final-23-24.pdf), p. 4 |
+| 2324-v1-1 | Solution | [2324-v1-1-reshenie.png](originaly/2324-v1-1-reshenie.png) | [Solutions 2023/24](https://tasks.olimpiada.ru/upload/files/tasks/170/2023/170-sol-tit-11-phys_cp-final-23-24.pdf), p. 1 |
+| 2324-v1-2 | Solution | [2324-v1-2-reshenie.png](originaly/2324-v1-2-reshenie.png) | [Solutions 2023/24](https://tasks.olimpiada.ru/upload/files/tasks/170/2023/170-sol-tit-11-phys_cp-final-23-24.pdf), p. 2 |
+| 2324-v1-2 | Solution, second figure | [2324-v1-2-reshenie-2.png](originaly/2324-v1-2-reshenie-2.png) | [Solutions 2023/24](https://tasks.olimpiada.ru/upload/files/tasks/170/2023/170-sol-tit-11-phys_cp-final-23-24.pdf), p. 3 |
+| 2324-v2-2 | Solution | [2324-v2-2-reshenie.png](originaly/2324-v2-2-reshenie.png) | [Solutions 2023/24](https://tasks.olimpiada.ru/upload/files/tasks/170/2023/170-sol-tit-11-phys_cp-final-23-24.pdf), p. 3 |
+| 2324-v2-2 | Solution, second figure | [2324-v2-2-reshenie-2.png](originaly/2324-v2-2-reshenie-2.png) | [Solutions 2023/24](https://tasks.olimpiada.ru/upload/files/tasks/170/2023/170-sol-tit-11-phys_cp-final-23-24.pdf), p. 4 |
+| 2425-v1-1 | Statement | [2425-v1-1-uslovie.png](originaly/2425-v1-1-uslovie.png) | [`idph11v1.pdf` in ZIP 2024/25](https://olymp.bmstu.ru/sites/default/files/olymp2024-25/zadania/ID/IDPH11.zip), p. 1 |
+| 2425-v2-1 | Statement | [2425-v2-1-uslovie.png](originaly/2425-v2-1-uslovie.png) | [`idph11v2.pdf` in ZIP 2024/25](https://olymp.bmstu.ru/sites/default/files/olymp2024-25/zadania/ID/IDPH11.zip), p. 1 |
+| 2425-v1-4 | Statement | [2425-v1-4-uslovie.png](originaly/2425-v1-4-uslovie.png) | [`idph11v1.pdf` in ZIP 2024/25](https://olymp.bmstu.ru/sites/default/files/olymp2024-25/zadania/ID/IDPH11.zip), p. 9 |
+| 2425-v2-4 | Statement | [2425-v2-4-uslovie.png](originaly/2425-v2-4-uslovie.png) | [`idph11v2.pdf` in ZIP 2024/25](https://olymp.bmstu.ru/sites/default/files/olymp2024-25/zadania/ID/IDPH11.zip), p. 8 |
+| 2425-v1-5 | Solution | [2425-v1-5-reshenie.png](originaly/2425-v1-5-reshenie.png) | [`idph11v1.pdf` in ZIP 2024/25](https://olymp.bmstu.ru/sites/default/files/olymp2024-25/zadania/ID/IDPH11.zip), p. 11 |
+| 2526-v1-2 | Statement | [2526-v1-2-uslovie.png](originaly/2526-v1-2-uslovie.png) | [`Физ ИД 11 класс 1 вар.pdf` in ZIP 2025/26](https://olymp.bmstu.ru/sites/default/files/olymp2025-26/zadania/ID/Fiz/%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0%20%D0%98%D0%94%2011%20%D0%BA%D0%BB%D0%B0%D1%81%D1%81.zip), p. 1 |
+| 2526-v1-4 | Statement | [2526-v1-4-uslovie.png](originaly/2526-v1-4-uslovie.png) | [`Физ ИД 11 класс 1 вар.pdf` in ZIP 2025/26](https://olymp.bmstu.ru/sites/default/files/olymp2025-26/zadania/ID/Fiz/%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0%20%D0%98%D0%94%2011%20%D0%BA%D0%BB%D0%B0%D1%81%D1%81.zip), p. 3 |
+| 2526-v2-4 | Statement | [2526-v2-4-uslovie.png](originaly/2526-v2-4-uslovie.png) | [`Физ ИД 11 класс 2 вар.pdf` in ZIP 2025/26](https://olymp.bmstu.ru/sites/default/files/olymp2025-26/zadania/ID/Fiz/%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0%20%D0%98%D0%94%2011%20%D0%BA%D0%BB%D0%B0%D1%81%D1%81.zip), p. 3 |
+| 2526-v1-5 | Statement | [2526-v1-5-uslovie.png](originaly/2526-v1-5-uslovie.png) | [`Физ ИД 11 класс 1 вар.pdf` in ZIP 2025/26](https://olymp.bmstu.ru/sites/default/files/olymp2025-26/zadania/ID/Fiz/%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0%20%D0%98%D0%94%2011%20%D0%BA%D0%BB%D0%B0%D1%81%D1%81.zip), p. 3 |
+| 2526-v2-5 | Statement | [2526-v2-5-uslovie.png](originaly/2526-v2-5-uslovie.png) | [`Физ ИД 11 класс 2 вар.pdf` in ZIP 2025/26](https://olymp.bmstu.ru/sites/default/files/olymp2025-26/zadania/ID/Fiz/%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0%20%D0%98%D0%94%2011%20%D0%BA%D0%BB%D0%B0%D1%81%D1%81.zip), p. 3 |
 
-## Сверка описаний (2026-12-07)
+## Description checks (2026-12-07)
 
-Claude сверил каждое описание «Рисунок: …» в [`text/`](../text/README.md) с вырезками. Ошибок, меняющих физику задачи, нет: схемы соединены так, как описано, оси, шкалы и подписи совпадают, задачи с пометкой «Рисунок: нет» в оригинале без рисунка. Исправлены три неточности расположения:
+Claude compared every figure description in [the transcripts](../text/README.md) with the crops. No discrepancy changed the physics. Connections, axes, scales and labels matched. No original diagram existed where marked absent. Three placement details were corrected.
 
-| Задача | Было в описании | В оригинале |
+| Problem | Earlier description | Original |
 | --- | --- | --- |
-| 2324-v2-1 | Амперметр на левой стороне сверху | Амперметр в левом верхнем углу, на верхнем проводе (соединение то же) |
-| 2425-v1-5, решение | Стрелка $h$ слева от сосуда | Стрелка $h$ над сосудом, у его левой стенки |
-| 2526-v1-5 | Линза выше цилиндра; стрелка $h$ справа от сосуда | Линза лежит на верхнем крае цилиндра, датчик спускается от неё на стержне; стрелка $h$ внутри сосуда у правой стенки; жидкость показана штрихами |
+| 2324-v2-1 | Ammeter high on the left side | Upper left corner on the top wire, same connection |
+| 2425-v1-5 solution | $h$ arrow left of the vessel | Above the vessel near its left wall |
+| 2526-v1-5 | Lens above the cylinder, $h$ arrow right of the vessel | Lens rests on the cylinder rim. Sensor descends from it on a rod. The $h$ arrow sits inside near the right wall. Hatching indicates liquid. |
 
-Что учесть при перерисовке в SVG:
-- 2324-v1-5 и 2324-v2-5: левый шар разрезан на три части одинаковой массы, а на рисунке части разной высоты — это условность чертежа.
-- 2425-v1-4 и 2425-v2-4: стрелки $\vec E$ одной длины, хотя поле меняется по закону $E_x=-bx$ — тоже условность.
-- 2324-v2-2, решение: вертикальная линия между выводами вольтметра есть в оригинале (см. пометку в `2324.md`).
+Keep these details when redrawing.
 
-## Перерисовка в SVG (2026-12-07)
+- 2324-v1-5 and 2324-v2-5 divide the left sphere into three equal masses. Unequal drawn heights are schematic.
+- 2425-v1-4 and 2425-v2-4 use equal-length $\vec E$ arrows despite $E_x=-bx$. This is also schematic.
+- The 2324-v2-2 solution really has a vertical line between voltmeter terminals. See the note in `2324.md`.
 
-Все рисунки 2023/24–2025/26 перерисованы в SVG и лежат в [`site/public/risunki/`](../../../site/public/risunki/), на сайте — по адресу `/textbook/risunki/<файл>.svg`. Каждый рисунок сверен с оригиналом из `originaly/`: элементы, соединения, полярность, подписи и пометки решений те же. Новых ошибок при перерисовке не найдено; известная ошибка полярности $E_1$ в 2526-v2-2 — в [реестре](../text/README.md#найденные-ошибки-официальных-материалов).
+## SVG redraws (2026-12-07)
 
-Рисунки собираются кодом: [`risovat.py`](risovat.py) — общие детали (резистор, источник, приборы, графики, стрелки), `risunki_2324.py`, `risunki_2425.py`, `risunki_2526.py` — сами рисунки. Пересобрать все: `python3 risovat.py`.
+All 2023/24–2025/26 drawings are in [`site/public/risunki/`](../../../site/public/risunki/) and served at `/textbook/risunki/<file>.svg`. Each was checked against `originaly/` for elements, connections, polarity, labels and solution annotations. No new drawing errors were found. The [register](../text/README.md#найденные-ошибки-официальных-материалов) records the known $E_1$ polarity error in 2526-v2-2.
 
-| SVG | К каким задачам |
+[`risovat.py`](risovat.py) supplies resistors, sources, instruments, graphs and arrows. `risunki_2324.py`, `risunki_2425.py` and `risunki_2526.py` define the diagrams. Rebuild with `python3 risovat.py`.
+
+| SVG | Problems |
 | --- | --- |
-| `2324-v1-1`, `2324-v1-1-reshenie` | 2324-v1-1, условие и решение |
+| `2324-v1-1`, `2324-v1-1-reshenie` | 2324-v1-1 statement and solution |
 | `2324-v2-1` | 2324-v2-1 |
-| `2324-v1-2`, `2324-v1-2-reshenie`, `2324-v1-2-reshenie-2` | 2324-v1-2, условие и два рисунка решения |
-| `2324-v2-2`, `2324-v2-2-reshenie`, `2324-v2-2-reshenie-2` | 2324-v2-2, условие и два рисунка решения |
-| `2324-v1-4` | 2324-v1-4 и 2324-v2-4 (рисунок один) |
-| `2324-v1-5` | 2324-v1-5 и 2324-v2-5 |
+| `2324-v1-2`, `2324-v1-2-reshenie`, `2324-v1-2-reshenie-2` | 2324-v1-2 statement and two solution diagrams |
+| `2324-v2-2`, `2324-v2-2-reshenie`, `2324-v2-2-reshenie-2` | 2324-v2-2 statement and two solution diagrams |
+| `2324-v1-4` | 2324-v1-4 and 2324-v2-4 share one figure |
+| `2324-v1-5` | 2324-v1-5 and 2324-v2-5 |
 | `2425-v1-1`, `2425-v2-1` | 2425-v1-1, 2425-v2-1 |
-| `2425-v1-4` | 2425-v1-4 и 2425-v2-4 |
-| `2425-v1-5-reshenie` | решение 2425-v1-5 и 2425-v2-5 |
+| `2425-v1-4` | 2425-v1-4 and 2425-v2-4 |
+| `2425-v1-5-reshenie` | Solutions for 2425-v1-5 and 2425-v2-5 |
 | `2526-v1-2` | 2526-v1-2 |
-| `2526-v2-2-ispravlen` | 2526-v2-2 с исправленной полярностью $E_1$ (под официальный ответ) |
-| `2526-v1-4` | 2526-v1-4 и 2526-v2-4 |
-| `2526-v1-5` | 2526-v1-5 и 2526-v2-5 |
+| `2526-v2-2-ispravlen` | 2526-v2-2 with $E_1$ polarity corrected to match official answer |
+| `2526-v1-4` | 2526-v1-4 and 2526-v2-4 |
+| `2526-v1-5` | 2526-v1-5 and 2526-v2-5 |

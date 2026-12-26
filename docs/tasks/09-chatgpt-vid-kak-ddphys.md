@@ -1,68 +1,55 @@
-# Задача 09: вид сайта как у ddphys.ru
+# Task 09 — Match ddphys.ru styling
 
-**Кому:** ChatGPT, Astra, усилие High, с выполнением кода. Работает через GitHub ([порядок](README.md)).
-**Зачем:** владелец 2026-12-05 не принял вид Gemini ([задача 08](08-otvet.md)): «слишком квадратный», «устаревший», «как учебник». Новый вид берётся с основного сайта владельца ddphys.ru (репозиторий `ddphys/edu`). Решение записано в [видении](../vision.md#визуал), образцы — в [референсах](../references.md#сайт-ddphysru--главный-образец-вида).
-**Что вернуть:** PR из ветки `chatgpt/09-vid` в `main` с отчётом в описании; PR сливаешь сам после `npm ci` и `npm run build`. Слияние публикует сайт.
+ChatGPT, Astra, High, code execution via [GitHub](README.md). On 2026-12-05 the owner declined [Gemini's design](08-otvet.md) as too boxy, dated and textbook-like. Use the owner's main site ddphys.ru (`ddphys/edu`) per [vision](../vision.md#визуал) and [references](../references.md#сайт-ddphysru--главный-образец-вида).
 
----
+Submit `chatgpt/09-vid` → `main` with a PR report. Merge after `npm ci` and `npm run build`. Merging publishes the site.
 
-## Задание
+## Assignment
 
-Переделай вид сайта `site/` так, чтобы учебник выглядел как раздел сайта ddphys.ru: современно, представительно, мягко, не «квадратно». Сейчас сайт выглядит как старый бумажный учебник: засечки, тонкие линейки, прямые углы, тёмные панели. Это уходит.
+Make `site/` feel like part of ddphys.ru, modern, polished and soft. Replace the old print look with its serifs, thin rules, square corners and dark panels.
 
-### Что прочитать до начала
+### Read first
 
-В этом репозитории (`ddphys/textbook`):
-- `docs/vision.md` — разделы «Визуал» и «Как учит»;
-- `docs/references.md` — раздел «Сайт ddphys.ru» и скриншоты `docs/references/edu-*.jpg`;
-- `site/` целиком: компоненты, `src/styles/book.css`, `src/content/razvoroty/uslovie-otryva.mdx`, `_shablon.mdx`.
+In `ddphys/textbook` review the visual and teaching sections of `docs/vision.md`, the ddphys.ru section in `docs/references.md`, `docs/references/edu-*.jpg` and all `site/` files, especially components, `src/styles/book.css`, `src/content/razvoroty/uslovie-otryva.mdx` and `_shablon.mdx`.
 
-В репозитории `ddphys/edu` (открытый) — источник дизайна:
-- `src/styles.css` — палитра (`:root` и блок палитры страниц ученика `:root:is([data-page='catalog'], …)`), шапка, плашки, кнопки, полосы прогресса;
-- `src/components/Poster.jsx`, `Catalog.jsx`, `LessonList.jsx`, `Lesson.jsx`, `Task.jsx`, `Progress.jsx`;
-- `docs/guides/design.md` — как устроено оформление и анимации;
-- `formuly/` — справочник «Формулы»: цветные величины в формуле и тексте;
-- `src/trainers/` — тренажёр «Сила трения».
+In public `ddphys/edu` inspect
 
-Живой сайт — https://ddphys.ru/: открой, если можешь.
+- `src/styles.css` for `:root`, student palette `:root:is([data-page='catalog'], …)`, header, panels, buttons and progress bars
+- `src/components/Poster.jsx`, `Catalog.jsx`, `LessonList.jsx`, `Lesson.jsx`, `Task.jsx`, `Progress.jsx`
+- `docs/guides/design.md` for styling and animation
+- `formuly/` for color-coded quantities in formulas and prose
+- `src/trainers/` for the friction trainer.
 
-### Что сделать
+Open https://ddphys.ru/ if possible.
 
-1. **Дизайн-система ddphys.** Перенеси палитру, шрифты, радиусы, кнопки и полосы прогресса из `ddphys/edu`:
-   - заголовки — Unbounded (`@fontsource-variable/unbounded`), текст — Manrope (`@fontsource/manrope`), буквы в рисунках и формулах — STIX Two Text (`@fontsource/stix-two-text`), всё локально;
-   - PT Serif и IBM Plex убери;
-   - основной синий `#2f54eb`, светло-голубые плашки, зелёный прогресс `#1fb262` — значения бери из `edu/src/styles.css`, а не на глаз;
-   - белый лист, плоские скруглённые плашки (радиус 12–16 px) без теней, кнопки-пилюли.
-2. **Разворот** (`src/pages/razvoroty/[...id].astro`, `src/layouts/Book.astro`):
-   - открывается плакатной синей шапкой во всю ширину, как урок на ddphys.ru: «← Все развороты», крупный заголовок Unbounded, приём одной строкой, счётчики (шагов, открыто, подсказок взято), полоса прогресса, бледный крупный номер разворота на фоне;
-   - дальше белый лист. Блоки (Guess, Step, Answer, Hints, Model, Criteria, Summary) — плашками в стиле задач ddphys;
-   - колонка текста шире, без пустого поля справа.
-3. **Чередование, а не один режим** (видение, «Визуал»): короткие порции (шаг, вопрос) чередуются с крупными блоками общей картины (модель, итог) во всю ширину. Ритм страницы — разной высоты и ширины, не столбик одинаковых карточек.
-4. **Модель и итог** — светлые, на белом или голубом. Тёмные панели убери. Модель моста оставь рабочей и переведи на новые цвета.
-5. **Главная и прогресс** (`src/pages/index.astro`, `progress.astro`): как каталог и страница курса ddphys — шапка со счётчиками, развороты строками с крупным номером, названием, подписью и зелёной полосой прогресса.
-6. **Цвета векторов** — CSS-переменные `--velocity`, `--acceleration`, `--force`, `--momentum`, `--field`. Подбери под палитру ddphys, чтобы они не спорили с синим `#2f54eb`. В отчёте дай значения.
-7. **Шапка сайта** — как на ddphys.ru: слева «ddphys» Unbounded и «/ Шаг в будущее», справа «Прогресс» и выключатель звука. Тёмную тему не делай: учебник светлый (решение владельца).
+### Changes
 
-### Что сохранить
+1. Bring over the palette, fonts, corner radii, buttons and progress bars.
+   - Local Unbounded headings (`@fontsource-variable/unbounded`), Manrope body (`@fontsource/manrope`), STIX Two Text diagram and formula labels (`@fontsource/stix-two-text`). Remove PT Serif and IBM Plex.
+   - Copy exact values from `edu/src/styles.css`, including main blue `#2f54eb`, pale blue panels and green progress `#1fb262`. White sheet, flat panels with 12–16 px radii and no shadows, pill buttons.
+2. In `src/pages/razvoroty/[...id].astro` and `src/layouts/Book.astro`, open each spread with a full-width blue lesson poster like ddphys.ru. Include a back link to all spreads, large Unbounded heading, one-line technique, total and opened steps, hints used, progress bar and large faint spread number. Follow with a white sheet and ddphys task panels for Guess, Step, Answer, Hints, Model, Criteria and Summary. Widen text to eliminate the empty right margin.
+3. Alternate short steps and questions with full-width models and summaries. Vary block height and width.
+4. Give model and summary white or pale blue backgrounds. Retain bridge functionality while recoloring it.
+5. Match the ddphys catalog and course on `src/pages/index.astro` and `progress.astro`. Include header counters and rows with large number, title, caption and green progress bar.
+6. Set `--velocity`, `--acceleration`, `--force`, `--momentum` and `--field` to complement `#2f54eb`. Report values.
+7. Match the ddphys.ru header. Put Unbounded ddphys and the slash-prefixed book title on the left, progress and sound toggle on the right. Keep the owner's light theme only.
 
-- Стек: Astro, MDX, KaTeX, TypeScript, обычный CSS. Без React, Vue, Tailwind и UI-китов, хотя `ddphys/edu` написан на React: оттуда берём вид, не код.
-- Имена компонентов и их параметры: MDX-развороты и `_shablon.mdx` должны работать без правок. Если параметр всё же меняется — поправь шаблон и демо и напиши об этом.
-- Ключи localStorage (`ddphys.textbook.v1.…`, `src/lib/storage.ts`, `src/lib/lesson.ts`): прогресс ученика не должен пропасть.
-- Логику шагов: решение целиком не показывается никогда; «объясни прямо» и подсказки отмечаются в попытке.
-- `base: "/textbook/"`, workflow `.github/workflows/pages.yml`.
-- Без запросов к чужим серверам.
-- Ширина от 1280 px, но без решений, которые помешают сделать телефон.
+### Preserve
 
-### Чего не делать
+- Astro, MDX, KaTeX, TypeScript and plain CSS. Reuse visual design only. No React, Vue, Tailwind or UI kits.
+- Keep existing component names and parameters so spreads and `_shablon.mdx` work unchanged. If any parameter must change, update template and demo and report it.
+- Preserve `ddphys.textbook.v1.…` localStorage keys in `src/lib/storage.ts` and `src/lib/lesson.ts` and student progress.
+- Never reveal the full solution. Log direct explanations and hints per attempt.
+- Keep `base: "/textbook/"`, `.github/workflows/pages.yml`, no external requests and widths from 1280 px with future phone adaptation possible.
 
-- Тени и рамки на каждом блоке, стекло с размытием, градиенты-«конфетки», эмодзи.
-- Сетки «иконка + заголовок + две строки», всё по центру и одного размера.
-- Копировать игровые элементы ddphys (XP, салют) — в учебнике их нет.
+### Avoid
 
-### Проверка и сдача
+No blanket shadows or borders, frosted glass, candy gradients, emoji, uniform centered layouts, repeated icon/title/two-line grids, XP or fireworks.
 
-1. `npm ci` и `npm run build` в `site/` без ошибок.
-2. Открой собранный сайт (`npm run preview` или dist) на 1440×900: главная, прогресс, демо-разворот. Пройди демо: Guess, шаг с ошибкой и с верным ответом, «объясни прямо», подсказку, Answer, модель. Перезагрузи страницу — состояние сохранилось. Консоль без ошибок.
-3. Ветка `chatgpt/09-vid` от свежего `main`, PR в `main`. Если можешь — приложи к PR скриншоты главной и разворота.
-4. В описании PR — отчёт: что поменял, какие файлы, цвета векторов, что проверил, что не получилось или сделано упрощённо.
-5. Слей PR сам. Слияние публикует сайт на https://ddphys.github.io/textbook/.
+### Verify and submit
+
+1. Run `npm ci` and `npm run build` in `site/` without errors.
+2. Open the build via `npm run preview` or dist at 1440×900. Check home, progress and demo. Exercise Guess, wrong and correct step attempts, direct explanation, a hint, Answer and model. Reload and verify persistence and a clean console.
+3. Branch `chatgpt/09-vid` from current `main`. Open a PR to `main`. Attach home and spread screenshots if possible.
+4. Report changes, files, vector colors, checks, failures and simplifications.
+5. Merge your PR. It publishes https://ddphys.github.io/textbook/.

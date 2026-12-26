@@ -1,4 +1,4 @@
-"""Рисунки 2024/25. Оригиналы — originaly/2425-*.png."""
+"""2024/25 diagrams. Originals in originaly/2425-*.png."""
 from risovat import Fig, fig, INK, SEC
 
 

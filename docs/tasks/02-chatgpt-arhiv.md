@@ -1,54 +1,59 @@
-# Задача 02: полнота архива и финал 2026/27
+# Task 02 — Archive coverage and 2026/27 final
 
-**Кому:** ChatGPT, модель Astra, усилие High, с поиском в интернете.
-**Вложения:** нет.
-**Статус:** выполнена 2026-12-05, [ответ ChatGPT](02-otvet.md).
-**Что вернуть Claude:** ответ целиком. Claude проверит ссылки и сравнит с `materials/shag-v-budushchee/source/problems.json`.
+**ChatGPT, Astra, High, web search.** No attachments. Completed 2026-12-05. Send Claude the [entire response](02-otvet.md) to verify links and compare against `materials/shag-v-budushchee/source/problems.json`.
 
 ---
 
-## Текст для ChatGPT (копировать отсюда до конца файла)
+## ChatGPT prompt (copy through end of file)
 
-Ты проверяешь, насколько полный у нас архив задач олимпиады. Олимпиада — «Шаг в будущее» МГТУ им. Н. Э. Баумана, физика, 11 класс, заключительный этап, профиль «Инженерное дело». Ищи в интернете, прежде всего на olymp.bmstu.ru, olimpiada.ru (tasks.olimpiada.ru) и rsr-olymp.ru. Каждый факт подтверждай ссылкой. Если что-то не нашёл, так и пиши, ничего не додумывай.
+Audit our archive of grade 11 physics finals for the Engineering track of Bauman MSTU's *Step into the Future* olympiad. Search online, starting with olymp.bmstu.ru, olimpiada.ru (tasks.olimpiada.ru) and rsr-olymp.ru. Link evidence for each fact. Report gaps explicitly. Never guess.
 
-Что у нас уже есть (год — варианты — профиль, как подписано в сборнике):
-- 2024–25 — варианты 1, 2 — условия из PDF olimpiada.ru, официальных решений и критериев нет;
-- 2023–24 — варианты 1, 2 — с решениями и критериями МГТУ;
-- 2022–23 — варианты 1, 2 — с решениями и критериями;
-- 2021–22 — № 9, № 11;
-- 2019–20 — типовой, № 16, № 21 («Техника и технологии»);
-- 2018–19 — типовой и № 15 («Техника и технологии»), типовой и вариант 1 («Профессор Жуковский»);
-- 2017–18 — № 26, № 30;
-- 2016–17 — № 1, № 5;
-- 2014–15 — № 1 (научно-образовательное соревнование), № 15 («Профессор Жуковский»);
-- 2012–13 — типовой.
-Годов 2013–14, 2015–16, 2020–21 и 2025–26 у нас нет совсем.
+Current holdings by season, variant and track as labeled in the collection
 
-Что сделать:
-1. Профили. Как связаны «Инженерное дело», «Техника и технологии» и «Профессор Жуковский»: это один профиль под разными названиями или разные олимпиады с разными задачами? Какие из них годятся для подготовки к финалу «Инженерного дела» по физике в 2026/27 году?
-2. Полный архив. По каждому году с 2012/13 по 2025/26 найди опубликованные задания заключительного этапа по физике для 11 класса нужного профиля: какие варианты есть, ссылки на условия, на решения и на критерии. Отдельно укажи: PDF текстовый (текст можно выделить) или скан.
-3. 2025/26. Опубликованы ли задания и решения финала 2025/26 по физике для 11 класса? Дай точные ссылки.
-4. Финал 2026/27. Даты или примерные сроки заключительного этапа. Структура: только письменные задачи по физике или есть ещё научный тур, защита проекта, другой предмет. Сколько баллов, сколько времени, сколько задач. Ссылки на регламент.
-5. Проверка одной задачи. 2024–25, вариант 1, задача 3: цикл двухатомного газа A→B→C→D, двигатель «с КПД больше, чем у цикла Карно». В нашей копии условия $V_D = 0{,}1\text{ м}^3$. Но тогда давление в D по адиабате из C получается ≈ 211 кПа, а участок D→A назван изобарой при 200 кПа, то есть цикл не замыкается. Найди официальное условие и, если есть, официальное решение и ответ. Перепиши точные числовые данные условия.
+- 2024–25 — 1 and 2, statements from olimpiada.ru PDFs without official solutions or criteria
+- 2023–24 — 1 and 2 with BMSTU solutions and criteria
+- 2022–23 — 1 and 2 with solutions and criteria
+- 2021–22 — 9 and 11
+- 2019–20 — sample, 16 and 21 (Engineering and Technology)
+- 2018–19 — sample and 15 (Engineering and Technology), sample and 1 (Professor Zhukovsky)
+- 2017–18 — 26 and 30
+- 2016–17 — 1 and 5
+- 2014–15 — 1 (scientific and educational competition), 15 (Professor Zhukovsky)
+- 2012–13 — sample.
 
-Формат ответа — строго такой:
+No holdings for 2013–14, 2015–16, 2020–21 or 2025–26.
 
-## 1. Профили
-<3–8 строк>
+1. Determine whether Engineering, Engineering and Technology and Professor Zhukovsky were renamed tracks or separate competitions with different problems. Which help prepare for the 2026/27 Engineering physics final?
+2. For every year from 2012/13 through 2025/26, find published grade 11 final physics papers for relevant tracks. List variants, links to statements, solutions and criteria. Distinguish selectable text PDFs from scans.
+3. Check whether 2025/26 grade 11 final physics problems and solutions are published. Give exact links.
+4. Find exact or approximate dates, structure, points, duration and problem count for the 2026/27 final. Check whether written physics is accompanied by a scientific round, project defense or other subject. Link the rules.
+5. Check 2024–25 variant 1 problem 3, a diatomic gas cycle A→B→C→D with an engine described as more efficient than Carnot. Our statement gives $V_D = 0{,}1\text{ м}^3$. The adiabat from C then gives ≈ 211 kPa at D, yet D→A is specified as isobaric at 200 kPa. The cycle fails to close. Find the official statement, solution and answer if available. Transcribe numerical data exactly.
 
-## 2. Архив по годам
-| Год | Профиль | Варианты | Условия | Решения | Критерии | Текст или скан | Есть у нас |
+Use this exact response structure.
+
+## 1. Tracks
+
+<3–8 lines>
+
+## 2. Archive by year
+
+| Year | Track | Variants | Statements | Solutions | Criteria | Text or scan | In collection |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-(одна строка на год и профиль; ссылки целиком; «нет» или «не нашёл», если нет)
+
+One row per year and track. Give full URLs. Use “no” or “not found” where applicable.
 
 ## 3. 2025/26
-<что нашёл, ссылки>
 
-## 4. Финал 2026/27
-<сроки, структура, баллы, время, ссылки>
+<findings and links>
 
-## 5. Задача 2024–25, вариант 1, № 3
-<точное условие, официальный ответ и решение или «не нашёл», ссылки>
+## 4. 2026/27 final
 
-## Что ещё важно
-<что заметил и что стоит учесть; или «нет»>
+<dates, structure, points, duration, links>
+
+## 5. 2024–25 variant 1 problem 3
+
+<exact statement, official answer and solution or “not found”, links>
+
+## Other considerations
+
+<observations and implications or “none”>

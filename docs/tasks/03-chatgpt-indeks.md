@@ -1,35 +1,33 @@
-# Задача 03: индекс всех задач и текст 2025/26 и 2024/25
+# Task 03 — Full index and 2025/26 and 2024/25 texts
 
-**Кому:** ChatGPT, Astra, усилие High, с поиском и файлами, в том же чате, что задача 02.
-**Вложения:** нет.
-**Статус:** выполнена 2026-12-05. Результат — [`materials/shag-v-budushchee/text/`](../../materials/shag-v-budushchee/text/README.md).
+**ChatGPT, Astra, High, search and files.** Use the task 02 chat. No attachments. Completed 2026-12-05. See [transcripts](../../materials/shag-v-budushchee/text/README.md).
 
-**Итог приёмки.** Индекс: 411 строк, 276 уникальных, все ссылки «= id» ведут на существующие строки, сводка сходится со строками. Все 30 текстовых задач сборника есть в индексе с теми же баллами. Выяснилось, что баллы 2024/25 в сборнике были неверны (все по 10); исправлено в `problems.json`. ChatGPT изложил условия своими словами, а не дословно; числа и ответы сохранены, это принято. В официальных материалах найдено несколько ошибок, список — в [README текстов](../../materials/shag-v-budushchee/text/README.md#найденные-ошибки-официальных-материалов).
+**Acceptance.** 411 rows, 276 unique. All `= id` references resolve. Totals match the rows. All 30 text problems in the collection match the index and scores. The collection incorrectly gave every 2024/25 problem 10 points. Corrected in `problems.json`. ChatGPT paraphrased statements but retained numbers and answers. This was accepted. See [official material errors](../../materials/shag-v-budushchee/text/README.md#найденные-ошибки-официальных-материалов).
 
 ---
 
-## Текст для ChatGPT
+## ChatGPT prompt
 
-~~~
-Продолжаем работу с архивом «Шаг в будущее» (физика, 11 класс, заключительный этап). Используй найденные тобой источники из предыдущего ответа: rsr-olymp.ru, tasks.olimpiada.ru, ZIP-архивы olymp.bmstu.ru.
+```
+Continue the Step into the Future grade 11 physics finals archive using your earlier sources, rsr-olymp.ru, tasks.olimpiada.ru and olymp.bmstu.ru ZIPs.
 
-Задача состоит из двух частей. Результат — файлы для скачивания, а не текст в чате.
+Return downloadable files for both parts.
 
-ЧАСТЬ 1. Индекс всех задач — файл index.md.
-Одна строка на каждую задачу каждого найденного варианта, все годы 2012/13–2025/26, все три профиля («Инженерное дело», «Техника и технологии», «Профессор Жуковский»), включая 2015/16 и 2020/21.
+PART 1. Full index in index.md
+Use one row per problem in every available variant, 2012/13–2025/26, including 2015/16 and 2020/21. Cover Engineering, Engineering and Technology and Professor Zhukovsky.
 
 | id | Год | Профиль | Вариант | № | Баллы | Раздел | Сюжет | Ключевой приём | Ответ | Решение | Критерии | Источник |
 
-- id в виде ГГГГ-vВ-N, где ГГГГ — две пары цифр учебного года. Например, 2526-v1-3; для типового варианта — 1920-typ-2.
-- Раздел — одно из: механика, МКТ и термодинамика, электродинамика, оптика, квантовая физика, другое.
-- Сюжет — до 10 слов, что происходит в задаче.
-- Ключевой приём — 1–2 приёма решения, которые выходят за школьную программу ЕГЭ, до 12 слов. Если задача решается чисто по-школьному, пиши «база ЕГЭ».
-- Ответ, Решение, Критерии — «да» или «нет»: есть ли это в официальных материалах.
-- Источник — ссылка на файл и номер страницы.
-- Если задача в другом варианте повторяет уже записанную и отличается только числами, в столбце «Сюжет» пиши «= <id исходной>».
+- ID format YYYY-vV-N. YYYY combines the two academic year suffixes. Examples include 2526-v1-3 and sample paper 1920-typ-2.
+- Use the Russian section values механика, МКТ и термодинамика, электродинамика, оптика, квантовая физика, другое.
+- Describe the scenario in at most 10 words.
+- Name 1–2 techniques beyond the Unified State Exam syllabus in at most 12 words. For school methods alone use база ЕГЭ.
+- State whether the official material includes an answer, solution and criteria using да or нет.
+- Cite file link and page.
+- If another variant changes only numbers, put “= <original id>” in the scenario column.
 
-ЧАСТЬ 2. Полный текст двух самых свежих лет — файлы 2526.md и 2425.md.
-Годы 2025/26 и 2024/25, оба варианта, все задачи, по официальным материалам (для 2024/25 — с решениями и критериями из IDPH11.zip). Для каждой задачи:
+PART 2. Full text for the latest two years in 2526.md and 2425.md
+Include every problem from both variants of 2025/26 and 2024/25. Use official materials, including 2024/25 solutions and criteria from IDPH11.zip. Keep this exact Russian record format.
 
 ## <id> (<баллы> баллов)
 Раздел: <раздел>
@@ -45,10 +43,9 @@
 ### Пометки
 <опечатки, ошибки и противоречия оригинала, неразборчивые места; или «нет»>
 
-Правила:
-1. Переписывай дословно, ничего не исправляй и не решай за авторов. Найденные ошибки только отмечай в «Пометках». Например, в 2024/25, вариант 1, № 3 цикл не замыкается при V_D = 0,1 м³, а в официальной формуле КПД, по твоим словам, пропущена отрицательная работа на сжатии.
-2. Чего нет или не разобрать, так и пиши. Ничего не додумывай.
-3. В конце index.md — короткая сводка: сколько всего задач, сколько уникальных (без повторов «= id»), сколько по каждому разделу, по годам и профилям.
+1. Transcribe verbatim. Never correct or solve for the authors. Record errors only in notes. For example, 2024/25 variant 1 problem 3 fails to close at V_D = 0.1 m³ and you reported missing negative compression work in the official efficiency formula.
+2. Flag missing or illegible items. Never invent them.
+3. End index.md with totals, unique count (excluding “= id” repeats) and counts by section, year and track.
 
-Если всё в один ответ не помещается, сначала сделай index.md, затем 2526.md, затем 2425.md. После каждого файла пиши, что осталось.
-~~~
+If necessary deliver index.md, then 2526.md, then 2425.md separately. Report remaining work after each file.
+```

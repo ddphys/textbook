@@ -1,6 +1,6 @@
-"""Редакционный контроль. Запуск: python docs/nodes/check.py (SymPy, NumPy).
+"""Editorial checks. Run python docs/nodes/check.py with SymPy and NumPy.
 
-Для решателя этот файл закрыт до первой сдачи. Здесь нет голосов.
+Withhold from solvers until their first submission. These checks count as no votes.
 """
 
 import numpy as np
@@ -8,7 +8,7 @@ import sympy as sp
 
 
 def network(fixed, resistors, meters):
-    """Узловой расчёт при малом конечном сопротивлении каждого прибора."""
+    """Nodal analysis with small finite resistance for each instrument."""
     unknown = sorted({v for a, b, _ in resistors + meters for v in (a, b)} - fixed.keys())
     index = {name: i for i, name in enumerate(unknown)}
     matrix = np.zeros((len(index), len(index)))
@@ -28,14 +28,14 @@ def network(fixed, resistors, meters):
 
 
 def rail(emfs, resistances, split, voltage, current):
-    """Точно по общей шине и численно по двум её частям с прибором между ними."""
+    """Solve exactly on one rail and numerically on two segments joined by the meter."""
     u = sp.Symbol('u')
     terms = [(u - e) / r for e, r in zip(emfs, resistances, strict=True)]
     result, = sp.solve(sum(terms), u)
     assert result == voltage
     assert -sum(terms[:split]).subs(u, result) == current
     assert sum(terms[split:]).subs(u, result) == current
-    # Каждый последовательный источник перенесён к общему обратному проводу.
+    # Move each series source to the common return wire.
     edges = [('l' if i < split else 'r', i, r) for i, r in enumerate(resistances)]
     check(dict(enumerate(emfs)), edges, [('l', 'r')], [current])
 
@@ -47,13 +47,13 @@ def check(fixed, edges, pairs, target):
 
 
 def worksheets():
-    """Открытая сверка листа 01 и соседних задач на листах 42 и 46."""
+    """Open review of sheet 01 and related problems on sheets 42 and 46."""
     q = sp.Rational
-    # R принято за единицу. Вольтметр подключён между m и b, ток не отбирает.
+    # Set R to unity. The voltmeter between m and b draws no current.
     m, b = sp.symbols('m b')
     potentials = sp.solve([m + (m-b), b + (b-m) + (b-9)], (m, b))
     assert (b-m).subs(potentials) == q(9, 5)
-    # Независимый от выбора единиц сопротивления результат при конечном R_V >> R.
+    # Unit-independent result for finite R_V >> R.
     for r in (1, 1000):
         rv = r * 1e8
         current, = network({'p': 9, 'n': 0},
@@ -67,11 +67,11 @@ def worksheets():
                        k*(q(115, 1000)-length) - weight], (k, length), dict=True)
     assert pull == q(4, 5) and spring == [{k: 80, length: q(9, 100)}]
 
-    # Относительные координаты v = V/V₀, p = P/P₀.
+    # Relative coordinates v = V/V₀, p = P/P₀.
     v, p = sp.symbols('v p', positive=True)
     crossing = sp.solve([v*p-3, (p-1)*2-(v-1)*2], (v, p), dict=True)
     assert crossing == [{v: sp.sqrt(3), p: sp.sqrt(3)}]
-    assert 2 * 10 / 5 == 4  # Н / (Н/см)
+    assert 2 * 10 / 5 == 4  # N / (N/cm)
     pressure_change = 100 * (1 / (1 - q(5, 1000)) - 1)
     assert round(float(pressure_change), 1) == 0.5
 
@@ -83,7 +83,7 @@ if __name__ == '__main__':
     rail([12, 4, 0], [2, 4, 4], 2, 7, Q(7, 4))
     rail([12, -4, 0], [2, 4, 4], 1, 5, Q(7, 2))
     rail([12, -4, 0], [2, 4, 4], 2, 5, Q(5, 4))
-    # Для нижней шины направление слева направо противоположно верхней.
+    # The lower rail reverses the upper rail’s left-to-right direction.
     rail([100, 60, 200, 0], [10, 4, 5, 4], 2, Q(325, 4), -Q(55, 16))
     rail([-100, 50, 200, 0], [10, 25, 16, 10], 2, Q(1800, 121), -Q(1220, 121))
     r = sp.Symbol('r', positive=True)
@@ -95,7 +95,7 @@ if __name__ == '__main__':
     np.testing.assert_allclose(network({'p': 12, 'n': 0},
         [('p','a',2), ('a','n',6), ('p','b',6), ('b','n',2)], [('a','b',4)]), [6/7])
 
-    # Нейтральные номера из плана наблюдения. p и n — выводы питания.
+    # Neutral observation IDs. Supply terminals are p and n.
     check({'p': 30, 'n': 0}, [('n','a',10), ('a','b',10), ('b','p',10), ('n','b',10)],
           [('p','a')], [4])
     check({'p': 12, 'n': 0}, [('n','a',1), ('a','b',2), ('b','p',2)],
@@ -104,4 +104,4 @@ if __name__ == '__main__':
                               ('a','n',2), ('b','n',2)], [('b','a')], [0.5])
     check({'p': 9, 'n': 0}, [('n','a',1), ('n','b',1), ('a','b',1), ('b','p',4)],
           [('b','a')], [1])
-    print('Проверены глава, диагностика, четыре схемы и соседние задания.')
+    print('Verified the chapter, diagnostic, four circuits and related problems.')
