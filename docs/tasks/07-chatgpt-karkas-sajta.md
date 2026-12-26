@@ -1,55 +1,62 @@
-# Задача 07: каркас сайта и общий движок
+# Task 07 — Site skeleton and shared engine
 
-**Кому:** ChatGPT, Astra, усилие High, с выполнением кода и файлами. **Новый чат:** в чате задач 03–06 идёт словарь идей.
-**Вложения:** из репозитория — [`docs/vision.md`](../vision.md), [`docs/references.md`](../references.md), скриншоты [`kaplya-s-kolesa.jpg`](../references/kaplya-s-kolesa.jpg) и [`trenie-pokoya.jpg`](../references/trenie-pokoya.jpg).
-**Зачем:** шаг 5 [плана](../plan.md#порядок). Технология выбрана ([видение](../vision.md#технология)): Astro + MDX, KaTeX, SVG/Canvas, GitHub Pages. Каркас и код пишет исполнитель, Claude — оркестратор (решение владельца 2026-12-05).
-**Что вернуть Claude:** ссылку на PR ChatGPT (или архив `site.zip`) и ответ ChatGPT целиком. Claude кладёт файлы в репозиторий, собирает сайт, смотрит страницы в браузере и возвращает замечания.
+**ChatGPT, Astra, High, code execution and files.** Start a fresh chat. The 03–06 chat is working on the glossary.
 
-Демонстрационный разворот нужен только для проверки движка. Настоящие развороты пойдут после словаря идей (задача 06).
+Attach [`docs/vision.md`](../vision.md), [`docs/references.md`](../references.md), [`kaplya-s-kolesa.jpg`](../references/kaplya-s-kolesa.jpg) and [`trenie-pokoya.jpg`](../references/trenie-pokoya.jpg).
+
+[Plan step 5](../plan.md#порядок) uses the [chosen stack](../vision.md#технология) of Astro, MDX, KaTeX, SVG/Canvas and GitHub Pages. The contributor builds the skeleton and writes code. Claude coordinates (owner decision, 2026-12-05).
+
+Give Claude the PR link or `site.zip` and ChatGPT's complete reply. Claude integrates files, builds the site, reviews pages in a browser and sends feedback.
+
+Use the demo spread only to test the engine. Real spreads follow task 06.
 
 ---
 
-## Текст для ChatGPT (копировать отсюда до конца файла)
+## ChatGPT prompt (copy through end of file)
 
-~~~
-Нужен каркас сайта-учебника и общий движок для всех его страниц. Во вложении — видение учебника (vision.md), разобранные референсы (references.md) и два скриншота уроков, которые нравятся владельцу. Прочитай всё до начала работы: там требования к виду, подаче и тому, чего делать нельзя.
+```
+Build the textbook site skeleton and shared engine. Before starting, read vision.md and references.md and study both attached lesson screenshots. They specify design, presentation and restrictions.
 
-Коротко о проекте. Интерактивный учебник по физике к олимпиаде МГТУ «Шаг в будущее», 11 класс. Ученик проходит его сам, без учителя. Единица учебника — разворот: одна идея (переносимый приём решения) на одной длинной странице, как статья, а не слайды. Только компьютер (ширина от 1280 px), но без решений, которые помешают потом адаптации под телефон.
+This interactive grade 11 physics book prepares students for BMSTU's Step into the Future olympiad without a teacher. Each spread teaches one transferable technique on a long article page. Avoid slides. Target desktop widths from 1280 px. Keep future mobile adaptation possible.
 
-Технология (решено, не меняй):
-- Astro, последняя стабильная версия, статическая сборка. Без сервера и базы.
-- Развороты — MDX-файлы в коллекции контента, интерактив — компоненты, которые вставляются в MDX.
-- Формулы — KaTeX (remark-math + rehype-katex), $...$ и $$...$$ прямо в MDX.
-- Интерактив — TypeScript без тяжёлых фреймворков. React, Vue, Tailwind и UI-киты не используй. Стили — обычный CSS с переменными.
-- 2D-модели — SVG или Canvas. 3D (three.js) пока не нужно, но не мешай добавить его потом в отдельный компонент.
-- Звук — Web Audio, синтез в браузере, без звуковых файлов; тихий, короткий, выключается одной кнопкой.
-- Прогресс, ответы и отметки подсказок — в localStorage. Ничего не отправляется наружу.
-- Шрифты — локально (например, через @fontsource), без запросов к Google Fonts.
-- Публикация — GitHub Pages через GitHub Actions. Адрес — https://ddphys.github.io/textbook/, base = "/textbook/". Проект лежит в папке site/ репозитория, workflow — в .github/workflows/pages.yml в корне.
+Fixed technology
 
-Вид (подробно — в vision.md):
-- Светлая основа. Плотно, мелко, тонкие линии, аккуратные мелкие подписи — главная претензия владельца к референсам: всё слишком крупное.
-- Не нейрослоп: никаких скруглённых карточек с тенью, эмодзи, градиентов, кнопок-«таблеток», стекла, сеток «иконка + заголовок + две строки», всего по центру.
-- Визуальный язык — технический чертёж, шкалы приборов, журнальная вёрстка. Заголовки могут быть с засечками.
-- Цвета векторов — CSS-переменные (скорость, ускорение, сила, импульс, поле), чтобы их можно было поменять в одном месте. Предложи палитру.
+- Latest stable Astro, static build, no server or database.
+- Store spreads as MDX content collection files. Embed interactive components in MDX.
+- Use KaTeX via remark-math and rehype-katex with $...$ and $$...$$ directly in MDX.
+- Write TypeScript and plain CSS with variables. Avoid heavy frameworks, React, Vue, Tailwind and UI kits.
+- Use SVG or Canvas for 2D. Defer three.js but allow a separate 3D component later.
+- Synthesize quiet, brief sounds in Web Audio. No sound files. One-button mute.
+- Keep progress, answers and hint records in localStorage. Send nothing out.
+- Use local fonts, e.g. @fontsource. No Google Fonts requests.
+- Deploy through GitHub Actions to GitHub Pages at https://ddphys.github.io/textbook/, base = "/textbook/". Keep the project in site/ and the workflow at .github/workflows/pages.yml.
 
-Компоненты движка (у каждого — пример в демонстрационном развороте):
-1. Guess — «угадай сейчас»: вопрос с вариантами в начале разворота; в конце разворота тот же вопрос возвращается с объяснением.
-2. Step — шаг разбора: вопрос → попытка ученика (выбор варианта или число) → объяснение, что верно и где ошибка. Кнопка «объясни прямо» открывает объяснение без попытки и отмечает это в попытке. Шаги открываются по одному, по месту; разобранное решение собирается из открытых шагов. Готовое решение целиком сразу не показывается никогда.
-3. Answer — проверка ответа: число с допуском и единицами или выбор варианта.
-4. Hints — подсказки по нарастающей; каждая открытая подсказка отмечается в попытке.
-5. Criteria — для олимпиадной задачи: за что ставятся баллы. Шаги разбора связаны с критериями («этот шаг стоит 2 балла»).
-6. Model — контейнер живой модели: SVG/Canvas, ползунки, кнопка «запусти», переключатель условий. Сделай одну простую рабочую модель в демо.
-7. Summary — карточка-итог идеи: формула и маленькая живая картинка.
-8. Source — пометка происхождения задачи: официальная (год, вариант, номер, ссылка) или авторская.
-9. Progress — страница со списком разворотов и состоянием по localStorage: что открыто, сколько подсказок взято. Без замков: любой разворот открыт.
+Design (see vision.md)
 
-Демонстрационный разворот: «Условие отрыва N = 0» (тело на выпуклом мосту или на вершине сферы). Используй все компоненты. Физика — простая и проверенная; это демо движка, а не готовый материал.
+- Light background, compact scale, fine lines and precise small captions. Oversized elements are the owner's chief objection to references.
+- Avoid generic AI styling, rounded shadow cards, emoji, gradients, pill buttons, glass, repeated icon/title/two-line grids and blanket centering.
+- Draw on technical diagrams, instrument scales and magazine layouts. Serif headings are acceptable.
+- Propose vector colors for velocity, acceleration, force, momentum and field. Set them centrally with CSS variables.
 
-Шаблон для авторов: файл site/src/content/razvoroty/_shablon.mdx с комментариями — как написать новый разворот. По нему развороты будут писать другие модели, не видя кода, поэтому коротко опиши каждый компонент и его параметры.
+Demonstrate every component.
 
-Что вернуть:
-1. Если у тебя есть доступ на запись к GitHub-репозиторию ddphys/textbook — создай ветку от main, положи туда site/ (без node_modules и dist, с package-lock.json) и .github/workflows/pages.yml и открой PR в main. Сам PR не сливай: его проверит другой исполнитель. Если доступа на запись нет — пришли архив site.zip с тем же содержимым.
-2. Перед отправкой проверь у себя: npm ci и npm run build проходят без ошибок. Напиши, что проверил.
-3. В ответе: дерево файлов, список компонентов с параметрами, как добавить новый разворот, что не сделано или сделано упрощённо.
-~~~
+1. Guess opens with a multiple-choice question and revisits it with an explanation at the end.
+2. Step asks a question, accepts a choice or number and explains correct reasoning and errors. A direct explanation button bypasses the attempt and logs that action. Reveal one step at a time in place. Assemble the solution from revealed steps. Never show it all upfront.
+3. Answer checks a number with tolerance and units or a choice.
+4. Hints gives progressively stronger help. Log each reveal in the attempt.
+5. Criteria shows how olympiad points are earned. Tie walkthrough steps to criteria, e.g. a step worth 2 points.
+6. Model contains a live SVG/Canvas model, sliders, run button and condition switch. Implement one simple working demo.
+7. Summary combines a formula and small live illustration.
+8. Source distinguishes original work from official problems with year, variant, number and link.
+9. Progress lists all spreads, opened items and hints used from localStorage. Keep every spread unlocked.
+
+Demo Loss of Contact N = 0 on a convex bridge or atop a sphere. Include every component and simple verified physics. This is an engine test.
+
+Write a commented author template at site/src/content/razvoroty/_shablon.mdx. Briefly explain each component and parameters so other models can write new spreads without seeing the code.
+
+Delivery
+
+1. With write access to ddphys/textbook, branch from main, include site/ with package-lock.json excluding node_modules and dist, plus .github/workflows/pages.yml. Open a PR to main. Leave it unmerged for another reviewer. Without write access, return site.zip with the same contents.
+2. Before submission verify npm ci and npm run build succeed locally. Report checks.
+3. Include the file tree, components with parameters, instructions for adding spreads, omissions and simplifications.
+```

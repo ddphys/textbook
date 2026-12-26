@@ -1,72 +1,63 @@
-# Задача 12: демо-разворот как глава учебника
+# Task 12 — Demo spread as textbook chapter
 
-**Кому:** ChatGPT, Astra, усилие High, с выполнением кода. Работает через GitHub ([порядок](README.md)).
-**Зачем:** владелец 2026-12-06 решил: сначала текст как в учебнике, интерактив потом ([план](../plan.md#порядок)). В демо «Условие отрыва N = 0» простая мысль утонула в вопросах, сцене и модели: читать тяжело, вопросы задаются в лоб. Эта глава — образец формата: по ней владелец решит, как писать настоящие развороты.
-**Что вернуть:** PR из ветки `chatgpt/12-glava` в `main` с отчётом в описании. PR сливаешь сам после `npm ci` и `npm run build`. Слияние публикует сайт.
+ChatGPT, Astra, High, code execution via [GitHub](README.md). On 2026-12-06 the owner chose [text before interaction](../plan.md#порядок). The demo buried a simple idea under blunt questions, a scene and a model. This chapter will help the owner choose a format for future spreads.
 
----
+Submit `chatgpt/12-glava` → `main` with a PR report. Merge after `npm ci` and `npm run build`. Merging publishes the site.
 
-## Задание
+## Assignment
 
-Перепиши `site/src/content/razvoroty/uslovie-otryva.mdx` как обычную главу хорошего учебника физики. Компоненты движка в коде не удаляй, их просто не используй в этой главе (кроме названных ниже).
+Rewrite `site/src/content/razvoroty/uslovie-otryva.mdx` as a conventional physics chapter. Retain engine components in code. Use only the named ones in this chapter.
 
-### Что прочитать до начала
+First read the [style guide](../stil-teksta.md) (highest priority), [text-first rule](../plan.md#порядок) and current `uslovie-otryva.mdx` as an example of excessive questions and fragmented prose.
 
-- [`docs/stil-teksta.md`](../stil-teksta.md) — как писать. Это главное требование задачи.
-- [`docs/plan.md`](../plan.md#порядок) — правило «сначала текст».
-- Текущий `uslovie-otryva.mdx` — как не надо: много вопросов, рубленый текст.
+### Chapter structure
 
-### Строение главы
+1. Open with one familiar paragraph about a car bouncing over a humpback bridge and the sinking feeling in your stomach. No quiz.
+2. Explain in connected prose like Landsberg or Kvant why apparent weight at the crest is below mg and contact ends at N = 0. Derive mg − N = mv²/R and v* = √(gR) within the argument. Draw the car at the crest with mg down, N up and acceleration toward the center.
+3. In 3–5 sentences extend the technique to a vertical loop, a puck on a sphere and a stone on a string at the top (T = 0).
+4. Include a fully worked textbook example labeled Problem and Solution. Use g = 10 m/s² and R = 40 m to obtain 20 m/s.
+5. Set 3–4 practice problems from elementary to olympiad level. Examples include a 90 m bridge (30 m/s), apparent weight below threshold and the height at which a puck sliding from the top of a smooth hemisphere loses contact (2R/3 above center).
+6. End with 2–3 sentences on what to remember.
 
-1. **Начало.** Один абзац с житейской картинкой, которую ученик знает: на горбатом мосту машину подбрасывает, «ёкает» в животе. Без вопроса-теста.
-2. **Объяснение.** Связный текст, как у Ландсберга или в «Кванте»: почему вес машины в верхней точке выпуклого моста меньше $mg$, что такое отрыв и почему он наступает при $N = 0$. Рисунок сил — простой статичный SVG (машина в верхней точке, $mg$, $N$, ускорение к центру), цвета векторов из CSS-переменных. Вывод $mg - N = mv^2/R$ и $v_* = \sqrt{gR}$ — в тексте, по ходу рассуждения.
-3. **Где ещё работает приём.** Коротко, 3–5 предложений: мёртвая петля, шайба на сфере, камень на нити в верхней точке ($T = 0$).
-4. **Пример с решением.** Одна задача с полным решением, как в учебнике: «Задача. … Решение. …». Числа как в демо: $g = 10\,\text{м/с}^2$, $R = 40\,\text{м}$ → $20\,\text{м/с}$.
-5. **Задачи для самостоятельного решения.** 3–4 задачи, от простой к олимпиадной. Например: мост $R = 90\,\text{м}$ ($30\,\text{м/с}$); вес машины при скорости меньше $v_*$; шайба соскальзывает с полусферы — на какой высоте отрыв (ответ $2R/3$ от центра). Ответ проверяется компонентом `Answer`, подсказки — `Hints` по запросу. Источник — `Source` (авторская). Других интерактивных компонентов нет: ни `Guess`, ни `Step`, ни `Scene`, ни `Model`.
-6. **Главное.** Два-три предложения в конце: что запомнить.
+Keep theory to one or two screens. Explain the simple idea briefly.
 
-Объём: теория — один-два экрана. Простая мысль объясняется просто, без разжёвывания. Лучше короче, чем длиннее.
+Use a simple static SVG for forces with CSS vector variables. For independent practice use `Answer`, on-demand `Hints` and `Source` marked original. No `Guess`, `Step`, `Scene` or `Model`.
 
-### Требования
+### Requirements and delivery
 
-- Текст строго по памятке. Перед сдачей прочитай его вслух — так ли сказал бы учитель?
-- Физика и числа: каждый ответ посчитай кодом и напиши в отчёте, что проверено.
-- Ключи localStorage не трогай. Если из-за удаления `Step` и `Guess` старые записи прогресса этой главы перестанут показываться — это допустимо, напиши об этом.
-- Главная страница и прогресс должны собираться и работать с новой главой (счётчики шагов могут стать нулевыми — поправь подписи, чтобы не было «0 из 0»).
-
-### Проверка и сдача
-
-1. `npm ci` и `npm run build` в `site/` без ошибок.
-2. Открой главу на 1440×900: читается сверху вниз как учебник, формулы и рисунок на месте, ответы и подсказки работают, консоль без ошибок.
-3. Ветка `chatgpt/12-glava` от свежего `main`, PR в `main`. В описании — отчёт: строение главы, задачи и ответы, что проверено кодом, что не получилось.
-4. Слей PR сам. После слияния Claude правит язык отдельным PR, потом главу смотрит владелец.
+- Follow the guide. Read aloud and check whether a teacher would say it. Calculate every answer in code and report checks.
+- Preserve localStorage keys. Removing `Step` and `Guess` may hide earlier chapter progress. Report if so. Keep home and progress working. Adjust labels to avoid “0 of 0” if step counts become zero.
+- Run `npm ci` and `npm run build` successfully in `site/`. At 1440×900 verify top-to-bottom reading flow, formulas, diagram, answers, hints and clean console.
+- Branch `chatgpt/12-glava` from current `main`. Open a PR to `main` with chapter structure, problems and answers, code checks and failures. Merge it yourself. Claude edits wording separately before the owner reviews.
 
 ---
 
-## Вариант для Gemini (2026-12-07: Gemini подменяет Astra)
+<a id="вариант-для-gemini-2026-12-07-gemini-подменяет-astra"></a>
+## Gemini version (2026-12-07, substituting for Astra)
 
-Gemini читает открытый репозиторий по ссылкам, но менять его не может. Владелец вставляет текст ниже целиком и пересылает Claude файл, который выдаст Gemini. Claude кладёт файл в репозиторий, собирает сайт и проверяет.
+Gemini has read-only link access. The owner pastes the entire prompt and forwards the returned file to Claude to add, build and verify.
 
-~~~
-Нужно написать одну главу интерактивного учебника физики — как главу хорошего бумажного учебника. Учебник готовит школьников 11 класса к олимпиаде МГТУ «Шаг в будущее»; ученик читает его сам, без учителя, с компьютера. Сайт сделан на Astro, глава — это MDX-файл (Markdown с компонентами).
+```
+Write one chapter like a good printed physics textbook for independent grade 11 readers preparing on desktop for BMSTU's Step into the Future olympiad. Use MDX (Markdown with components) for Astro.
 
-Прочитай по ссылкам до начала работы:
-1. Как писать текст — главное требование: https://raw.githubusercontent.com/ddphys/textbook/main/docs/stil-teksta.md
-2. Сама задача, подробно (раздел «Задание» — для тебя): https://raw.githubusercontent.com/ddphys/textbook/main/docs/tasks/12-chatgpt-glava-otryv.md
-3. Текущая версия главы — как НЕ надо (слишком много вопросов и интерактива, рубленый текст): https://raw.githubusercontent.com/ddphys/textbook/main/site/src/content/razvoroty/uslovie-otryva.mdx
-4. Компоненты, которые можно использовать: https://raw.githubusercontent.com/ddphys/textbook/main/site/src/components/Answer.astro , https://raw.githubusercontent.com/ddphys/textbook/main/site/src/components/Hints.astro , https://raw.githubusercontent.com/ddphys/textbook/main/site/src/components/Source.astro
+Read before writing
+1. Primary writing requirement — https://raw.githubusercontent.com/ddphys/textbook/main/docs/stil-teksta.md
+2. Detailed Assignment section — https://raw.githubusercontent.com/ddphys/textbook/main/docs/tasks/12-chatgpt-glava-otryv.md
+3. Current chapter to avoid (excess questions, interaction and clipped wording) — https://raw.githubusercontent.com/ddphys/textbook/main/site/src/content/razvoroty/uslovie-otryva.mdx
+4. Permitted components — https://raw.githubusercontent.com/ddphys/textbook/main/site/src/components/Answer.astro , https://raw.githubusercontent.com/ddphys/textbook/main/site/src/components/Hints.astro , https://raw.githubusercontent.com/ddphys/textbook/main/site/src/components/Source.astro
 
-Тема главы: условие отрыва N = 0 (машина на горбатом мосту). Строение:
-1. Начало — один абзац с житейской картинкой: на горбатом мосту машину подбрасывает, «ёкает» в животе. Без вопроса-теста.
-2. Объяснение — связный текст, как у Ландсберга или в «Кванте»: почему вес машины в верхней точке выпуклого моста меньше mg, почему отрыв наступает при N = 0. Вывод mg − N = mv²/R и v* = √(gR) — по ходу рассуждения. Рисунок сил: машина в верхней точке дуги, сила тяжести mg вниз, сила реакции N вверх, ускорение к центру дуги.
-3. Где ещё работает приём — 3–5 предложений: мёртвая петля, шайба на сфере, камень на нити в верхней точке (T = 0).
-4. Пример с полным решением, как в учебнике: «Задача. … Решение. …». g = 10 м/с², R = 40 м → v* = 20 м/с.
-5. Задачи для самостоятельного решения — 3–4, от простой к олимпиадной. Например: мост R = 90 м (30 м/с); вес машины при скорости меньше v*; шайба соскальзывает с вершины гладкой полусферы — на какой высоте над центром отрыв (2R/3).
-6. Главное — два-три предложения: что запомнить.
-Теория — один-два экрана. Простая мысль объясняется просто, без разжёвывания. Лучше короче.
+Loss of contact N = 0, car on a humpback bridge
 
-Технические требования к файлу:
-- Начало файла (frontmatter) — ровно эти поля:
+1. Open with one familiar paragraph about a car bouncing over a humpback bridge and the sinking feeling in your stomach. No quiz.
+2. Explain in connected prose like Landsberg or Kvant why apparent weight at the crest is below mg and contact ends at N = 0. Derive mg − N = mv²/R and v* = √(gR) within the argument. Draw the car at the crest with mg down, N up and acceleration toward the center.
+3. In 3–5 sentences extend the technique to a vertical loop, a puck on a sphere and a stone on a string at the top (T = 0).
+4. Include a fully worked textbook example labeled Problem and Solution. Use g = 10 m/s² and R = 40 m to obtain 20 m/s.
+5. Set 3–4 practice problems from elementary to olympiad level. Examples include a 90 m bridge (30 m/s), apparent weight below threshold and the height at which a puck sliding from the top of a smooth hemisphere loses contact (2R/3 above center).
+6. End with 2–3 sentences on what to remember.
+
+Keep theory to one or two screens. Explain the simple idea briefly.
+
+Use exactly this frontmatter.
 ---
 title: Условие отрыва N = 0
 section: Механика / Динамика
@@ -74,21 +65,23 @@ intro: <одно-два предложения для карточки на гл
 technique: <приём одной строкой>
 order: 1
 ---
-- Затем импорты, только эти три:
+
+Only these imports
 import Answer from '../../components/Answer.astro';
 import Hints from '../../components/Hints.astro';
 import Source from '../../components/Source.astro';
-- Других компонентов нет: никаких Guess, Step, Model, Scene.
-- Формулы — KaTeX: $...$ в строке и $$...$$ отдельной строкой. Единицы — \,\text{м/с}.
-- Задача для самостоятельного решения: условие обычным текстом, затем
+
+No Guess, Step, Model, Scene or other components. Use KaTeX $...$ inline and $$...$$ on separate lines. Use \,\text{м/с} for units.
+
+After each plain-text practice statement insert
 <Source kind="author" note="Учебная задача"/>
 <Hints id="most-90" items={['Первая подсказка.', 'Вторая подсказка.']}/>
 <Answer id="most-90" question="Скорость отрыва для моста R = 90 м" correct={30} tolerance={0.5} unit="м/с" retry="Что проверить, если ответ не сошёлся."/>
-  id у каждой задачи свой, латиницей через дефис. tolerance — допустимое отклонение в тех же единицах (абсолютное). Ответ — одно число.
-- Рисунок — inline SVG прямо в MDX: <svg viewBox="0 0 640 320" role="img" aria-label="…">…</svg>. Атрибуты как в HTML (stroke-width и т. п.), без style. Цвета: скорость #006a9e, ускорение #a35108, силы #ab3557, линии и мост #1b1d25 или #4c5062. Подписи — латинские буквы курсивом (font-style="italic"), шрифт font-family="STIX Two Text, serif". Тонкие линии, стрелки через marker.
-- Тексты для ученика — на «вы», строго по памятке stil-teksta.md. Перед выдачей прочитай текст вслух — так ли сказал бы учитель?
+Give each problem a unique hyphenated Latin ID. Accept one number. tolerance is absolute in the answer units.
 
-Проверка: посчитай каждый ответ (лучше кодом) и перепроверь условие отрыва для полусферы.
+Use inline MDX SVG <svg viewBox="0 0 640 320" role="img" aria-label="…">…</svg>. Use HTML attributes such as stroke-width, no style. Velocity #006a9e, acceleration #a35108, forces #ab3557, lines and bridge #1b1d25 or #4c5062. Label with italic Latin letters (font-style="italic") in font-family="STIX Two Text, serif". Use thin lines and marker arrows.
 
-Результат выдай ФАЙЛОМ для скачивания: uslovie-otryva.mdx — целиком, готовый к вставке в репозиторий. После файла в чате — коротко: список задач с ответами и что проверено расчётом.
-~~~
+Address students formally per stil-teksta.md. Read aloud and check for natural teacher speech. Calculate every answer, preferably in code. Double-check loss of contact on the hemisphere.
+
+Return the full ready-to-use uslovie-otryva.mdx as a downloadable file. Follow with a brief chat list of problems, answers and calculations checked.
+```

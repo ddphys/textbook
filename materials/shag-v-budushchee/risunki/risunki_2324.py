@@ -1,4 +1,4 @@
-"""Рисунки 2023/24. Оригиналы — originaly/2324-*.png."""
+"""2023/24 diagrams. Originals in originaly/2324-*.png."""
 import math
 from risovat import Fig, fig, INK, SEC, RED, GREEN
 
@@ -9,7 +9,7 @@ def _v1_1(f, pomety=False):
     f.wire((L, T), (L, B), (Rx, B))
     f.wire((150, T), (150, 168))
     f.wire((248, 178), (248, B))
-    f.line(150, 168, 236, 140, width=2)                 # ключ разомкнут
+    f.line(150, 168, 236, 140, width=2)                 # Open switch
     f.battery(L, 150, vertical=True, plus_first=True)
     f.resistor(255, T)
     f.resistor(180, B)
@@ -71,7 +71,7 @@ def v2_1():
 
 
 def _v1_2_circuit(f, reshenie=False):
-    """Цепь 2324-v1-2. reshenie=True — схема из решения: без R1 и A, вольтметр на R3."""
+    """2324-v1-2. With reshenie=True omit R1 and A and put the voltmeter across R3."""
     T, B, L, M = 97, 380, 100, 310
     f.wire((L, T), (L, B), (M, B))
     f.wire((L, T), (M, T))
@@ -197,7 +197,7 @@ def _v2_2_circuit(f, mode='uslovie'):
         f.meter(525, 210, 'V', r=18)
         f.node(405, T); f.node(405, B)
         f.text(398, 140, 'R', size=28, bold=True)
-    else:  # схема холостого хода из решения: как в оригинале, с лишней вертикальной линией
+    else:  # Open circuit from the solution. Keep the original extra vertical line.
         f.wire((340, T), (340, B)); f.wire((525, T), (525, B))
         f.meter(525, 215, 'V', r=18)
         f.arrow(105, 45, 55, 45, width=2); f.text(66, 35, 'I', size=26, bold=True, sub='2')
@@ -271,7 +271,7 @@ def v1_5():
     for yy in (T - r - 28, T - r + 7, T - r + 43):
         f.text(c1, yy, 'm', size=24, anchor='middle')
     f.text(c2, T - r + 8, '3m', size=24, anchor='middle')
-    # пружина
+    # Spring
     x, y0 = c1 + r, T - r
     pts = [(x, y0)]
     n = 7

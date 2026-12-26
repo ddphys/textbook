@@ -1,28 +1,26 @@
-# Исходник: задачи «Шаг в будущее» 2012–2025
+# Source data for Step into the Future, 2012–2025
 
-Данные из чернового HTML-сборника владельца «Шаг в будущее — полный тренажёр по физике (Инженерное дело, 11 класс, 2012–2025)». Вынуты без правок 2026-12-05. Сам HTML в репозиторий не положен. План переработки — [docs/shag-v-budushchee.md](../../../docs/shag-v-budushchee.md).
+Extracted unchanged on 2026-12-05 from the owner's draft HTML collection *Step into the Future — Complete Physics Practice (Engineering, grade 11, 2012–2025)*. The HTML itself remains outside this repository. See the [revision plan](../../../docs/shag-v-budushchee.md).
 
-## Файлы
+## Files
 
-- `problems.json` — объект с двумя полями:
-  - `problems` — 46 позиций;
-  - `archiveLinks` — ссылки на архивы условий и решений по годам.
-- `images/` — 102 картинки: чертежи к условиям и решениям, сканы полных вариантов. Имя файла — ключ картинки.
+- `problems.json` has two fields, `problems` (46 entries) and `archiveLinks` (annual archives of statements and solutions).
+- `images/` contains 102 diagrams for statements and solutions and scans of complete papers. Each filename is an image key.
 
-## Поля задачи
+## Problem fields
 
-| Поле | Что это |
+| Field | Meaning |
 | --- | --- |
-| `id` | `2324-v1-1` — год 2023–24, вариант 1, задача 1. Полные варианты: `2122-v9` и т. п. |
-| `year`, `variant`, `num`, `points` | Год, вариант, номер, максимум баллов |
-| `topic` | Раздел: Механика, Электродинамика, Термодинамика и МКТ, Оптика, Квантовая физика, Полный вариант |
-| `title` | Короткое название (придумано при сборке, не официальное) |
-| `mode` | `structured` — задача текстом; `scan` — полный вариант сканами |
-| `statement`, `answer`, `solution` | Текст в Markdown с формулами LaTeX (`$…$`, `$$…$$`) |
-| `statementImgs`, `solutionImgs` | Картинки: `key`, `file` (путь в `images/`), `caption` |
-| `criteria` | Критерии МГТУ: `desc` — за что, `pts` — сколько баллов. Значения накопительные (1, 2, 3, 4): это итоговый балл уровня. Подтверждено по официальным критериям 2024–26 |
-| `checkNums`, `checkHint` | Числа, которые принимаются как верный ответ, и подсказка к полю ввода |
-| `sourceUrl` | Ссылка на официальный PDF |
-| `bmstuZipNote` | Служебная пометка сборщика |
+| `id` | `2324-v1-1` means 2023–24, variant 1, problem 1. Full papers use IDs such as `2122-v9` |
+| `year`, `variant`, `num`, `points` | Year, variant, problem number, maximum points |
+| `topic` | Mechanics, electrodynamics, thermodynamics and molecular kinetic theory, optics, quantum physics or complete paper |
+| `title` | Short unofficial title assigned during compilation |
+| `mode` | `structured` for problem text, `scan` for a complete scanned paper |
+| `statement`, `answer`, `solution` | Markdown with LaTeX (`$…$`, `$$…$$`) |
+| `statementImgs`, `solutionImgs` | Image `key`, `file` (path in `images/`) and `caption` |
+| `criteria` | BMSTU rubric. `desc` states what earns credit. `pts` gives cumulative points (1, 2, 3, 4), the total at that level. Confirmed against official 2024–26 criteria |
+| `checkNums`, `checkHint` | Accepted numbers and answer field hint |
+| `sourceUrl` | Official PDF link |
+| `bmstuZipNote` | Internal compiler note |
 
-Решения и критерии переписаны в сборнике с официальных материалов МГТУ, но не сверены по ним в этом репозитории. Перед использованием их нужно сверить.
+The collection transcribed solutions and criteria from official BMSTU materials. This repository has yet to verify those transcriptions. Compare them with the originals before use.

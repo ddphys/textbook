@@ -1,5 +1,5 @@
-"""Рисунки 2025/26. Оригиналы — originaly/2526-*.png.
-Схемы 2526-v1-2 и 2526-v2-2-ispravlen нарисованы раньше отдельным скриптом и лежат в site/public/risunki готовыми."""
+"""2025/26 diagrams. Originals in originaly/2526-*.png.
+An earlier script generated 2526-v1-2 and 2526-v2-2-ispravlen in site/public/risunki/."""
 from risovat import Fig, fig, INK, SEC
 
 
@@ -32,7 +32,7 @@ def v1_4():
 @fig('2526-v1-5')
 def v1_5():
     f = Fig(760, 430, 'Рисунок к задачам 2526-v1-5 и 2526-v2-5. Рис. 1: разрез цилиндра с вращающейся жидкостью, поверхность жидкости в сечении — парабола с вершиной на оси. На верхнем крае цилиндра лежит собирающая линза Л, над ней на оси точечный источник S. Датчик на стержне опущен по оси на высоту h над вершиной параболы. Рис. 2: график сигнала датчика I_Ф от h — ровная линия с узким пиком при h = F.')
-    # Рис. 1
+    # Figure 1
     xl, xr, yt, yb = 60, 260, 70, 340
     ax = (xl + xr) / 2
     f.raw(f'<rect x="{xl}" y="{yt}" width="{xr - xl}" height="{yb - yt}" fill="none" stroke="{INK}" stroke-width="3"/>')
@@ -59,7 +59,7 @@ def v1_5():
     f.arrow(xr + 26, yd, xr + 26, yv, width=1.5, head=11, both=True)
     f.text(xr + 32, 198, 'h', size=24)
     f.text(ax, 412, 'Рис. 1', size=22, italic=False, anchor='middle')
-    # Рис. 2
+    # Figure 2
     gx, gy = 410, 330
     f.arrow(gx, gy, 735, gy, width=1.6, head=13)
     f.arrow(gx, gy, gx, 150, width=1.6, head=13)

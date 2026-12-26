@@ -1,36 +1,36 @@
-# Задача 01: сканы олимпиадных вариантов → текст
+# Task 01 — Transcribe scanned olympiad papers
 
-**Отменена 2026-12-05.** Сначала проверяем полноту архива ([задача 02](02-chatgpt-arhiv.md)). Потом ChatGPT переводит в текст всё недостающее одним пакетом, лучше из оригинальных PDF. Ответ Gemini по первому архиву не используем.
+**Canceled 2026-12-05.** Check [archive coverage](02-chatgpt-arhiv.md) first. ChatGPT will then transcribe everything missing in one batch, preferably from original PDFs. Discard Gemini's first archive reply.
 
-**Кому:** Gemini, самая сильная модель с режимом рассуждения.
-**Вложения:** четыре архива по четыре варианта, по одному архиву на сообщение. В архиве папка на каждый вариант: `usloviya-N` — страницы условий, `reshenie-N` — страницы авторского решения. Архивы собраны из `materials/shag-v-budushchee/source/images/`.
+**Assignee.** Gemini's strongest reasoning model.
 
-| Архив | Варианты |
+**Attachments.** Send four archives of four papers, one archive per message. Each paper has a folder with statement pages `usloviya-N` and official solution pages `reshenie-N` from `materials/shag-v-budushchee/source/images/`.
+
+| Archive | Papers |
 | --- | --- |
 | `shag-skany-1.zip` | 2122-v9, 2122-v11, 1920-typ, 1920-v16 |
 | `shag-skany-2.zip` | 1920-v21, 1819-tit-typ, 1819-tit-v15, 1819-zhk-typ |
 | `shag-skany-3.zip` | 1819-zhk-v1, 1718-v26, 1718-v30, 1617-v1 |
 | `shag-skany-4.zip` | 1617-v5, 1415-v15, 1415-v1, 1213-v1 |
 
-**Что вернуть Claude:** ответ Gemini целиком, по одному архиву за раз.
+Send Claude the complete Gemini response for each archive separately.
 
 ---
 
-## Текст для Gemini (копировать отсюда до конца файла)
+## Gemini prompt (copy through end of file)
 
-Ты переписываешь сканы олимпиадных вариантов по физике в текст. Это олимпиада МГТУ им. Н. Э. Баумана «Шаг в будущее», 11 класс, заключительный этап. Из текста потом сделают интерактивный учебник, поэтому важна точность, а не красота.
+Transcribe the grade 11 physics finals of Bauman MSTU's *Step into the Future* olympiad for an interactive textbook. Prioritize accuracy.
 
-Во вложении архив. В нём папка на каждый вариант: `usloviya-1`, `usloviya-2` — страницы условий, `reshenie-1`, `reshenie-2`… — страницы официального авторского решения. Перепиши каждый вариант из архива.
+Transcribe every paper in the archive. Each folder contains statement pages (`usloviya-1`, `usloviya-2`) and official solutions (`reshenie-1`, `reshenie-2`, …).
 
-Правила:
-1. **Переписывай дословно.** Не решай, не исправляй и не улучшай условия и решения. Если в оригинале опечатка или ошибка, перепиши как есть и отметь в «Пометках».
-2. **Формулы — в LaTeX:** `$...$` внутри строки, `$$...$$` отдельной строкой. Единицы — как в оригинале.
-3. **Рисунки** опиши словами так, чтобы по описанию можно было перерисовать схему: элементы, их расположение, подписи, направления стрелок, обозначения. Начинай строкой «Рисунок:».
-4. **Если не разобрать,** пиши `[неразборчиво: что видно]`. Ничего не додумывай.
-5. **Решение** переписывай по шагам, как в оригинале, с промежуточными формулами и ответом. Разбалловку («2 балла за…») переноси, если она есть.
-6. **Раздел физики** для каждой задачи определи сам и пометь словом «предварительно». Варианты: механика, МКТ и термодинамика, электродинамика, оптика, квантовая физика.
+1. Copy statements and solutions verbatim. Never solve, correct or improve them. Flag source errors and typos in notes.
+2. Use LaTeX `$...$` inline and `$$...$$` for display. Keep original units.
+3. Describe each figure in enough detail to redraw it, including elements, positions, labels, arrow directions and symbols. Start with the figure label below.
+4. Use the original illegibility marker `[неразборчиво: что видно]` and describe what is visible. Never guess.
+5. Copy solution steps, intermediate formulas, answer and any point breakdown.
+6. Assign each problem a provisional section (mechanics, molecular kinetic theory and thermodynamics, electrodynamics, optics or quantum physics).
 
-Формат ответа: для каждого варианта отдельный блок Markdown строго по образцу. В конце ответа — ничего, кроме блоков.
+Return one Markdown block per paper, matching this Russian output template exactly. Include nothing else.
 
 ```
 # <имя папки варианта>

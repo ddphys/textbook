@@ -1,7 +1,7 @@
-"""Рисунки задач «Шаг в будущее» в SVG.
+"""Step into the Future problem diagrams in SVG.
 
-Запуск: python3 risovat.py — пишет файлы в site/public/risunki/.
-Каждая функция fig_<id>() возвращает один рисунок. Оригиналы для сверки — в originaly/.
+Run python3 risovat.py to write site/public/risunki/.
+Each fig_<id>() returns one diagram. Compare with originals in originaly/.
 """
 from pathlib import Path
 import math
@@ -23,7 +23,7 @@ class Fig:
         self.w, self.h, self.title = w, h, title
         self.wires, self.top, self.markers = [], [], set()
 
-    # --- провода и простые линии (рисуются первыми, элементы их перекрывают)
+    # Draw wires and simple lines first so components cover them.
     def wire(self, *pts, color=INK, width=2):
         d = 'M ' + ' L '.join(f'{x:g} {y:g}' for x, y in pts)
         self.wires.append(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}" stroke-linejoin="miter" stroke-linecap="square"/>')
@@ -41,12 +41,12 @@ class Fig:
     def raw(self, s):
         self.top.append(s)
 
-    # --- элементы цепей
+    # Circuit components
     def resistor(self, x, y, vertical=False, L=50, W=20, nonlinear=False, number=None):
         w, h = (W, L) if vertical else (L, W)
         self.top.append(f'<rect x="{x - w/2:g}" y="{y - h/2:g}" width="{w:g}" height="{h:g}" fill="#fff" stroke="{INK}" stroke-width="2"/>')
         if nonlinear:
-            # косая черта с полочкой — нелинейный элемент
+            # Diagonal with a short horizontal stroke marks a nonlinear element.
             if vertical:
                 self.top.append(f'<path d="M {x - 24:g} {y + 14:g} H {x - 12:g} L {x + 14:g} {y - 20:g}" fill="none" stroke="{INK}" stroke-width="1.8"/>')
             else:
@@ -55,9 +55,9 @@ class Fig:
             self.text(x, y + 5, str(number), size=14, color=RED, italic=True, anchor='middle')
 
     def battery(self, x, y, vertical=True, plus_first=True, gap=10, long=36, short=18, label_plus=False):
-        """Источник ЭДС: длинная тонкая пластина — плюс, короткая толстая — минус.
-        vertical=True — источник в вертикальном проводе, пластины горизонтальны;
-        plus_first — длинная пластина сверху (или слева)."""
+        """EMF source. Long thin plate positive, short thick plate negative.
+        vertical=True places horizontal plates in a vertical wire.
+        plus_first puts the long plate above or to the left."""
         a, b = (y - gap / 2, y + gap / 2)
         lp, sp = (a, b) if plus_first else (b, a)
         if vertical:
@@ -72,7 +72,7 @@ class Fig:
             self.top.append(f'<line x1="{sp:g}" y1="{y - short/2:g}" x2="{sp:g}" y2="{y + short/2:g}" stroke="{INK}" stroke-width="5"/>')
 
     def source_circle(self, x, y, r=18, up=True):
-        """Источник ЭДС кружком со стрелкой внутри (стрелка — к плюсу)."""
+        """Circular EMF source with an internal arrow pointing to positive."""
         self.top.append(f'<circle cx="{x:g}" cy="{y:g}" r="{r:g}" fill="#fff" stroke="{INK}" stroke-width="2"/>')
         y1, y2 = (y + r, y - r + 3) if up else (y - r, y + r - 3)
         self.arrow(x, y1, x, y2, color=INK, width=2, head=9)
@@ -87,7 +87,7 @@ class Fig:
     def terminal(self, x, y):
         self.top.append(f'<circle cx="{x:g}" cy="{y:g}" r="4" fill="#fff" stroke="{INK}" stroke-width="1.6"/>')
 
-    # --- стрелки и подписи
+    # Arrows and labels
     def arrow(self, x1, y1, x2, y2, color=INK, width=2, head=10, both=False, dash=None):
         ang = math.atan2(y2 - y1, x2 - x1)
         def tip(xt, yt, a):
@@ -115,13 +115,13 @@ class Fig:
         self.top.append(f'<text x="{x:g}" y="{y:g}" font-family="{FONT}" font-size="{size:g}" fill="{color}" text-anchor="{anchor}"{st}{bw}>{inner}</text>')
 
     def vec(self, x, y, s, size=20, color=INK, sub=None):
-        """Буква со стрелкой вектора сверху."""
+        """Letter with a vector arrow above."""
         self.text(x, y, s, size=size, color=color, sub=sub)
         w = size * 0.55
         self.top.append(f'<path d="M {x:g} {y - size * 0.82:g} H {x + w:g} M {x + w - 4:g} {y - size * 0.82 - 3:g} L {x + w:g} {y - size * 0.82:g} L {x + w - 4:g} {y - size * 0.82 + 3:g}" fill="none" stroke="{color}" stroke-width="1.2"/>')
 
     def hatch(self, x1, y1, x2, y2, side='below', step=12, depth=10, color=INK):
-        """Штриховка опоры вдоль отрезка (горизонтального или вертикального)."""
+        """Hatch a support along a horizontal or vertical segment."""
         out = []
         if y1 == y2:
             x = min(x1, x2)
@@ -138,7 +138,7 @@ class Fig:
         self.top.append(f'<path d="{" ".join(out)}" fill="none" stroke="{color}" stroke-width="1.2"/>')
 
     def smooth(self, pts, color=INK, width=2.6, layer='top'):
-        """Гладкая кривая через точки (Катмулл — Ром)."""
+        """Smooth Catmull–Rom curve through the points."""
         d = f'M {pts[0][0]:.1f} {pts[0][1]:.1f}'
         for i in range(len(pts) - 1):
             p0 = pts[max(i - 1, 0)]; p1 = pts[i]; p2 = pts[i + 1]; p3 = pts[min(i + 2, len(pts) - 1)]
@@ -148,9 +148,9 @@ class Fig:
         self.path(d, color=color, width=width, layer=layer)
 
     def graph(self, x0, y0, cell, nx, ny, xt, yt, xl, yl, data=None, sx=1.0, sy=1.0):
-        """Сетка графика: x0, y0 — начало координат на рисунке; xt, yt — подписи делений
-        (по одной на линию сетки, пустая строка — без подписи); data — точки кривой в единицах
-        графика; sx, sy — сколько единиц в одной клетке."""
+        """Grid origin (x0, y0) uses drawing coordinates. xt and yt give one
+        label per grid line (empty string to omit). data contains curve points
+        in graph units. sx and sy give units per cell."""
         g = []
         for i in range(nx + 1):
             g.append(f'M {x0 + i * cell:g} {y0:g} V {y0 - ny * cell:g}')
@@ -170,7 +170,7 @@ class Fig:
         return lambda u, v: (x0 + u / sx * cell, y0 - v / sy * cell)
 
     def switch(self, x1, y1, x2, y2, t1=0.38, t2=0.62, angle=28):
-        """Провод от (x1, y1) до (x2, y2) с разомкнутым ключом посередине."""
+        """Wire from (x1, y1) to (x2, y2) with an open switch at the midpoint."""
         ax, ay = x1 + (x2 - x1) * t1, y1 + (y2 - y1) * t1
         bx, by = x1 + (x2 - x1) * t2, y1 + (y2 - y1) * t2
         self.wire((x1, y1), (ax, ay))

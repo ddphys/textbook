@@ -1,75 +1,78 @@
-# Задача 14: слепая проверка ошибок 2023–26 второй и третьей моделью
+# Task 14 — Independent second and third checks of 2023–26 errors
 
-**Кому:** ChatGPT — все 30 задач 2023/24–2025/26; Gemini — 10 задач 2023/24 (2024–26 он уже решал вслепую в [задаче 05](05-otvet.md)). Обе модели — в самом сильном режиме с рассуждением и выполнением кода, каждая в новом чате.
-**Зачем:** правило владельца (2026-12-07): ошибку официальных материалов считаем подтверждённой, только если её независимо проверили хотя бы две разные модели, лучше три. Сейчас у ошибок 2024–26 два голоса (Claude и Gemini), у 2023/24 — ни одного слепого. Реестр — в [README текстов](../../materials/shag-v-budushchee/text/README.md#найденные-ошибки-официальных-материалов).
-**Что вернуть:** два файла от каждой модели — слепые решения и сверку. Владелец пересылает их Claude; ChatGPT с доступом к записи может сдать их веткой `chatgpt/14-proverka` с PR. Claude сохраняет ответы как есть в `docs/tasks/14-otvet-<модель>-1.md` и `-2.md` и заносит голоса в реестр.
+**Assignments.** ChatGPT solves all 30 problems from 2023/24–2025/26. Gemini solves the ten from 2023/24, having already tackled 2024–26 blind in [task 05](05-otvet.md). Give each a fresh session with its strongest reasoning and code execution.
 
-Слепота: второе сообщение отправлять только после полного ответа на первое.
+**Owner rule, 2026-12-07.** Confirm an official error only after independent checks by at least two different models, preferably three. Claude and Gemini have voted on 2024–26 errors. No blind votes yet for 2023/24. See the [register](../../materials/shag-v-budushchee/text/README.md#найденные-ошибки-официальных-материалов).
+
+**Delivery.** Each model returns two files, blind solutions and comparison. The owner forwards them to Claude. With write access, ChatGPT may submit a PR from `chatgpt/14-proverka`. Claude saves replies verbatim as `docs/tasks/14-otvet-<model>-1.md` and `-2.md` and logs votes in the register.
+
+Send message 2 only after receiving the complete first response.
 
 ---
 
-## ChatGPT, сообщение 1
+## ChatGPT message 1
 
-~~~
-Ты независимо проверяешь физику олимпиадных задач: заключительный этап олимпиады МГТУ им. Н. Э. Баумана «Шаг в будущее», профиль «Инженерное дело», физика, 11 класс, 2023/24–2025/26. В официальных решениях авторов есть ошибки, поэтому нужно твоё решение с нуля.
+```
+Independently check the physics in Bauman MSTU's Step into the Future olympiad finals, Engineering track, grade 11 physics, 2023/24–2025/26. Official solutions contain errors. Solve from scratch.
 
-Условия 30 задач, без ответов: https://raw.githubusercontent.com/ddphys/textbook/main/docs/tasks/14-usloviya-2023-26.md
-У задач с рисунком есть ссылка на вырезку из оригинального PDF. Открой каждую и сверь с описанием словами; если они расходятся, верна вырезка — и напиши о расхождении.
+Statements without answers — https://raw.githubusercontent.com/ddphys/textbook/main/docs/tasks/14-usloviya-2023-26.md
+Solve all 30 problems.
+Open every linked figure crop from the original PDFs and compare it with the verbal description. Report discrepancies and use the crop when they differ.
 
-Правила:
-1. Решай сам. Не открывай другие файлы этого репозитория и не ищи в интернете официальные ответы и разборы.
-2. Каждое число проверь кодом (Python). Напиши, что проверено кодом.
-3. Если условие неполное, противоречивое или допускает два прочтения, так и напиши, реши при явном допущении.
-4. Для задач с пометкой «= id» учти «Отличия».
+1. Work alone. Never open other repository files or search online for official answers or solutions.
+2. Check every number in Python. Report what the code verified.
+3. Flag incomplete, contradictory or ambiguous statements. Solve under explicit assumptions.
+4. For “= id” entries apply the listed differences.
 
-Для каждой задачи: id; ответ (число с единицами или формула); ход решения в 5–15 строк; проверки (размерность, предельные случаи, код); замечания к условию и рисунку.
+For each problem give ID, answer (number with units or formula), reasoning in 5–15 lines, checks (dimensions, limiting cases, code) and comments on the statement and diagram.
 
-Результат выдай ФАЙЛОМ 14-otvet-chatgpt-1.md.
-~~~
+Return the file 14-otvet-chatgpt-1.md.
+```
 
-## ChatGPT, сообщение 2 (после полного ответа на первое)
+## ChatGPT message 2 (only after the complete first reply)
 
-~~~
-Теперь сверь свои решения с официальными. Официальные условия, ответы, решения и критерии дословно, с пометками составителей:
+```
+Compare your solutions with the official ones. These are verbatim statements, answers, solutions and scoring criteria with editorial notes.
 https://raw.githubusercontent.com/ddphys/textbook/main/materials/shag-v-budushchee/text/2324.md
 https://raw.githubusercontent.com/ddphys/textbook/main/materials/shag-v-budushchee/text/2425.md
 https://raw.githubusercontent.com/ddphys/textbook/main/materials/shag-v-budushchee/text/2526.md
-Реестр найденных ошибок (раздел «Найденные ошибки официальных материалов»): https://raw.githubusercontent.com/ddphys/textbook/main/materials/shag-v-budushchee/text/README.md
+Official error register — https://raw.githubusercontent.com/ddphys/textbook/main/materials/shag-v-budushchee/text/README.md
 
-1. Таблица по всем 30 задачам: id | мой ответ | официальный ответ | совпадает (да / нет / частично) | кто прав и почему. Не подгоняй свой ответ под официальный: если после сверки ты меняешь своё решение, напиши, что именно было ошибкой у тебя.
-2. По каждой строке реестра и по каждой пометке об ошибке в 2324.md, 2425.md, 2526.md: вердикт «согласен», «не согласен» или «частично» и довод с расчётом.
-3. Новые ошибки, которых нет в реестре и пометках.
+1. Tabulate all 30 problems using ID | my answer | official answer | match (yes / no / partial) | who is right and why. Never force agreement. If you revise your solution, specify your exact mistake.
+2. For each register entry and each error note in 2324.md, 2425.md and 2526.md, say agree, disagree or partly agree and justify with calculations.
+3. List any new errors missing from the register and notes.
 
-Результат выдай ФАЙЛОМ 14-otvet-chatgpt-2.md.
-~~~
+Return the file 14-otvet-chatgpt-2.md.
+```
 
-## Gemini, сообщение 1
+## Gemini message 1
 
-~~~
-Ты независимо проверяешь физику олимпиадных задач: заключительный этап олимпиады МГТУ им. Н. Э. Баумана «Шаг в будущее», профиль «Инженерное дело», физика, 11 класс, 2023/24. В официальных решениях авторов бывают ошибки, поэтому нужно твоё решение с нуля.
+```
+Independently check the physics in Bauman MSTU's Step into the Future olympiad finals, Engineering track, grade 11 physics, 2023/24. Official solutions can contain errors. Solve from scratch.
 
-Условия, без ответов: https://raw.githubusercontent.com/ddphys/textbook/main/docs/tasks/14-usloviya-2023-26.md — тебе нужны только 10 задач 2023/24 (id начинаются с 2324). Остальные не решай.
-У задач с рисунком есть ссылка на вырезку из оригинального PDF. Открой каждую и сверь с описанием словами; если они расходятся, верна вырезка — и напиши о расхождении.
+Statements without answers — https://raw.githubusercontent.com/ddphys/textbook/main/docs/tasks/14-usloviya-2023-26.md
+Solve only the ten 2023/24 problems with IDs starting 2324. Skip all others.
+Open every linked figure crop from the original PDFs and compare it with the verbal description. Report discrepancies and use the crop when they differ.
 
-Правила:
-1. Решай сам. Не открывай другие файлы этого репозитория и не ищи в интернете официальные ответы и разборы.
-2. Каждое число проверь кодом (Python). Напиши, что проверено кодом.
-3. Если условие неполное, противоречивое или допускает два прочтения, так и напиши, реши при явном допущении.
-4. Для задач с пометкой «= id» учти «Отличия».
+1. Work alone. Never open other repository files or search online for official answers or solutions.
+2. Check every number in Python. Report what the code verified.
+3. Flag incomplete, contradictory or ambiguous statements. Solve under explicit assumptions.
+4. For “= id” entries apply the listed differences.
 
-Для каждой задачи: id; ответ (число с единицами или формула); ход решения в 5–15 строк; проверки (размерность, предельные случаи, код); замечания к условию и рисунку.
+For each problem give ID, answer (number with units or formula), reasoning in 5–15 lines, checks (dimensions, limiting cases, code) and comments on the statement and diagram.
 
-Результат выдай ФАЙЛОМ 14-otvet-gemini-1.md.
-~~~
+Return the file 14-otvet-gemini-1.md.
+```
 
-## Gemini, сообщение 2 (после полного ответа на первое)
+## Gemini message 2 (only after the complete first reply)
 
-~~~
-Теперь сверь свои решения с официальными. Официальные условия, ответы, решения и критерии 2023/24 дословно, с пометками составителей: https://raw.githubusercontent.com/ddphys/textbook/main/materials/shag-v-budushchee/text/2324.md
+```
+Compare your solutions with the official ones. These are verbatim statements, answers, solutions and scoring criteria with editorial notes.
+https://raw.githubusercontent.com/ddphys/textbook/main/materials/shag-v-budushchee/text/2324.md
 
-1. Таблица по 10 задачам: id | мой ответ | официальный ответ | совпадает (да / нет / частично) | кто прав и почему. Не подгоняй свой ответ под официальный: если после сверки ты меняешь своё решение, напиши, что именно было ошибкой у тебя.
-2. По каждой пометке об ошибке в 2324.md: вердикт «согласен», «не согласен» или «частично» и довод с расчётом.
-3. Новые ошибки, которых нет в пометках.
+1. Tabulate all 10 problems using ID | my answer | official answer | match (yes / no / partial) | who is right and why. Never force agreement. If you revise your solution, specify your exact mistake.
+2. For every error note in 2324.md, say agree, disagree or partly agree and justify with calculations.
+3. List any new errors missing from the notes.
 
-Результат выдай ФАЙЛОМ 14-otvet-gemini-2.md.
-~~~
+Return the file 14-otvet-gemini-2.md.
+```

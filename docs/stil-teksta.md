@@ -1,26 +1,27 @@
-# Как писать текст для ученика
+# Writing for students
 
-Правила для всех, кто пишет развороты: ChatGPT, Gemini и Claude. Черновик пишет исполнитель, окончательно язык правит Claude (решение владельца 2026-12-05). Нейросетевой текст видно сразу: рубленые фразы, выдуманные слова, канцелярит. Так пишут все модели, Claude тоже, поэтому правила обязательны и для его правок.
+These rules apply to ChatGPT, Gemini and Claude on every spread. The assigned contributor drafts. Claude edits language last (owner decision, 2026-12-05). All models, including Claude, can produce choppy prose, invented terms and bureaucratic language. Apply the same rules to edits.
 
-**Мерило — тексты, написанные людьми:** «Элементарный учебник физики» под редакцией Ландсберга, «Занимательная физика» Перельмана, статьи журнала «Квант», учебники Мякишева и Пёрышкина. Если фразу не встретишь в таких текстах, её не должно быть и в учебнике. Окончательный судья — владелец: каждое его замечание к тексту дописывается в таблицу «Как было и как надо».
+**Use human writing as the benchmark.** Read Landsberg's *Elementary Textbook of Physics*, Perelman's *Physics for Entertainment*, *Kvant* articles and textbooks by Myakishev and Peryshkin. Exclude phrases that would sound out of place there. The owner has the final say. Add every owner correction to the examples table.
 
-## Правила
+## Rules
 
-1. **Пиши так, как хороший учитель объясняет у доски.** Предложения связаны друг с другом: «поэтому», «но», «значит», «а теперь». Не набор отдельных тезисов по пять слов.
-2. **Только школьные и задачные слова.** Если в учебнике или задачнике так не говорят, не говори и ты. Под запретом выдуманные термины вроде «перенос», «стенд», «испытание профиля», «показание датчика», «журнал запусков», «исход», «ставка», «граница контакта».
-3. **Без кальки с английского.** «Угадай сейчас» (guess now), «объясни прямо», «общая картина», «запись в журнале» — это перевод чужого интерфейса, а не русская речь.
-4. **Без канцелярита.** Не «является», «осуществляется», «обнуляется», не цепочки «изменение показания датчика реакции».
-5. **Заголовок — о физике, а не о типе блока.** Не «Опыт на мосту», «Разбор по шагам», «Проверьте перенос», а то, о чём раздел: «Почему машину подбрасывает на горбатом мосту», «Решаем по шагам», «Решите сами: мост положе».
-6. **Бытовые слова для сюжета.** «Горбатый мост», «машину подбрасывает», «колёса отрываются от дороги» — так говорят люди. Физический термин вводится, когда он нужен, и тогда с объяснением.
-7. **Подписи — словами, а не через точки-разделители.** Не «Продольный разрез · масса 1 т · g = 10 м/с²», а «Масса машины 1 т, g = 10 м/с²».
-8. **К ученику — на «вы», одинаково во всём учебнике.** Кнопки — как на ddphys.ru: «Проверить», «Я не знаю», «Подсказка».
-9. **Проверка.** Прочитай вслух. Сказал бы так учитель ученику? Если нет — перепиши.
+1. **Explain as a good teacher would at the board.** Connect sentences naturally with words such as “поэтому”, “но”, “значит”, “а теперь”. Avoid isolated five-word bullet points.
+2. **Use school textbook and problem-book vocabulary.** Never invent terms such as “перенос”, “стенд”, “испытание профиля”, “показание датчика”, “журнал запусков”, “исход”, “ставка”, “граница контакта”.
+3. **Avoid literal translations of English UI.** Expressions such as “Угадай сейчас”, “объясни прямо”, “общая картина”, “запись в журнале” sound unnatural in Russian.
+4. **Avoid bureaucratic language and noun chains.** Examples to avoid include “является”, “осуществляется”, “обнуляется”, “изменение показания датчика реакции”.
+5. **Name the physics in the heading.** Replace generic block labels such as “Опыт на мосту”, “Разбор по шагам”, “Проверьте перенос” with specific headings such as “Почему машину подбрасывает на горбатом мосту”, “Решаем по шагам”, “Решите сами: мост положе”.
+6. **Use everyday language for the scenario.** Examples include “Горбатый мост”, “машину подбрасывает”, “колёса отрываются от дороги”. Introduce and explain a physics term when needed.
+7. **Write captions in words.** Replace dot-separated “Продольный разрез · масса 1 т · g = 10 м/с²” with “Масса машины 1 т, g = 10 м/с²”.
+8. **Use formal address throughout.** Follow ddphys.ru for buttons. The form of address and button labels are “вы”, “Проверить”, “Я не знаю”, “Подсказка”.
+9. **Read aloud.** Would a teacher say this to a student? Rewrite it if necessary.
 
-## Как было и как надо
+<a id="как-было-и-как-надо"></a>
+## Before and after
 
-Примеры из демо-разворота «Условие отрыва N = 0».
+Original Russian copy examples from the *Loss of Contact N = 0* demo spread.
 
-| Было | Надо |
+| Before | Preferred |
 | --- | --- |
 | Изменяйте скорость в вершине и следите за показанием датчика. Найдите первую скорость, при которой датчик покажет ноль. | Разгоните машину и посмотрите, как меняется её вес в верхней точке моста. При какой скорости вес станет равен нулю? |
 | Показание датчика относится к самой вершине. | Вес машины мы измеряем в самой верхней точке моста. |
@@ -35,4 +36,4 @@
 | Подсказок взято | Подсказок |
 | Две шины | Какие точки имеют один потенциал? На рисунке покажите верхний и нижний провода. Если слово «шина» есть в самом условии, сохраните его и покажите, какой провод так назван. |
 
-При выборе слова сверяйте исходное условие. Например, в [задаче № 2](../materials/shag-v-budushchee/text/2526.md#2526-v1-2-8-баллов) слово «шины» появилось в нашем описании рисунка. Для решения достаточно сказать «верхний провод» и «нижний провод».
+Check vocabulary against the original statement. In [problem 2](../materials/shag-v-budushchee/text/2526.md#2526-v1-2-8-баллов), “шины” came from our diagram description. The solution only needs “upper wire” and “lower wire”.

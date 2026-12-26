@@ -1,79 +1,77 @@
-# Задача 05: независимая проверка физики 2024–26
+# Task 05 — Independent physics review for 2024–26
 
-**Кому:** Gemini («Неон»), самая сильная модель с режимом рассуждения и выполнением кода. Новый чат.
-**Зачем:** в официальных решениях МГТУ есть ошибки (список — в [README текстов](../../materials/shag-v-budushchee/text/README.md#найденные-ошибки-официальных-материалов)). Часть найдена только Claude, часть только ChatGPT. Задача попадает в учебник после второй, независимой проверки.
+Use a fresh Gemini (Neon) chat with its strongest reasoning and code execution. Official BMSTU solutions contain [errors](../../materials/shag-v-budushchee/text/README.md#найденные-ошибки-официальных-материалов), some identified only by Claude and others only by ChatGPT. Require a second independent check before including a problem.
 
-**Два сообщения в одном чате:**
+Send two messages in the same chat.
 
-| № | Вложение | Что делает Gemini |
+| Message | Attach | Gemini's task |
 | --- | --- | --- |
-| 1 | `shag-usloviya-2024-26.md` | Решает 20 задач вслепую: только по условиям |
-| 2 | [`2526.md`](../../materials/shag-v-budushchee/text/2526.md) и [`2425.md`](../../materials/shag-v-budushchee/text/2425.md) из репозитория | Сверяет свои решения с официальными и с пометками |
+| 1 | `shag-usloviya-2024-26.md` | Solve 20 problems blind from statements alone |
+| 2 | [`2526.md`](../../materials/shag-v-budushchee/text/2526.md) and [`2425.md`](../../materials/shag-v-budushchee/text/2425.md) from this repository | Compare with official solutions and notes |
 
-Второе сообщение отправлять только после полного ответа на первое: иначе решения перестанут быть слепыми.
+Wait for the entire first reply before message 2 to preserve independence.
 
-**Вложение к сообщению 1** собирает Claude из `2526.md` и `2425.md`. В него входят заголовок задачи, «Раздел», «Условие» и «Рисунок», для повторов — «Отличия». Ответы, решения, критерии, пометки и источники убираются. Убираются и подсказки решения: у 2425-v1-5 рисунок есть только в решении, поэтому «Рисунок: нет».
+Claude prepares the first attachment from `2526.md` and `2425.md`. Keep problem heading, section, statement, figure and repeat differences. Remove answers, solutions, rubrics, notes, sources and clues. For 2425-v1-5 mark the figure absent because only the solution has one.
 
-**Что вернуть Claude:** оба ответа Gemini целиком. Claude сохраняет их как есть и заносит в README текстов только явные расхождения с официальными ответами. Подробный разбор — когда задача идёт в разворот ([план](../plan.md#проверка-физики)).
+Send Claude both replies in full. Claude keeps them verbatim and adds only explicit disagreements with official answers to the transcript README. Defer detailed analysis until the spread per the [plan](../plan.md#проверка-физики).
 
 ---
 
-## Сообщение 1 (копировать до «Сообщение 2», приложить `shag-usloviya-2024-26.md`)
+## Message 1 (copy up to message 2 and attach `shag-usloviya-2024-26.md`)
 
-~~~
-Ты проверяешь физику олимпиадных задач. Это заключительный этап олимпиады МГТУ им. Н. Э. Баумана «Шаг в будущее», профиль «Инженерное дело», физика, 11 класс, 2024/25 и 2025/26. По этим задачам будет учебник для школьников, поэтому важна верность, а не скорость.
+```
+Review the 2024/25 and 2025/26 physics finals for Bauman MSTU's Step into the Future olympiad, Engineering track, grade 11. Accuracy matters more than speed for this school textbook.
 
-Во вложении 20 условий без ответов. В официальных решениях авторов есть ошибки, поэтому нужно твоё независимое решение.
+The attachment contains 20 statements without answers. Solve independently because official solutions contain errors.
 
-Правила:
-1. Реши каждую задачу сам, с нуля. Не ищи в интернете официальные ответы и разборы этих задач.
-2. Числа проверяй кодом (Python), если можешь его выполнить. Напиши, что проверено кодом.
-3. Условие не исправляй. Если оно неоднозначно, назови толкования и реши по самому естественному. Если по другому толкованию ответ другой, дай и его.
-4. Если данные противоречат друг другу (например, процесс не может замкнуться), так и напиши, с числами. Потом реши при минимальной правке условия и назови эту правку.
-5. Если допущение условия физически сомнительно, реши так, как требует условие, и отдельно оцени, насколько допущение портит ответ.
-6. Задача с пометкой «= id» — двойник исходной с другими числами. Решение не повторяй: дай ответ и ключевые промежуточные числа.
-7. Округляй так, как просит условие. Если не просит — 3 значащие цифры.
+1. Solve each problem from scratch without searching online for keys or solutions.
+2. Verify numbers in Python if you can run code. Specify what you checked.
+3. Leave statements intact. List possible interpretations of ambiguities. Solve the most natural reading and give alternative answers where they differ.
+4. Quantify contradictions (e.g. a cycle that cannot close). Then identify the smallest correction and solve under it.
+5. Follow physically questionable assumptions as stated. Separately estimate the effect on the result.
+6. “= id” marks a numerical twin. Give its answer and key intermediate values without repeating the solution.
+7. Follow requested rounding. Otherwise use three significant figures.
 
-Формат ответа — Markdown, строго по образцу, задачи в порядке вложения. После последней задачи — ничего.
+Use this exact Markdown format in attachment order. Stop after the last problem.
 
 ## <id>
-Модель и допущения: <какие законы и приближения>
-Толкование: <как понято неоднозначное место; или «однозначно»>
-Решение:
-<по шагам, формулы в LaTeX: $...$ и $$...$$>
-Ответ: <в общем виде, если есть; число с единицами>
-Проверка: <размерность; предельный случай или второй способ; что посчитано кодом>
-Условие корректно: <да / нет — что противоречит, с числами>
-Уверенность: <высокая / средняя / низкая — почему>
+Model and assumptions — <laws and approximations>
+Interpretation — <reading of ambiguity or “unambiguous”>
+Solution
+<steps with LaTeX $...$ and $$...$$>
+Answer — <general form if available, number with units>
+Checks — <dimensions, limiting case or second method, code calculations>
+Statement valid — <yes / no with numerical contradiction>
+Confidence — <high / medium / low and reason>
 
-Для двойника:
+For a twin
 
-## <id> = <id исходной>
-Ответ: <число с единицами>
-Промежуточные числа: <ключевые величины>
-Условие корректно: <да / нет — что противоречит>
-~~~
+## <id> = <original id>
+Answer — <number with units>
+Intermediate numbers — <key quantities>
+Statement valid — <yes / no with contradiction>
+```
 
-## Сообщение 2 (приложить `2526.md` и `2425.md`)
+## Message 2 (attach `2526.md` and `2425.md`)
 
-~~~
-Спасибо. Теперь во вложении тексты тех же задач с официальными ответами, решениями и критериями МГТУ. В разделах «Пометки» — замечания тех, кто переписывал текст. Пометки с подписью «Проверка Claude» — замечания другой модели. Всё это утверждения, которые надо проверить, а не истина.
+```
+The same problems now include BMSTU answers, solutions and scoring criteria. Notes come from transcribers. Claude's signed checks come from another model. Test every claim.
 
-Свои решения из прошлого ответа не меняй задним числом. Если нашёл у себя ошибку, исправь её явно в таблице ниже.
+Keep the previous submission intact. Correct your own errors explicitly in the table.
 
-1. Таблица по всем 20 задачам:
+1. Cover all 20 problems.
 
-| id | мой ответ | официальный ответ | совпадает | кто прав и почему (1–3 предложения) |
+| id | my answer | official answer | match | who is right and why (1–3 sentences) |
 
-2. Для каждой пометки, где утверждается ошибка официального решения или условия:
+2. For each note alleging an official solution or statement error, provide
 
-### <id>: <суть пометки в нескольких словах>
-Вердикт: <верно / неверно / частично>
-Довод: <расчёт или рассуждение>
+### <id> — <brief claim>
+Verdict — <correct / incorrect / partial>
+Evidence — <calculation or reasoning>
 
-3. Ошибки, которых нет ни в одной пометке: id, что не так, как должно быть.
+3. List errors missing from all notes by ID, issue and correction.
 
-4. Для задач, где официальный ответ неверен или условие противоречиво: самая маленькая правка условия, после которой задачу можно дать ученику, и ответ после правки.
+4. For each wrong official answer or contradictory statement, give the smallest change making the statement suitable for students and the resulting answer.
 
-После раздела 4 — ничего.
-~~~
+Stop after section 4.
+```

@@ -1,71 +1,67 @@
-# Задача 11: сквозная сцена в развороте
+# Task 11 — A continuous scene across a spread
 
-**Кому:** ChatGPT, Astra, усилие High, с выполнением кода. Работает через GitHub ([порядок](README.md)).
-**Зачем:** владелец выбрал образцы: Quanta, R2D3, ABC «бургеры», The Pudding «карманы» ([разбор](../references.md#отбор-образцов-задача-10)). У всех один приём: на экране один объект, он меняется, пока ученик листает, а текст идёт рядом короткими порциями. Сейчас демо-разворот — столбик плашек, и модель моста в нём стоит отдельно от разбора. Нужен движок сцены и демо на мосту.
-**Что вернуть:** PR из ветки `chatgpt/11-scena` в `main` с отчётом и снимками в описании. PR сливаешь сам после `npm ci` и `npm run build`. Слияние публикует сайт.
+ChatGPT, Astra, High, code execution via [GitHub](README.md). The owner chose [Quanta, R2D3, ABC burgers and The Pudding pockets](../references.md#отбор-образцов-задача-10). One object changes as readers scroll past short text passages. The current demo separates the bridge from the walkthrough in a column of panels. Build a scene engine and bridge demo.
 
----
+Submit `chatgpt/11-scena` → `main` with report and screenshots. Merge after `npm ci` and `npm run build`. Merging publishes the site.
 
-## Задание
+## Assignment
 
-Сделай в движке учебника сквозную сцену и переделай на ней демо-разворот «Условие отрыва N = 0». Уровень — как у образцов: плавно, точно, вау, без рывков. Затраты не ограничение (решение владельца): лучше сделать сцену богаче, чем экономить.
+Rebuild the Loss of Contact N = 0 demo around a continuous scene. Match the examples' precision, impact and smoothness. The owner prioritizes a richer scene over cost savings.
 
-### Что прочитать до начала
+### Read first
 
-- `docs/references.md` — раздел «Отбор образцов (задача 10)», особенно «Как сделаны понравившиеся образцы», со скриншотами;
-- `docs/vision.md` — «Визуал», «Как учит», «Технология»;
-- сами образцы, если можешь открыть: https://quantaseries.quantamagazine.org/, https://r2d3.us/visual-intro-to-machine-learning-part-1/, https://www.abc.net.au/news/2024-08-05/cost-of-living-interest-rates-burgers/104156654, https://pudding.cool/2018/08/pockets/;
-- `site/` целиком, в первую очередь `uslovie-otryva.mdx`, `_shablon.mdx`, `Bridge.astro`, `lib/bridge.ts`, `lib/lesson.ts`.
+- The task 10 selection and implementation analysis in `docs/references.md`, including screenshots
+- Visual, teaching and technology sections of `docs/vision.md`
+- If accessible, https://quantaseries.quantamagazine.org/, https://r2d3.us/visual-intro-to-machine-learning-part-1/, https://www.abc.net.au/news/2024-08-05/cost-of-living-interest-rates-burgers/104156654, https://pudding.cool/2018/08/pockets/
+- All of `site/`, especially `uslovie-otryva.mdx`, `_shablon.mdx`, `Bridge.astro`, `lib/bridge.ts` and `lib/lesson.ts`.
 
-### 1. Движок: компоненты `Scene` и `Beat`
+### 1. Scene engine
 
-- `Scene` — сцена, которая прилипает к экрану (sticky) на всё время своего участка. Текст идёт рядом короткими порциями `Beat`: колонка слева или справа, как у R2D3 и Quanta, или карточками поверх, как у ABC. Вариант раскладки — параметр.
-- `Beat` — порция текста с параметром `state`: когда порция доходит до середины экрана, сцена плавно переходит в это состояние. При прокрутке назад сцена так же плавно возвращается.
-- Автор пишет только MDX: список состояний и тексты порций, без кода. Внутри `Beat` можно ставить формулы и `Step`.
-- Состояние может зависеть от ответа ученика. Например, сила $N$ появляется на сцене, только когда открыт шаг `balance`. Сцена должна знать, какие шаги открыты (из `lib/lesson.ts`), и реагировать сразу, без перезагрузки.
-- Рисование сцены отделено от движка: сегодня это SVG или Canvas, следующей задачей будет 3D на three.js. Сделай так, чтобы для 3D не пришлось переписывать `Scene` и `Beat`.
-- Анимации — GSAP с ScrollTrigger из npm, локально, без CDN. Плавную прокрутку (Lenis) добавь, только если она не мешает полям ввода и ползункам.
-- Если в системе включено «уменьшить движение» (`prefers-reduced-motion`), состояния переключаются без анимации.
+- Keep `Scene` sticky throughout its section. Parameterize `Beat` text placement as left or right columns (R2D3, Quanta) or overlaid cards (ABC).
+- When a `Beat` reaches mid-screen, transition smoothly to its `state`. Reverse just as smoothly when scrolling back.
+- Authors specify states and passages in MDX alone. Support formulas and `Step` within `Beat`.
+- Respond immediately to opened steps in `lib/lesson.ts` without reload. For example, show $N$ only after `balance` opens.
+- Separate rendering from the engine so SVG/Canvas can give way to three.js later without rewriting `Scene` or `Beat`.
+- Install GSAP and ScrollTrigger locally via npm. No CDN. Add Lenis only if inputs and sliders remain usable.
+- Switch states without animation under `prefers-reduced-motion`.
 
-### 2. Сцена моста в демо-развороте
+### 2. Demo bridge
 
-Один мост и одна машина на весь разворот. Состояния — по ходу рассуждения, примерно так (порядок и число можно улучшить):
+Keep one bridge and car throughout. Suggested progression (adapt order and count as useful)
 
-1. **Вопрос.** Машина спокойно стоит на вершине. Рядом весы под стоящей машиной показывают $mg$.
-2. **Едем быстрее.** Машина проходит вершину с растущей скоростью. Показания датчика реакции падают, стрелка $N$ укорачивается.
-3. **Куда ускорение.** Появляется окружность кривизны и центр $O$, стрелка $a_n$ растёт к центру. Это связано с шагом `direction`.
-4. **Силы.** Появляются $mg$ и $N$, по одной. Это связано с шагом `balance`.
-5. **Уравнение.** Стрелки сил «перетекают» в члены уравнения $mg - N = mv^2/R$, как точки у R2D3 перетекают из графика в график. Не рисуй уравнение заново: превращай.
-6. **График.** Строится график $N(v)$: парабола падает до нуля в точке $v_* = \sqrt{gR}$. Точка на графике едет вместе со скоростью машины.
-7. **Отрыв.** При $v > v_*$ машина отрывается и летит по параболе. Рядом пунктиром идёт дуга моста. Стробоскоп — полупрозрачные копии машины через равные промежутки времени. После отрыва ускорение равно $g$ и направлено вниз (сейчас прибор после отрыва показывает $v^2/R$ — это ошибка, исправь).
-8. **Перенос.** Мост плавно перестраивается на $R = 90\,\text{м}$, точка $v_*$ на графике уезжает к $30\,\text{м/с}$.
+1. **Question.** Show the car stationary at the top with scales underneath reading $mg$.
+2. **Speed.** As the car crosses faster, lower the normal force reading and shorten the $N$ arrow.
+3. **Acceleration direction.** Show the circle of curvature, center $O$ and $a_n$ growing toward the center. Link to `direction`.
+4. **Forces.** Introduce $mg$ and $N$ separately. Link to `balance`.
+5. **Equation.** Transform force arrows into terms of $mg - N = mv^2/R$ as R2D3 moves points between graphs. Preserve continuity throughout.
+6. **Graph.** Plot the descending parabola $N(v)$ reaching zero at $v_* = \sqrt{gR}$. Track car speed with a moving point.
+7. **Separation.** When $v > v_*$ show parabolic flight alongside a dashed bridge arc. Use translucent car copies at equal time intervals. Correct the current $v^2/R$ readout after separation to $g$ downward.
+8. **Transfer.** Smoothly change the bridge to $R = 90$ m. Move the graph threshold $v_*$ to 30 m/s.
 
-Числа: $g = 10\,\text{м/с}^2$, $R = 40\,\text{м}$ → $v_* = 20\,\text{м/с}$; $R = 90\,\text{м}$ → $v_* = 30\,\text{м/с}$. Проверь кодом.
+Verify in code at $g = 10$ m/s² that 40 m gives 20 m/s and 90 m gives 30 m/s.
 
-- Живую модель с ползунком (`Model` + `Bridge`) не выбрасывай. Пусть сцена в конце сама становится этой моделью: ученик берёт ползунок и запускает. Либо сделай модель одним из состояний сцены.
-- `Guess`, `Step`, `Answer`, `Hints`, `Criteria`, `Summary` остаются и работают как раньше: решение целиком не показывается, «объясни прямо» и подсказки отмечаются в попытке.
-- Чередование: короткие порции со сценой сменяются местами без сцены — вопрос, самостоятельная задача, итог во всю ширину. Не вся страница в одной сцене.
-- Вид — светлый, как сейчас, цвета векторов из CSS-переменных. Подписи на сцене — STIX Two Text, тонкие линии, мягкие тени допустимы только у объектов сцены (машина, мост), не у плашек.
-- Исправь заодно пустую белую полосу под рисунком моста, если она ещё есть.
+Keep the live slider model (`Model` + `Bridge`). Turn the final scene into the runnable model or make it one scene state. Preserve `Guess`, `Step`, `Answer`, `Hints`, `Criteria` and `Summary`. Never reveal the whole solution. Log direct explanations and hints per attempt.
 
-### 3. Тексты
+Alternate short scene passages with scene-free questions, independent problems and a full-width summary. Keep light styling, CSS vector variables, STIX Two Text labels and fine lines. Allow soft shadows only on scene objects such as car and bridge. Remove any remaining empty white strip below the bridge.
 
-Перепиши тексты разворота и надписи движка по памятке [`docs/stil-teksta.md`](../stil-teksta.md). Владелец недоволен: текст звучит как нейросеть — рубленые фразы, выдуманные слова («перенос», «показание датчика», «стенд», «журнал запусков»), кальки («угадай сейчас», «объясни прямо»). В памятке есть таблица «как было — как надо»: возьми её за основу. После слияния язык ещё поправит Claude, но черновик должен быть уже человеческим.
+### 3. Text
 
-### 4. Шаблон для авторов
+Rewrite spread prose and engine labels per [`docs/stil-teksta.md`](../stil-teksta.md). Use the before/after table to address the owner's concerns about choppy wording, invented terms and literal translations. Claude edits after merge, but the draft must already sound human.
 
-Опиши `Scene` и `Beat` в `_shablon.mdx`: параметры, как задать состояния, как связать состояние с шагом, пример. Развороты будут писать другие модели, не видя кода.
+### 4. Author template
 
-### Что сохранить
+In `_shablon.mdx` explain `Scene` and `Beat` parameters, state declarations and step bindings. Include an example for models without code access.
 
-- Стек: Astro, MDX, KaTeX, TypeScript, обычный CSS. GSAP, ScrollTrigger и при необходимости Lenis — можно. React, Vue, Tailwind и UI-киты — нельзя.
-- Ключи localStorage (`ddphys.textbook.v1.…`): прогресс ученика не должен пропасть.
-- `base: "/textbook/"`, без запросов к чужим серверам, ширина от 1280 px без решений, которые помешают телефону.
+### Preserve
 
-### Проверка и сдача
+- Astro, MDX, KaTeX, TypeScript and plain CSS. GSAP, ScrollTrigger and optional Lenis allowed. No React, Vue, Tailwind or UI kits.
+- Existing `ddphys.textbook.v1.…` localStorage keys and progress.
+- `base: "/textbook/"`, no third-party requests, widths from 1280 px with future mobile adaptation possible.
 
-1. `npm ci` и `npm run build` в `site/` без ошибок.
-2. На 1440×900 пролистай разворот сверху вниз и обратно: каждое состояние наступает в своём месте, переходы плавные, назад тоже работает. Ответь на шаги: сцена реагирует. Перезагрузи: состояние и прогресс на месте. Консоль без ошибок. Проверь на 1280×800 и с `prefers-reduced-motion`.
-3. Проверь, что прокрутка не дёргается: если можешь, замерь кадры при прокрутке (Performance или `requestAnimationFrame`) и напиши результат.
-4. Ветка `chatgpt/11-scena` от свежего `main`, PR в `main`. В описании — отчёт: что сделал, как устроены `Scene` и `Beat`, какие состояния у сцены, что проверил, что не получилось. Приложи снимки 4–6 состояний, лучше — короткую запись экрана (GIF или webm), если можешь её сделать.
-5. Слей PR сам. Слияние публикует сайт на https://ddphys.github.io/textbook/.
+### Verify and submit
+
+1. Run `npm ci` and `npm run build` in `site/` without errors.
+2. At 1440×900 scroll down and back. Verify smooth reversible transitions in the right places, immediate responses to answers, persistence after reload and a clean console. Check 1280×800 and `prefers-reduced-motion`.
+3. Check scrolling for stutter. If possible measure frames via Performance or `requestAnimationFrame` and report results.
+4. Branch `chatgpt/11-scena` from current `main`. Open a PR to `main` reporting work, component design, scene states, tests and failures. Attach 4–6 state screenshots, preferably a short GIF or webm recording if possible.
+5. Merge your PR. It publishes https://ddphys.github.io/textbook/.

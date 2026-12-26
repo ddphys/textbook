@@ -1,17 +1,17 @@
-# Как предупреждать повторные ошибки
+# Prevent recurring mistakes
 
-Если задача похожа на один из случаев ниже, учти его в замысле занятия. Для независимого слепого решения действует [отдельный порядок](tasks/blind/README.md). Решатель не получает этот файл, подсказки или историю ошибок.
+Account for relevant cases below when planning lessons. Follow the [separate protocol](tasks/blind/README.md) for independent blind solutions. Withhold this file, hints and error history from solvers.
 
-## Что считать ошибкой в объяснении
+## When an explanation misses the goal
 
-Допустим, цель занятия — научиться определять, куда течёт ток через резистор. Если сразу показать стрелкой действительное направление тока, ученик может назвать правильное направление, хотя сам ещё не умеет его определять. В таком случае стоит дать ему сначала сравнить потенциалы на концах резистора и предсказать направление. Затем можно показать стрелку и обсудить расхождение. Для другого занятия, где ученик уже сделал прогноз, та же стрелка полезна.
+Suppose students must determine current direction through a resistor. An arrow showing the actual direction lets them answer correctly before they can work it out. First have them compare the potentials at the ends and predict the direction. Then show the arrow and discuss discrepancies. The same arrow helps in a lesson where students have already predicted the direction.
 
-Это пример для планирования. Понял ли ученик принцип, можно выяснить на другой цепи без подсказки. До такой пробы отмечай предположение отдельно от наблюдения. Если трудность повторяется, дополни подходящую запись ниже или поправь само задание.
+This is a planning example. Check understanding on a different circuit without hints. Until then, separate hypotheses from observations. If the difficulty recurs, update the relevant entry or revise the task itself.
 
-## Разобранные случаи
+## Cases
 
-| Где искать | Что произошло и почему | Что проверять в следующий раз | Граница и состояние |
+| Area | What happened and why | Next check | Scope and status |
 | --- | --- | --- | --- |
-| Условие и лексика | «Две шины» попало в первый шаг из описания картинки. В [условиях МГТУ](../materials/shag-v-budushchee/text/2526.md#2526-v1-2-8-баллов) этого слова нет. Общей просьбы писать по-школьному оказалось мало. | По [памятке](stil-teksta.md#как-было-и-как-надо) сверить каждое непривычное слово с оригиналом. Если оно нужно для решения, показать его смысл при первом появлении. Проверить также карту, варианты ответа, подписи и печать. | [Первый шаг и печатная версия исправлены](https://github.com/ddphys/textbook/pull/55). В дословном условии термин сохраняется. |
-| Смена изображения | По двум рисункам было трудно понять, где тот же резистор. Проверяли совпадение букв, но пропустили сам переход. | В [пробе](nodes/experiment.md) попросить указать оба конца резистора до и после перехода и предсказать направление тока. При отключённой анимации проверить то же действие. | [Переход реализован](https://github.com/ddphys/textbook/pull/55). Понимание ещё предстоит проверить на ученике. Два рисунка могут быть полезны для сравнения разных случаев. |
-| Карта и референс | На первой карте расположение повторяло список. В следующем варианте вместе с полезными связями перенесли оформление roadmap. | До макета назвать вопрос, на который отвечает расположение задач. В [плане](nodes/map-plan.md#вторая-проба-сравнение-и-смена-представления) записать, что берём у образца. Проверить, сможет ли читатель по строке назвать общий приём, а по столбцу объяснить, что усложнилось. | Вторая проба на двух главах. Не переносить форму таблицы автоматически на весь курс. Наблюдения пока нет. |
+| Statement and vocabulary | “Two rails” entered step one through the diagram description. The [BMSTU statement](../materials/shag-v-budushchee/text/2526.md#2526-v1-2-8-баллов) lacks that term. A general request for school language was insufficient. | Follow the [guide](stil-teksta.md#как-было-и-как-надо). Check unfamiliar words against the source. Explain necessary terms on first use. Check the map, answer choices, captions and print too. | [First step and print fixed](https://github.com/ddphys/textbook/pull/55). Keep the term wherever the original statement uses it. |
+| Changing representations | Students could have trouble tracking the same resistor between diagrams. We checked letter correspondence but missed the transition. | In the [trial](nodes/experiment.md), ask students to identify both ends before and after the transition and predict current direction. Repeat with animation disabled. | [Transition implemented](https://github.com/ddphys/textbook/pull/55). Student understanding remains untested. Two diagrams can help compare distinct cases. |
+| Map and reference | The first map reproduced list order. The next copied roadmap styling along with useful relationships. | Before layout, name the question the arrangement answers. Record what to borrow in the [plan](nodes/map-plan.md#вторая-проба-сравнение-и-смена-представления). Can readers name the common technique across a row and explain what gets harder down a column? | Second trial covers two chapters. Do not assume a table suits the whole course. No observations yet. |

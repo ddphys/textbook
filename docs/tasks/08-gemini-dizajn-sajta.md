@@ -1,26 +1,28 @@
-# Задача 08: Gemini перерабатывает вид сайта
+# Task 08 — Gemini site redesign
 
-**Кому:** Gemini («Неон»), самая сильная модель с режимом рассуждения, новый чат.
-**Вложения:** нет — репозиторий открытый, Gemini читает файлы по ссылкам. Если он скажет, что ссылки не открываются, владелец прикладывает архив `site/` и `docs/` (Claude соберёт по просьбе).
-**Зачем:** каркас от ChatGPT ([задача 07](07-otvet.md)) работает, но вид владельцу не нравится. Gemini переделывает вид на свой вкус в рамках видения; движок и формат разворотов остаются.
-**Что вернуть Claude:** все ответы Gemini целиком, по порядку. Claude раскладывает файлы, собирает сайт, смотрит в браузере, возвращает Gemini ошибки сборки и сливает в `main`.
+**Gemini (Neon), strongest reasoning model, fresh chat.** Read public links without attachments. If they fail, the owner attaches an archive of `site/` and `docs/`. Claude can assemble it on request.
+
+The [task 07 skeleton](07-otvet.md) works, but the owner dislikes the look. Redesign within the vision, keeping engine and spread format.
+
+Return all Gemini replies to Claude in full and in order. Claude places files, builds, reviews in a browser, returns build errors to Gemini and merges into `main`.
 
 ---
 
-## Текст для Gemini (копировать отсюда до конца файла)
+## Gemini prompt (copy through end of file)
 
-~~~
-Нужно переработать внешний вид сайта-учебника по физике. Сейчас сайт сделан другой моделью, и владельцу он не нравится: по его словам, это типичный «сайт от нейросети», нейрослоп, и ничего общего с его референсами в нём нет. Сделай так, как считаешь красивым и удобным, — но опираясь на референсы владельца и в рамках требований ниже.
+```
+Redesign the physics textbook site. The owner considers the previous model's work a generic AI site unrelated to the references. Use your judgment for aesthetics and usability within the requirements.
 
-Главное — референсы. Начни с них, до кода:
-1. Открой каждую картинку из списка ниже и рассмотри её.
-2. Прочитай docs/references.md: там по каждой картинке — что владельцу нравится и что нет.
-3. Только потом смотри текущий код.
-Главный образец подачи — «Капля с колеса» (kaplya-s-kolesa.jpg), только без «детской» крупности стрелок, шрифта и рисунков. Из Джанколи — контраст фото и схем, векторы прямо на картинке, заголовки с засечками, акцентные цвета на белом. Ещё ориентиры из references.md: развороты энциклопедий DK, технический чертёж и шкалы приборов, интерактивные статьи Бартоша Цехановского.
+Study references before code.
+1. Open and examine every image below.
+2. Read docs/references.md for the owner's likes and dislikes per image.
+3. Only then review the code.
 
-О проекте. Интерактивный учебник к олимпиаде МГТУ «Шаг в будущее», физика, 11 класс. Ученик проходит его сам, без учителя. Единица учебника — разворот: одна идея (приём решения) на одной длинной странице. Код открыт: https://github.com/ddphys/textbook, сайт — в папке site/.
+Follow kaplya-s-kolesa.jpg most closely for presentation while reducing its childlike scale of arrows, type and drawings. From Giancoli take the photo/diagram contrast, vectors over images, serif headings and color accents on white. Other guides include DK encyclopedia spreads, technical drawings, instrument scales and Bartosz Ciechanowski's interactive articles.
 
-Прочитай до начала работы:
+Students independently study grade 11 physics for BMSTU's Step into the Future olympiad. Each long spread covers one solution technique. Public code at https://github.com/ddphys/textbook under site/.
+
+Required reading
 - https://raw.githubusercontent.com/ddphys/textbook/main/docs/references.md
 - https://raw.githubusercontent.com/ddphys/textbook/main/docs/vision.md
 - https://raw.githubusercontent.com/ddphys/textbook/main/site/astro.config.mjs
@@ -49,7 +51,7 @@
 - https://raw.githubusercontent.com/ddphys/textbook/main/site/src/styles/book.css
 - https://raw.githubusercontent.com/ddphys/textbook/main/site/tsconfig.json
 
-Референсы владельца — картинки (смотри обязательно):
+Required owner images
 - https://raw.githubusercontent.com/ddphys/textbook/main/docs/references/giancoli-1.jpg
 - https://raw.githubusercontent.com/ddphys/textbook/main/docs/references/giancoli-2.jpg
 - https://raw.githubusercontent.com/ddphys/textbook/main/docs/references/giancoli-3.jpg
@@ -58,34 +60,39 @@
 - https://raw.githubusercontent.com/ddphys/textbook/main/docs/references/newtons-lab.jpg
 - https://raw.githubusercontent.com/ddphys/textbook/main/docs/references/trenie-pokoya.jpg
 
-Что не меняется:
-- Стек: Astro, MDX, KaTeX, TypeScript, обычный CSS. Без React, Vue, Tailwind и UI-китов.
-- Имена компонентов и их параметры: по ним уже написаны шаблон для авторов и демо-разворот. Новые необязательные параметры добавлять можно.
-- Логика движка и ключи localStorage (site/src/lib/storage.ts, lesson.ts): прогресс ученика не должен теряться.
-- Светлая основа. Только компьютер, ширина от 1280 px, но без решений, которые помешают потом адаптации под телефон.
-- Никаких запросов во внешний интернет: шрифты — локально через @fontsource (можно другие, с точной версией в package.json).
-- Публикация — GitHub Pages, base = "/textbook/".
+Keep unchanged
 
-Что свободно:
-- Сетка страницы, типографика, цвета, вид всех компонентов, композиция демо-разворота, рисунок модели моста.
-- Палитра векторов (скорость, ускорение, сила, импульс, поле) — предложи свою, если текущая не нравится.
+- Astro, MDX, KaTeX, TypeScript and plain CSS. No React, Vue, Tailwind or UI kits.
+- Component names and parameters used by the template and demo. New optional parameters are allowed.
+- Engine logic and localStorage keys in site/src/lib/storage.ts and lesson.ts. Preserve student progress.
+- Light background, desktop widths from 1280 px, adaptable to phones later.
+- No external requests. Use local @fontsource fonts. Pin exact versions in package.json if replacing them.
+- GitHub Pages, base = "/textbook/".
 
-Обязательно учти:
-- Чередование и разнообразие, а не один режим на всю страницу. Материал идёт небольшими порциями — короткий текст, живая модель, вопрос, задание, — и они разные по виду. Потом тема собирается в общую картину: широкий экран целиком, как разворот энциклопедии (иллюстрация или модель в центре, выноски вокруг). Спокойные места чередуются с насыщенными.
-- Не узкая однообразная колонка статьи. Но и не «всё мелко и плотно»: размер и плотность меняются по месту.
-- Не нейрослоп: без скруглённых карточек с тенью, эмодзи, градиентов-«конфеток», кнопок-«таблеток», стекла, сеток «иконка + заголовок + две строки», всего по центру.
+Free choices
 
-Как вернуть. Ты не можешь запустить сборку: другой исполнитель соберёт проект и вернёт тебе ошибки, если будут. Поэтому пиши аккуратно.
+- Grid, typography, colors, component styling, demo composition and bridge drawing.
+- Propose new velocity, acceleration, force, momentum and field colors if preferred.
 
-1. Первое сообщение: что ты взял из каждого референса (по строке на картинку); концепция в 5–10 строках (что и почему); палитра (таблица: величина — цвет — hex), шрифты; список файлов: изменённые, новые, удалённые.
-2. Затем каждый изменённый или новый файл целиком, в таком виде:
+Required design qualities
+
+- Alternate short, distinct passages of prose, live models, questions and tasks. Bring the topic together in a full-width encyclopedia spread with a central illustration or model and surrounding callouts. Alternate quiet and dense areas.
+- Vary size and density with context. Avoid a monotonous narrow column or uniformly tiny, dense content.
+- Avoid generic AI styling, rounded shadow cards, emoji, candy gradients, pill buttons, glass, icon/title/two-line grids and blanket centering.
+
+Delivery
+
+You cannot run the build. Another contributor will build and return errors. Take care.
+
+1. First reply with one line per image explaining what you adopted, a 5–10 line concept and rationale, a quantity/color/hex table, fonts and lists of changed, new and removed files.
+2. Send every changed or new file in full, as below.
 
 ### site/src/styles/book.css
 ````css
-<содержимое файла>
+<file contents>
 ````
 
-Путь — от корня репозитория. Четыре обратных апострофа — чтобы внутри можно было писать обычные блоки кода. Неизменённые файлы и package-lock.json не присылай.
-3. Если всё не помещается в одно сообщение — остановись на границе файла и напиши «Продолжение следует: осталось <список файлов>». Я отвечу «дальше».
-4. В последнем сообщении: «Все файлы отправлены», и ничего после.
-~~~
+Use repository-relative paths and four backticks so ordinary code fences fit inside. Omit unchanged files and package-lock.json.
+3. If needed, stop between files with “To be continued. Remaining files — <list>”. I will reply “continue”.
+4. End the final message with “All files sent” and nothing else.
+```

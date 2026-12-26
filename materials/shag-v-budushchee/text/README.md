@@ -1,37 +1,38 @@
-# Текст задач «Шаг в будущее»
+# Step into the Future transcripts
 
-Задачи олимпиады текстом: результат задач для ChatGPT ([03](../../../docs/tasks/03-chatgpt-indeks.md) и следующих). Исходник прежнего сборника — в [`../source/`](../source/README.md).
+Olympiad problem text from ChatGPT [task 03](../../../docs/tasks/03-chatgpt-indeks.md) onward. See [the earlier collection](../source/README.md) for source data.
 
-| Файл | Что внутри |
+| File | Contents |
 | --- | --- |
-| [index.md](index.md) | Все найденные задачи 2012/13–2025/26: 411 строк, 276 уникальных. Раздел, сюжет, ключевой приём, есть ли ответ, решение и критерии, ссылка на страницу PDF |
-| [2526.md](2526.md) | 2025/26, варианты 1–2: условия, официальные ответы и критерии дословно; повторы второго варианта — коротко, отличиями. Развёрнутых решений МГТУ нет |
-| [2324.md](2324.md) | 2023/24, варианты 1–2: условия, решения и критерии МГТУ дословно; повторы — коротко |
-| [../risunki/](../risunki/README.md) | Рисунки 2023/24–2025/26, вырезанные из официальных PDF: оригиналы для сверки описаний «Рисунок: …» и перерисовки в SVG |
-| [2425.md](2425.md) | 2024/25, варианты 1–2: условия, официальные решения и критерии из `IDPH11.zip` дословно; повтор 2425-v2-5 — коротко, отличиями |
+| [index.md](index.md) | All problems found for 2012/13–2025/26. 411 rows, 276 unique problems. Section, scenario, key technique, availability of answer, solution and criteria, PDF page link |
+| [2526.md](2526.md) | 2025/26 variants 1–2. Verbatim statements, official answers and criteria. Repeats in variant 2 list differences only. No detailed BMSTU solutions |
+| [2324.md](2324.md) | 2023/24 variants 1–2. Verbatim BMSTU statements, solutions and criteria. Repeats abbreviated |
+| [../risunki/](../risunki/README.md) | Original 2023/24–2025/26 PDF crops for checking descriptions and redrawing in SVG |
+| [2425.md](2425.md) | 2024/25 variants 1–2. Verbatim statements, official solutions and criteria from `IDPH11.zip`. Repeat 2425-v2-5 lists differences only |
 
-## Как читать
+## Reading the files
 
-- 2526.md, 2425.md и 2324.md — дословно, из PDF, приложенных к чату (из интернета ChatGPT дословно не переписывает). Остальные годы ChatGPT переписывает так же ([задача 04](../../../docs/tasks/04-chatgpt-tekst-let.md)). При замене файлов пометки «Проверка Claude» переносятся.
-- Баллы в критериях — итоговые баллы уровня, а не слагаемые.
-- Ошибки оригинала не исправлены, а отмечены в «Пометках». Пометки с подписью «Проверка Claude» — сверка числами при приёмке 2024–26. Для остальных лет её нет: физика проверяется, когда задача идёт в разворот ([план](../../../docs/plan.md#проверка-физики)).
-- Ответ МГТУ не гарантирует верности. В задачу учебника официальная задача попадает только после проверки физики (см. [план](../../../docs/shag-v-budushchee.md#метод), п. 9).
+- ChatGPT transcribed `2526.md`, `2425.md` and `2324.md` verbatim from attached PDFs. It does not transcribe directly from the web. Use the same method for other years ([task 04](../../../docs/tasks/04-chatgpt-tekst-let.md)). Carry Claude's review notes forward when replacing files.
+- Rubric scores are totals per level. Never add them together.
+- Preserve original errors and flag them in notes. Claude's signed checks record numerical verification on acceptance for 2024–26. For other years, check physics when a problem enters a spread per the [plan](../../../docs/plan.md#проверка-физики).
+- BMSTU answers can be wrong. Check the physics before including any official problem in the book ([method](../../../docs/shag-v-budushchee.md#метод), item 9).
 
-## Найденные ошибки официальных материалов
+<a id="найденные-ошибки-официальных-материалов"></a>
+## Errors found in official materials
 
-Правило владельца (2026-12-07): ошибку официальных материалов считаем подтверждённой, только если её независимо проверили хотя бы две разные модели, лучше три — Claude, Gemini и ChatGPT в самых сильных режимах. Независимо — значит вслепую: модель решает задачу по одному условию, не видя официального ответа и нашего вывода, и только потом сверяет. Слепые решения: Gemini — [задача 05](../../../docs/tasks/05-otvet.md) (2024–26); ChatGPT (2023–26) и Gemini (2023/24) — [задача 14](../../../docs/tasks/14-gemini-chatgpt-slepaya-proverka.md). Подробно разбираем, когда задача идёт в разворот.
+Owner rule of 2026-12-07. Confirm an error only after independent checks by at least two different models, preferably three (Claude, Gemini and ChatGPT in their strongest modes). Each model first solves from the statement alone, blind to both official answers and our conclusions, then compares. See Gemini's [task 05](../../../docs/tasks/05-otvet.md) for 2024–26 and [task 14](../../../docs/tasks/14-gemini-chatgpt-slepaya-proverka.md) for ChatGPT (2023–26) and Gemini (2023/24). Review in detail when the problem enters a spread.
 
-| Задача | Что не так | Claude | Gemini | ChatGPT | Итог |
+| Problem | Issue | Claude | Gemini | ChatGPT | Outcome |
 | --- | --- | --- | --- | --- | --- |
-| [2324-v1-1](2324.md#2324-v1-1-4-балла) | Требуется сверить индексы в сумме для амперметра со схемой и знаменатель в записи тока источника | — | — | — | редакторское замечание, без голосов |
-| 2425-v1-3, 2425-v2-3 | Цикл не замыкается, в формуле КПД нет отрицательных работ, $T_C$ с перепутанным отношением объёмов | согласен, расчёт | согласен вслепую; при $p_D=p_A$ $\eta/\eta_К\approx0{,}32$ | ждём | 2 из 3 |
-| 2425-v1-5, 2425-v2-5 | $x$ в таблице не решает уравнение сжатия ($0{,}097$ и $0{,}119$ м вместо $0{,}058$ и $0{,}064$) | согласен, расчёт | согласен вслепую; модель «равноускоренно» завышает $H$ вдвое, оценка по работе газа $\le4{,}3$ и $5{,}5$ м | ждём | 2 из 3 |
-| 2425-v2-4 | Ширина электрической области: под корнем $16qE$, должно быть $4qb$ | согласен, расчёт | согласен вслепую | ждём | 2 из 3 |
-| 2425-v1-1 | Трение приписано грузу $m_2$, хотя нить проходит через $m_1$ | согласен, сверено с рисунком оригинала | согласен вслепую, ускорение при этом верное | ждём | 2 из 3 |
-| 2425-v1-2, 2425-v2-2 | Ответ из округлённого $n$: $2{,}75$ и $4{,}7$ вместо $2{,}73$ и $4{,}82$ | согласен, расчёт: $2{,}733$ и $4{,}822$ | нашёл вслепую | ждём | 2 из 3 |
-| 2526-v1-1, 2526-v2-1 | Расстояние до центра масс дано в радиусах, а подписано в метрах | согласен, расчёт | согласен вслепую; углы $7{,}26^\circ$ и $5{,}20^\circ$ | ждём | 2 из 3 |
-| 2526-v1-5, 2526-v2-5 | Вместо фокуса параболоида $g/(2\omega^2)$ взят $g/\omega^2$: верно $3{,}5$ и $4{,}2$ рад/с, а не $5{,}0$ и $6{,}0$ | согласен, расчёт | согласен вслепую | ждём | 2 из 3 |
-| 2526-v2-2 | Ключ ($10{,}083$ А, $R_3=25$ Ом) посчитан для обратной полярности $E_1$; рисунок оригинала совпадает с первым вариантом, все источники плюсом вверх, при нём амперметр $0{,}661$ А | согласен, расчёт и сверка рисунков пиксель в пиксель | нашёл вслепую | ждём | 2 из 3 |
-| 2526-v1-3, 2526-v2-3 | Спорно. Официальная модель отверстия, по Gemini, неверна: $2{,}65$ и $3{,}8$ см/с вместо $2{,}6$ и $3{,}7$ | при приёмке подтвердил официальные числа | нашёл вслепую | ждём | спор, нужен третий голос |
+| [2324-v1-1](2324.md#2324-v1-1-4-балла) | Check the ammeter sum indices against the circuit and the denominator in the source current expression | — | — | — | Editorial note, no votes |
+| 2425-v1-3, 2425-v2-3 | Cycle does not close. Efficiency omits negative work. $T_C$ uses an inverted volume ratio | Agrees by calculation | Agrees blind. At $p_D=p_A$, $\eta/\eta_К\approx0{,}32$ | Pending | 2 of 3 |
+| 2425-v1-5, 2425-v2-5 | Tabulated $x$ fails the compression equation ($0{,}097$ and $0{,}119$ m instead of $0{,}058$ and $0{,}064$) | Agrees by calculation | Agrees blind. Constant acceleration doubles $H$. Gas work gives $\le4{,}3$ and $5{,}5$ m | Pending | 2 of 3 |
+| 2425-v2-4 | Width of the electric field region requires replacing $16qE$ under the radical with $4qb$ | Agrees by calculation | Agrees blind | Pending | 2 of 3 |
+| 2425-v1-1 | Friction assigned to $m_2$ although the string passes through $m_1$ | Agrees after checking original diagram | Agrees blind. Acceleration still correct | Pending | 2 of 3 |
+| 2425-v1-2, 2425-v2-2 | Rounding $n$ gives $2{,}75$ and $4{,}7$ instead of $2{,}73$ and $4{,}82$ | Agrees, calculated $2{,}733$ and $4{,}822$ | Found blind | Pending | 2 of 3 |
+| 2526-v1-1, 2526-v2-1 | Distance to center of mass given in radii but labeled in meters | Agrees by calculation | Agrees blind. Angles $7{,}26^\circ$ and $5{,}20^\circ$ | Pending | 2 of 3 |
+| 2526-v1-5, 2526-v2-5 | Paraboloid focal length $g/(2\omega^2)$ replaced with $g/\omega^2$. Correct values $3{,}5$ and $4{,}2$ rad/s instead of $5{,}0$ and $6{,}0$ | Agrees by calculation | Agrees blind | Pending | 2 of 3 |
+| 2526-v2-2 | Key ($10{,}083$ A, $R_3=25$ Ω) assumes reversed $E_1$ polarity. The original figure matches variant 1 with all positive terminals up, giving $0{,}661$ A | Agrees by calculation and pixel comparison | Found blind | Pending | 2 of 3 |
+| 2526-v1-3, 2526-v2-3 | Disputed. Gemini challenges the official opening model, obtaining $2{,}65$ and $3{,}8$ cm/s instead of $2{,}6$ and $3{,}7$ | Confirmed official numbers on acceptance | Found blind | Pending | Disputed, third vote required |
 
-Совпали с официальными у Gemini: 2526-v1-2, 2526-v1-4, 2526-v2-4, 2425-v1-4, 2425-v2-1. 2023/24 вслепую пока никто не решал: замечания Claude к нему (опечатки в подстановках, не задан $R$ в 2324-v1-4, вертикальная линия на схеме решения 2324-v2-2) — в пометках [`2324.md`](2324.md).
+Gemini matched official results for 2526-v1-2, 2526-v1-4, 2526-v2-4, 2425-v1-4 and 2425-v2-1. No blind solutions yet for 2023/24. See [`2324.md`](2324.md) for Claude's notes on substitution typos, missing $R$ in 2324-v1-4 and the vertical line in the 2324-v2-2 solution circuit.
