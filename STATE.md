@@ -1,31 +1,31 @@
-# Состояние проекта
+# Project status
 
-Актуально на: 2026-12-14, база `fdd6eaf` в `main`. 23 задачи 2023/24–2025/26 сверены с официальными PDF: тексты, числа и рисунки верны; ответы, собранные из решения, помечены `otvet_iz_resheniya`.
+As of 2026-12-26, based on `9ffb250` on `main`. All 23 problems from 2023/24–2025/26 were checked against official PDFs. Text, numbers and figures match. Answers extracted from solutions carry `otvet_iz_resheniya`.
 
-## Направления
+## Workstreams
 
-| Направление | Статус | Следующий шаг | Подробности |
+| Workstream | Status | Next step | Details |
 | --- | --- | --- | --- |
-| «Шаг в будущее», 11 класс, «Инженерное дело» | в работе | Приоритет — физика письменного финала. [Входная диагностика](docs/nodes/start.md#отдельная-письменная-диагностика-на-40-минут). | [Сроки и подготовка](docs/review/ROADMAP.md), [план учебника](docs/shag-v-budushchee.md) |
-| Задачник: банк задач и карта идей | ждёт внешнего | Перенос 253 задач 2012/13–2022/23 владелец запустил в отдельном чате; дальше проверка ChatGPT и импорт Claude. Параллельно можно начинать этап 2: словарь идей и раскладку по всем 276. Карту Claude делает после этапа 2. | [Задача 15](docs/tasks/15-chatgpt-zadachnik.md), [перенос](docs/tasks/15/README.md) |
-| Независимая проверка физических решений | ждёт внешнего | Отдельно подготовлены входы по 14 и по главе. Нужны первые сдачи в чистых сеансах разных моделей. Не передавать STATE, репозиторий или ключи. | [Координатору](docs/tasks/blind/README.md), [порядок](docs/review/BACKLOG.md#где-проходит-граница-независимости) |
+| *Step into the Future*, grade 11, Engineering | in progress | Prioritize written final physics. Run the [entry diagnostic](docs/nodes/start.md#отдельная-письменная-диагностика-на-40-минут). | [Schedule and preparation](docs/review/ROADMAP.md), [book plan](docs/shag-v-budushchee.md) |
+| Problem bank and idea map | awaiting external input | The owner started transferring 253 problems from 2012/13–2022/23 in a separate chat. ChatGPT checks next, then Claude imports. Stage 2 can run concurrently. Define the idea glossary and classify all 276 problems. Claude builds the map after stage 2. | [Task 15](docs/tasks/15-chatgpt-zadachnik.md), [transfer](docs/tasks/15/README.md) |
+| Independent physics review | awaiting external input | Separate inputs ready for task 14 and the chapter. Obtain first submissions from different models in clean sessions. Withhold STATE, repository and keys. | [Coordinator](docs/tasks/blind/README.md), [protocol](docs/review/BACKLOG.md#где-проходит-граница-независимости) |
 
-## Висящие задачи
+## Outstanding tasks
 
-1. На сайте одна тема, [«Потенциалы узлов»](https://ddphys.github.io/textbook/razvoroty/potencialy-uzlov/), в прежнем формате главы. Её переделку в формат задачника (идеи, разбор, лесенка, задачи МГТУ) делать после этапа 2 задачи 15, на утверждённом словаре.
-2. Задание 14 не выполнено. В [реестре](materials/shag-v-budushchee/text/README.md#найденные-ошибки-официальных-материалов) спор по обоим вариантам 2526 № 3.
-3. Перенос текстов прежних сезонов ([задача 04](docs/tasks/04-chatgpt-tekst-let.md)) теперь идёт в переносе задачи 15.
+1. The site has one topic, [Node Potentials](https://ddphys.github.io/textbook/razvoroty/potencialy-uzlov/), in the old chapter format. After task 15 stage 2, use the approved glossary to convert it to ideas, walkthrough, ladder and BMSTU problems.
+2. Task 14 remains open. Both variants of 2526 problem 3 are disputed in the [register](materials/shag-v-budushchee/text/README.md#найденные-ошибки-официальных-материалов).
+3. Earlier seasons ([task 04](docs/tasks/04-chatgpt-tekst-let.md)) now fall under task 15 transfer.
 
-## Незавершённое в Git
+## Unfinished Git work
 
-- `claude/slovar-idej` вне истории main, но содержимое `06-otvet.md` уже совпадает. Повторное слияние не требуется.
+- `claude/slovar-idej` is outside main history, but `06-otvet.md` already matches. No repeat merge needed.
 
-## Ждёт решения владельца
+## Awaiting owner decision
 
-- Утвердить словарь идей v2 после этапа 2 задачи 15.
-- [Оставшиеся решения D2–D9](docs/review/BACKLOG.md#решения-владельца), включая палитру векторов, рецензирование до публикации, отдельную проверку и судьбу старых веток.
+- Approve idea glossary v2 after task 15 stage 2.
+- [Remaining decisions D2–D9](docs/review/BACKLOG.md#решения-владельца), including vector palette, prepublication review, separate verification and old branches.
 
-## Следующий шаг
+## Next step
 
-1. Принять перенос по [порядку импорта](docs/tasks/15/README.md).
-2. Провести [диагностику](docs/nodes/start.md#отдельная-письменная-диагностика-на-40-минут) на ученике.
+1. Accept the transfer per the [import procedure](docs/tasks/15/README.md).
+2. Run the [diagnostic](docs/nodes/start.md#отдельная-письменная-диагностика-на-40-минут) with a student.

@@ -1,9 +1,9 @@
-"""Заготовки банка задач и задания для Gemini.
+"""Generate problem bank stubs and Gemini briefs.
 
-Запуск из корня репозитория: python3 materials/shag-v-budushchee/zadachnik/zagotovki.py
-- site/src/content/zadachi/<id>.md — по файлу на уникальную задачу индекса. Готовые файлы не трогает.
-  Задачи 2023/24–2025/26 заполняет из принятых дословных текстов materials/.../text/.
-- docs/tasks/15/gemini-NN.md — задания для чатов Gemini из shablon-gemini.md.
+Run from the repository root: python3 materials/shag-v-budushchee/zadachnik/zagotovki.py
+- site/src/content/zadachi/<id>.md — one per unique index entry. Keep existing files.
+  Fill 2023/24–2025/26 from approved verbatim transcripts in materials/.../text/.
+- docs/tasks/15/gemini-NN.md — Gemini briefs from shablon-gemini.md.
 """
 import json
 import re
@@ -19,9 +19,9 @@ HERE = Path(__file__).resolve().parent
 
 RAZDEL = {'механика': 'mehanika', 'МКТ и термодинамика': 'termodinamika', 'электродинамика': 'elektrodinamika',
           'оптика': 'optika', 'квантовая физика': 'kvantovaya', 'другое': 'drugoe'}
-GOTOVO = ('2324', '2425', '2526')  # сезоны, уже перенесённые дословно
+GOTOVO = ('2324', '2425', '2526')  # Seasons already transcribed verbatim
 
-# Чаты Gemini: задачи сгруппированы по исходным PDF, чтобы каждому чату хватало одного-двух файлов.
+# Group Gemini assignments by source PDF so each chat needs only one or two files.
 CHATY = [
     ('1415', 0, 30), ('1415', 30, None), ('1516', 0, 33), ('1516', 33, None), ('1617', 0, None),
     ('1819zh', 0, None), ('1819tit+1718', 0, None), ('1920+2021', 0, None), ('1213+2122+2223', 0, None),
@@ -50,7 +50,7 @@ def index_rows():
 
 
 def season_texts():
-    """Разделы задач из принятых файлов сезонов: условие, ответ, решение, критерии, пометки."""
+    """Read statements, answers, solutions, criteria and notes from approved seasons."""
     tasks = {}
     for season in GOTOVO:
         text = (TEXT / f'{season}.md').read_text()
@@ -63,7 +63,7 @@ def season_texts():
 
 
 def doslovno(section):
-    """Убрать наши описания рисунков: это не текст олимпиады."""
+    """Exclude our diagram descriptions from the verbatim olympiad text."""
     paras = [p.strip() for p in re.split(r'\n\s*\n', section or '') if p.strip()]
     return '\n\n'.join(p for p in paras if not p.startswith('Рисунок'))
 
@@ -72,15 +72,15 @@ def kriterii(section):
     out = []
     for line in (section or '').splitlines():
         cells = [x.strip() for x in line.strip().strip('|').split('|')] if line.startswith('|') else []
-        # Таблицы бывают «описание | балл» и «№ | описание | балл».
+        # Tables use description | score with an optional leading number.
         if len(cells) >= 2 and re.fullmatch(r'\d+', cells[-1]):
             out.append({'opisanie': cells[-2], 'bally': int(cells[-1])})
     return out
 
 
-# У второго варианта тот же рисунок, что у первого (сверено с PDF).
+# Variant 2 reuses the first diagram (verified against the PDF).
 TOT_ZHE_RISUNOK = {'2526-v2-2': '2526-v1-2', '2324-v2-5': '2324-v1-5', '2425-v2-4': '2425-v1-4'}
-# Отдельного «Ответа» в источнике нет: ответ собран из конечных выражений решения.
+# No standalone answer. Use final expressions from the solution.
 OTVET_IZ_RESHENIYA = {'2324-v1-3', '2324-v1-4', '2324-v1-5', '2324-v2-5'}
 
 
@@ -154,7 +154,7 @@ def main():
         if not path.exists():
             path.write_text(zagotovka(r, dubli[r['id']], texts))
             made += 1
-    print(f'уникальных {len(unique)}, новых заготовок {made}, с текстом {sum(r["id"] in texts for r in unique)}')
+    print(f'Unique problems: {len(unique)}, new stubs: {made}, with text: {sum(r["id"] in texts for r in unique)}')
 
     by_key = defaultdict(list)
     for r in unique:
@@ -168,19 +168,19 @@ def main():
         total += len(chunk)
         files = []
         for r in chunk:
-            f = r['ssylka'] + (f' → файл `{r["fajl"]}` внутри архива' if r['fajl'] else '')
+            f = r['ssylka'] + (f' → file `{r["fajl"]}` in archive' if r['fajl'] else '')
             if f not in files:
                 files.append(f)
-        table = ['| id | Сезон | Вариант | № | Баллы | Стр. | О чём (для поиска, не для текста) |', '| --- | --- | --- | --- | --- | --- | --- |']
+        table = ['| id | Season | Variant | No. | Points | Page | Topic (lookup only) |', '| --- | --- | --- | --- | --- | --- | --- |']
         for r in chunk:
-            table.append(f'| {r["id"]} | {r["sezon"]} | {r["variant"]} | {r["nomer"]} | {r["bally"] or "не указано"} | {r["stranica"] or "?"} | {r["syuzhet"]} |')
+            table.append(f'| {r["id"]} | {r["sezon"]} | {r["variant"]} | {r["nomer"]} | {r["bally"] or "unspecified"} | {r["stranica"] or "?"} | {r["syuzhet"]} |')
         text = (template.replace('{{N}}', f'{n:02d}').replace('{{COUNT}}', str(len(chunk)))
                 .replace('{{FILES}}', '\n'.join(f'{i}. {f}' for i, f in enumerate(files, 1)))
                 .replace('{{TABLE}}', '\n'.join(table)))
         (TASKS / f'gemini-{n:02d}.md').write_text(text)
     rest = sum(len(v) for v in by_key.values())
     assert total == rest, (total, rest)
-    print(f'чатов Gemini {len(CHATY)}, задач в них {total}')
+    print(f'Gemini chats: {len(CHATY)}, problems assigned: {total}')
 
 
 if __name__ == '__main__':

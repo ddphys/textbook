@@ -1,99 +1,97 @@
-# Задача 15: банк задач и карта идей
+# Task 15 — Problem bank and idea map
 
-**Зачем:** 2026-12-13 владелец решил, что вместо учебника будет задачник к олимпиаде МГТУ «Шаг в будущее». Главный экран — карта задач. На ней видно, где сосредоточены задачи по разделам и идеям. Объяснять идеи владелец будет сам, на занятиях и через внешние материалы. Поэтому на сайте у идеи нет теории: только название, умение, проверочный вопрос и ссылки на объяснения.
+On 2026-12-13 the owner chose a problem book for BMSTU's *Step into the Future* olympiad. The home screen maps concentrations of problems by section and idea. The owner teaches ideas in class and through external materials. Each idea on the site has just a name, skill, check question and links to explanations.
 
-Цепочка: **раздел → очаг → идея → задача**.
-- **Очаг** — группа близких идей внутри раздела, например «Цепи постоянного тока».
-- **Идея** — приём, который можно отработать отдельной задачей в одно-два действия, например «Потенциалы узлов».
-- **Задача** хранит дословное условие, официальный ответ, решение, критерии, рисунки и цепочку из 2–6 шагов решения. У каждого шага есть идея и роль: ключевая или базовая.
+**Section → cluster → idea → problem**
 
-Охват — **все 276 уникальных задач индекса за 2012/13–2025/26**. Словарь идей строится по всему банку сразу. Если строить его по нескольким сезонам, потеряются идеи старых лет, и очаги покажут неверную частоту.
+- A **cluster** groups related ideas within one section, e.g. DC circuits.
+- An **idea** is a technique students can practice in one or two actions, e.g. node potentials.
+- A **problem** stores the verbatim statement, official answer, solution, criteria, diagrams and 2–6 solution steps. Each step has an idea and a role, key or basic.
 
-## Этапы
+Build the glossary across **all 276 unique problems from 2012/13–2025/26**. Sampling only a few seasons would omit older ideas and distort cluster frequencies.
 
-| Этап | Что | Кто | Где |
+## Stages
+
+| Stage | Deliverable | Responsibility | Instructions |
 | --- | --- | --- | --- |
-| 1. Перенос | Условия, ответы, решения, критерии дословно, рисунки в SVG | 9 чатов Gemini → проверка ChatGPT → импорт и проверка Claude | [15/README.md](15/README.md) |
-| 2. Словарь и раскладка | Словарь идей v2, очаги, шаги решения и идеи для всех 276 задач | ChatGPT, затем выборочная проверка Claude, утверждение владельцем | этот файл, ниже |
-| 3. Карта | Страница карты на сайте по данным этапа 2 | Claude | — |
-| 4. Лесенки и похожие задачи | Учебные ступени и похожие задачи, начиная с очага «Цепи постоянного тока» | по отдельному согласованию | этот файл, ниже |
+| 1. Transfer | Verbatim statements, answers, solutions and criteria plus SVG diagrams | Nine Gemini chats → ChatGPT review → Claude import and review | [15/README.md](15/README.md) |
+| 2. Glossary and classification | Idea glossary v2, clusters, solution steps and ideas for all 276 problems | ChatGPT, Claude spot checks, owner approval | Below |
+| 3. Map | Site map page based on stage 2 | Claude | — |
+| 4. Ladders and similar problems | Practice steps and similar problems starting with DC circuits | Separate agreement required | Below |
 
-Этапы 1 и 2 не зависят друг от друга. Раскладку можно начинать по задачам, которые уже перенесены, и дополнять по мере переноса. Утверждённым словарь считается только после того, как размечены все 276 задач.
+Stages 1 and 2 are independent. Start classifying available transcripts and add others as they arrive. Approval requires all 276 problems to be tagged.
 
-## Что уже есть
+## Existing resources
 
-| Что | Где |
+| Resource | Location |
 | --- | --- |
-| Заготовки всех 276 задач. 23 задачи 2023/24–2025/26 уже с дословным текстом | `site/src/content/zadachi/` |
-| Формат данных; сборка падает при битой ссылке, отсутствующем рисунке или нарушении формата | `site/src/content.config.ts`, `site/src/lib/zadachnik.ts` |
-| Образец раскладки на идеи | `site/src/content/zadachi/2526-v1-2.md`, идеи `E-NODE`, `E-OHM`, очаг в `site/src/content/ochagi.json` |
-| Индекс 411 записей, дубли отмечены | [`index.md`](../../materials/shag-v-budushchee/text/index.md) |
-| Черновой словарь из 28 идей по всем 276 задачам | [`06-otvet.md`](06-otvet.md) |
-| Генератор заготовок, импорт переноса, стиль SVG | [`materials/shag-v-budushchee/zadachnik/`](../../materials/shag-v-budushchee/zadachnik/), [`risunki/risovat.py`](../../materials/shag-v-budushchee/risunki/risovat.py) |
+| 276 stubs, including 23 verbatim problems from 2023/24–2025/26 | `site/src/content/zadachi/` |
+| Data format with build failures for broken references, missing diagrams or invalid format | `site/src/content.config.ts`, `site/src/lib/zadachnik.ts` |
+| Example classification | `site/src/content/zadachi/2526-v1-2.md`, ideas `E-NODE`, `E-OHM`, cluster in `site/src/content/ochagi.json` |
+| 411 index entries with duplicates marked | [`index.md`](../../materials/shag-v-budushchee/text/index.md) |
+| Draft glossary of 28 ideas across 276 problems | [`06-otvet.md`](06-otvet.md) |
+| Stub generator, import and SVG style | [`materials/shag-v-budushchee/zadachnik/`](../../materials/shag-v-budushchee/zadachnik/), [`risunki/risovat.py`](../../materials/shag-v-budushchee/risunki/risovat.py) |
 
-## Этап 2: словарь идей и раскладка
+## Stage 2 — Idea glossary and classification
 
-**Кому:** ChatGPT в самом сильном режиме с рассуждением и кодом, через GitHub ([порядок](README.md)). Прочитай [AGENTS.md](../../AGENTS.md) и [разобранные случаи](../lessons.md).
+ChatGPT uses its strongest reasoning and code mode via [GitHub](README.md). Read [AGENTS.md](../../AGENTS.md) and [past cases](../lessons.md).
 
-### Как раскладывать задачу
+### Classify each problem
 
-1. **Сначала реши задачу сам**, полностью, в черновике. Числа проверь кодом (Python, `fractions`). Решение в репозиторий не клади.
-2. **Выпиши цепочку 2–6 шагов** (`razbor`). Каждый шаг — одна фраза о том, что делается именно в этой задаче, с промежуточным результатом, если он есть. Пиши школьными словами, без терминов, которых нет в условии.
-3. **Назначь каждому шагу идею и роль.**
-   - `klyuchevaya` — без этой идеи ученик, уверенно решающий вторую часть ЕГЭ, застрянет или потеряет баллы по критериям. На задачу не больше двух ключевых. У задачи уровня ЕГЭ ключевых может не быть.
-   - `bazovaya` — обычный школьный шаг: второй закон Ньютона, закон Ома для участка, уравнение состояния.
+1. Solve it fully yourself in a private draft. Check numbers in Python with `fractions`. Keep this solution out of the repository.
+2. Write 2–6 steps (`razbor`). Give one sentence per action specific to this problem, with any intermediate result. Use school vocabulary and avoid technical terms absent from the statement.
+3. Give each step an idea and role.
+   - `klyuchevaya` — without this idea a confident solver of Unified State Exam part 2 would stall or lose rubric points. At most two key ideas per problem. Exam-level problems may have none.
+   - `bazovaya` — ordinary school step, e.g. Newton's second law, Ohm's law for a circuit segment or an equation of state.
 
-### Когда заводить новую идею
+### When to add an idea
 
-Отдельная идея нужна, только если выполнены все три условия:
-- она встречается хотя бы в двух разных задачах банка, не считая дублей;
-- её можно отработать отдельной учебной задачей в одно-два действия;
-- ученик может знать соседние идеи и всё равно не справиться без неё.
+Require all three conditions.
 
-Иначе присоедини шаг к ближайшей идее. «Закон сохранения энергии» или «второй закон Ньютона» вообще — базовые идеи, а не очаги. Иначе каждая задача попадёт в один и тот же узел, и карта ничего не покажет.
+- At least two distinct bank problems use it, excluding duplicates.
+- A separate practice problem can exercise it in one or two actions.
+- Students who know neighboring ideas can still fail without it.
 
-**Размер словаря:** 25–45 идей, в каждом разделе 2–6 очагов, в очаге до 8 идей. Бери коды из словаря 06 и не меняй их без нужды. Изменения покажи таблицей «было → стало → почему».
+Otherwise use the closest idea. Treat general energy conservation and Newton's second law as basic ideas. Making either a cluster would funnel all problems into one node and obscure the map.
 
-**У каждой идеи** (`site/src/content/idei/<КОД>.md`):
-- `nazvanie` — до пяти слов, понятных ученику;
-- `umenie` — одна фраза о том, что ученик умеет;
-- `proverochnyj_vopros` — вопрос в одну строку с однозначным ответом;
-- `primer` — самая ясная задача на эту идею;
-- `obyasnenie` оставь пустым, его заполнит владелец.
+Use 25–45 ideas, 2–6 clusters per section and at most 8 ideas per cluster. Retain glossary 06 codes unless a change is necessary. Tabulate old code, new code and reason.
 
-### Проверка согласованности
+Each `site/src/content/idei/<CODE>.md` needs
 
-Когда размечены все задачи, открой новый чат без истории. Дай ему словарь и 30 случайных задач из разных лет, без своей разметки, и попроси назначить ключевые идеи. Посчитай, в скольких задачах ключевые идеи совпали. Каждое расхождение разбери и уточни определения. Если совпало меньше 80 %, словарь не готов.
+- `nazvanie` — at most five student-friendly words
+- `umenie` — one sentence describing the skill
+- `proverochnyj_vopros` — one line with an unambiguous answer
+- `primer` — clearest problem illustrating the idea
+- `obyasnenie` — leave empty for the owner.
 
-### Что ещё заполнить
+### Consistency
 
-- **`proverka`** — числа для ввода ответа, из официального ответа. Подтверди расчётом. Если расчёт расходится с официальным ответом, ничего не исправляй: опиши расхождение в `podozrenie`. Подтверждают его отдельно, вслепую, по [правилу из AGENTS.md](../../AGENTS.md#договорённости).
-- **`oshibki`** — частые неверные ответы, только полученные расчётом из конкретной ошибки, с причиной в `prichina`.
-- Условия, ответы и рисунки, перенесённые на этапе 1, не меняй. Если нашёл ошибку переноса, опиши её в отчёте.
+After tagging all problems, start a fresh chat without history. Provide the glossary and 30 random problems across years without your tags. Ask for key ideas. Count problems with matching key ideas. Investigate each disagreement and refine definitions. Below 80% agreement the glossary is not ready.
 
-### Сдача
+### Other fields
 
-- Ветки `chatgpt/15-razbor-<раздел>`, по разделу или до 60 задач в PR. Перед слиянием в `site/` выполни `npm ci`, `npm test`, `npm run build`. Сборка сама проверяет ссылки и формат. PR сливаешь сам.
-- **Отчёт в PR:**
-  1. таблица «задача → ключевые идеи»;
-  2. новые, объединённые и переименованные идеи с причиной;
-  3. результат проверки согласованности (в последнем PR);
-  4. расхождения с официальными ответами;
-  5. что не сделано и почему.
-- Владелец пишет Claude «ChatGPT сдал 15, раздел …». Claude проверяет выборку и отдаёт словарь владельцу на утверждение.
+- `proverka` — take numeric inputs from the official answer. Verify by calculation. If they disagree, leave them intact and describe the discrepancy in `podozrenie`. Confirm separately under the [blind review rule](../../AGENTS.md#договорённости).
+- `oshibki` — only common wrong answers calculated from specific mistakes. Explain each in `prichina`.
+- Leave stage 1 statements, answers and diagrams unchanged. Report transcription errors.
 
-## Этап 4: лесенки и похожие задачи
+### Delivery
 
-Начинать только после отдельного согласования.
+- Use `chatgpt/15-razbor-<section>` branches. Submit by section or up to 60 problems per PR. Before merging, run `npm ci`, `npm test` and `npm run build` in `site/`. The build checks links and format. Merge your own PR.
+- Report a problem-to-key-ideas table, added/merged/renamed ideas with reasons, consistency results (final PR), discrepancies with official answers and unfinished work with reasons.
+- The owner tells Claude “ChatGPT submitted 15, section …”. Claude spot-checks and submits the glossary to the owner for approval.
 
-- **`uchebnaya`** — лесенка из 3–6 ступеней к конкретной задаче МГТУ (`vedyot_k`). Каждая ступень проверяет одно умение и имеет числовой ответ. Последняя ступень — почти исходная задача с более простыми числами. У каждой ступени одна-две `oshibki`. Все числа проверь кодом.
-- **`pohozhaya`** — задача из открытого официального архива олимпиады (olimpiada.ru, rsr-olymp.ru, сайты олимпиад) с точной ссылкой и страницей, условие дословно. В `chto_izmeneno` напиши, чем она отличается от задачи МГТУ. Тексты задач из книг не копируй, книгу можно упомянуть в `pometki`. Наша переделка задачи МГТУ тоже `pohozhaya`, `otkuda: переделка задачи МГТУ`.
-- **`dop`** — задачи сложнее олимпиадных или на соседнюю идею.
+## Stage 4 — Ladders and similar problems
 
-## Чего не делать
+Start only after separate agreement.
 
-- Не писать теорию и объяснения идей.
-- Не делать страницу карты и не менять вид сайта, компоненты и `site/src/content/razvoroty/`.
-- Не исправлять официальные условия и ответы.
-- Не придумывать ссылки, числа и источники.
-- Не ставить в задачу идею, на которую в решении нет шага.
+- `uchebnaya` — 3–6 rungs leading to a specific BMSTU problem (`vedyot_k`). Each checks one skill, takes a numerical answer and includes one or two `oshibki`. The final rung closely matches the original with simpler numbers. Verify all numbers in code.
+- `pohozhaya` — copy the statement verbatim from a public official olympiad archive (olimpiada.ru, rsr-olymp.ru or organizers' sites). Give exact link and page. Record differences from the BMSTU problem in `chto_izmeneno`. Never copy problems from books. You may cite books in `pometki`. Our own BMSTU adaptations also use `pohozhaya` with `otkuda: переделка задачи МГТУ`.
+- `dop` — harder than olympiad level or covering a neighboring idea.
+
+## Restrictions
+
+- Write no theory or idea explanations.
+- Leave the map page, site appearance, components and `site/src/content/razvoroty/` alone.
+- Never correct official statements or answers.
+- Never invent links, numbers or sources.
+- Assign an idea only when a solution step uses it.

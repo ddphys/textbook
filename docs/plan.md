@@ -1,74 +1,77 @@
-# Общий план работ
+# Work plan
 
-> **2026-12-13.** «Шаг в будущее» перестраивается в задачник с картой задач. Ближайший план — этапы [задачи 15](tasks/15-chatgpt-zadachnik.md): словарь идей и пилот, раскладка всех задач, тексты и рисунки, лесенки. Глава «Условие отрыва» удалена с сайта.
+> **2026-12-13.** *Step into the Future* is becoming a problem book with a map. Follow [task 15](tasks/15-chatgpt-zadachnik.md) for the glossary and pilot, full classification, texts and diagrams, then practice ladders. The site no longer includes the Loss of Contact chapter.
 
-Работа над первым учебником — [«Шаг в будущее»](shag-v-budushchee.md). Вид и принципы — в [vision.md](vision.md). До финала около 3 месяцев (на 2026-12-05). Владелец готов тратить на проект столько времени, сколько нужно.
+The first book is [Step into the Future](shag-v-budushchee.md). See [vision.md](vision.md) for design and principles. About three months remained before the final on 2026-12-05. The owner will invest as much time as needed.
 
-## До начала реализации
+## Before implementation
 
-Требование владельца от 12 декабря 2026 года. Перед каждой новой главой, приёмом или изменением структуры курса сначала провести исследование, записать структуру и составить план. Масштаб записи соразмерен работе. Для первой пробы есть [пример исследования и плана](nodes/map-plan.md).
+Owner requirement of 2026-12-12. Before each new chapter, technique or course structure change, research it, document the structure and plan the work. Match detail to scope. See the [first trial](nodes/map-plan.md).
 
-1. Назвать затруднение ученика и действие, по которому станет видно, что он справился.
-2. Проверить, что уже сделано, изучить источники и близкие решения. Из [разобранных ошибок](lessons.md) выбрать относящиеся к работе и включить проверку в план. Для физики начать с русскоязычных учебников. Записать, что берём, где предел применимости и что остаётся гипотезой.
-3. Наметить смысловые связи, точки входа, возможные маршруты и возврат. Подготовить условие и ход решения до выбора визуального эффекта.
-4. Ограничить первую пробу. Записать порядок реализации, проверки и условие, при котором остановимся или изменим подход. Новые идеи до выбора приоритета остаются в записях.
+1. Identify the student's difficulty and the action that would demonstrate success.
+2. Check existing work, sources and related approaches. Include checks for relevant [past errors](lessons.md). Start physics research with Russian-language textbooks. Record what to adopt, limits and remaining hypotheses.
+3. Map conceptual links, entry points, possible routes and return paths. Prepare the statement and solution before choosing visual effects.
+4. Bound the first trial. Record implementation order, checks and conditions to stop or change course. Keep new ideas in notes until prioritized.
 
-## Кто что делает
+## Responsibilities
 
-| Кто | Роль |
+| Who | Role |
 | --- | --- |
-| Владелец | Ставит цель. Утверждает словарь идей, оформление и развороты. Пересылает задачи другим ИИ и возвращает их ответы |
-| Claude Code | **Только оркестратор.** Ставит задачи, проверяет ответы по исходникам, ведёт репозиторий и документы. Страницы и код сам не пишет, если владелец прямо не поручил. Исключение: окончательно правит язык текстов для ученика ([памятка](stil-teksta.md), решение владельца 2026-12-05) |
-| ChatGPT | Основной исполнитель. Astra — поиск, суждение, «слепые» решения для проверки физики. Sol — механическая работа. Работает с GitHub: читает репозиторий и может сдать работу веткой с PR |
-| Gemini («Неон») | Второй исполнитель: картинки, черновики текстов и задач |
+| Owner | Sets goals, approves the glossary, design and spreads, forwards AI tasks and returns replies |
+| Claude Code | **Coordinator only.** Assigns tasks, checks replies against sources and maintains the repository and docs. Writes pages or code only on express owner instruction. Exception — final edits to student language per [guide](stil-teksta.md), owner decision 2026-12-05 |
+| ChatGPT | Main contributor. Astra handles search, judgment and blind physics checks. Sol handles mechanical work. Reads GitHub and can submit a branch and PR |
+| Gemini (Neon) | Second contributor for illustrations, draft text and problems |
 
-### Как идёт делегированная задача
+### Delegated work
 
-1. Claude пишет задание в [`docs/tasks/`](tasks/README.md) и сливает его в `main`.
-2. ChatGPT получает от владельца ссылку на задание, читает его и файлы из репозитория и сдаёт работу PR. Gemini читает репозиторий по ссылкам, но не меняет его: владелец вставляет задание со всеми ссылками, Gemini выдаёт файл, владелец пересылает его Claude.
-3. ChatGPT сливает свой PR сам; Claude сверяет работу после слияния и исправляет или просит исправить. Свои PR Claude тоже сливает сам.
+1. Claude writes the brief in [`docs/tasks/`](tasks/README.md) and merges it into `main`.
+2. The owner sends ChatGPT a link. ChatGPT reads the brief and repository and submits a PR. Gemini has read-only access via links. The owner pastes the full brief with links and forwards Gemini's file to Claude.
+3. ChatGPT merges its own PR. Claude checks after merge and fixes issues or requests corrections. Claude also merges its own PRs.
 
-Задания крупные: пакет из 5–10 задач, а не по одной. Ответ — в жёстком шаблоне, чтобы его можно было принять без ручной правки.
+Assign batches of 5–10 problems. Require a strict response template to avoid manual reformatting.
 
-### Проверка физики
+<a id="проверка-физики"></a>
+### Physics checks
 
-**Когда (решение владельца, 2026-12-05).** На шагах 2–3 (тексты, словарь идей) задачи детально не проверяем: мелкие ошибки в текстах и решениях на план не влияют. При приёмке текстов Claude смотрит только полноту: id, баллы, разделы, повторы и то, что текст не пересказ. Числа не пересчитывает, пометок «Проверка Claude» не пишет. Физику каждой задачи проверяем, когда она идёт в разворот (шаги 4 и 6). Пересмотреть, если владелец решит иначе.
+**Timing (owner decision, 2026-12-05).** Defer detailed checks during steps 2–3 (texts and glossary). Minor text and solution errors do not affect planning. Claude checks completeness only — IDs, scores, sections, duplicates and verbatim transcription. Do not recalculate or add Claude verification notes. Check each problem's physics when it enters a spread (steps 4 and 6). Revisit if the owner decides otherwise.
 
-- Официальные задачи сверяются с ответом МГТУ.
-- Авторские задачи: два «слепых» решения разными моделями без эталона, плюс sympy и численная модель.
-- Шаблоны со случайными числами: скрипт отбрасывает комбинации, где нарушено условие задачи.
-- Владелец смотрит расхождения и выборку.
+- Compare official problems with BMSTU answers.
+- For original problems, obtain two blind solutions from different models without the key, plus SymPy and a numerical model.
+- For randomized templates, reject combinations that violate problem conditions in code.
+- The owner reviews discrepancies and a sample.
 
-## Порядок
+<a id="порядок"></a>
+## Sequence
 
-**Сначала текст, потом интерактив** (решение владельца 2026-12-05). Демо-разворот с моделями и сценой (задачи 07, 09, 11) сделан раньше текста и плана — это была ошибка порядка: простая мысль утонула в вопросах и интерактиве. Теперь каждый разворот сначала пишется как обычная глава учебника: мысль, разобранный пример, задачи. Интерактив добавляется потом, точечно и по плану: только там, где без него мысль понять труднее. Движок сайта остаётся, новых интерактивных компонентов до текстов не делаем.
+**Text first, then interaction** (owner decision, 2026-12-05). Building the model and scene demo (tasks 07, 09, 11) before text and planning buried a simple idea in questions and controls. Write each spread first as a textbook chapter with an idea, worked example and practice. Plan targeted interactions later only where they aid understanding. Keep the engine. Build no new interactive components before the texts.
 
-| № | Шаг | Кто | Результат |
+| Step | Work | Who | Result |
 | --- | --- | --- | --- |
-| 1 | Полнота архива — **готово** | ChatGPT, [задача 02](tasks/02-chatgpt-arhiv.md) | Все годы, варианты и профили со ссылками. Есть ли финал 2025/26. Устройство финала 2026/27. Официальное условие 2024–25, в. 1, № 3 |
-| 2 | Всё в текст — **индекс и 2023–26 дословно готовы**, остальные годы отложены | ChatGPT, задачи [03](tasks/03-chatgpt-indeks.md) и [04](tasks/04-chatgpt-tekst-let.md) | Задачи, которых нет текстом, переписаны из оригинальных PDF или сканов. Сначала индекс: одна строка на задачу (раздел, приём, баллы) |
-| 3 | Словарь идей и матрица — **выдан** | ChatGPT размечает ([задача 06](tasks/06-chatgpt-slovar-idej.md)), Claude сводит | Словарь ~25 идей, матрица «задачи × идеи» с баллами. Утверждает владелец |
-| 4 | Первый разворот — **текстом, как учебник** | ChatGPT пишет по [памятке](stil-teksta.md), Claude правит язык, владелец утверждает | Мысль, разобранный пример, задачи для самостоятельного решения с ответами. Интерактив — отдельным шагом после утверждения текста |
-| 5 | Технология и каркас — **каркас готов** (`site/`) | Технология — Claude ([видение](vision.md#технология)), каркас — ChatGPT ([задача 07](tasks/07-chatgpt-karkas-sajta.md)), Claude проверяет | Светлая основа, сайт Astro на GitHub Pages, общий движок, демо-разворот, шаблон для авторов. Оформление с отдельными элементами ddphys.ru ([задача 09](tasks/09-chatgpt-vid-kak-ddphys.md)). Палитру векторов предлагает исполнитель, утверждает владелец |
-| 6 | Развороты по порядку | Как в шаге 4 | По частоте × баллам × слабости ученика. Новая версия каждую неделю |
-| 7 | Режим экзамена | — | Полные варианты свежих лет с таймером и самопроверкой по критериям |
+| 1 | Archive completeness — **done** | ChatGPT, [task 02](tasks/02-chatgpt-arhiv.md) | Linked years, variants and tracks. Availability of 2025/26 final, structure of 2026/27 final and official 2024–25 variant 1 problem 3 |
+| 2 | Transcription — **index and verbatim 2023–26 done**, remaining years deferred | ChatGPT, [03](tasks/03-chatgpt-indeks.md) and [04](tasks/04-chatgpt-tekst-let.md) | Transcribe missing text from original PDFs or scans. Index first, one row per problem with section, technique and points |
+| 3 | Idea glossary and matrix — **assigned** | ChatGPT tags ([06](tasks/06-chatgpt-slovar-idej.md)), Claude consolidates | About 25 ideas and a problem-by-idea matrix with scores. Owner approves |
+| 4 | First spread — **textbook prose first** | ChatGPT follows [guide](stil-teksta.md), Claude edits, owner approves | Idea, worked example, independent problems with answers. Add interaction separately after text approval |
+| 5 | Technology and skeleton — **skeleton ready** (`site/`) | Claude selects technology ([vision](vision.md#технология)), ChatGPT builds ([07](tasks/07-chatgpt-karkas-sajta.md)), Claude reviews | Light Astro site on GitHub Pages, shared engine, demo spread and author template. Selected ddphys.ru features ([09](tasks/09-chatgpt-vid-kak-ddphys.md)). Contributor proposes vector colors, owner approves |
+| 6 | Remaining spreads | As in step 4 | Prioritize by frequency × points × student weakness. Weekly release |
+| 7 | Exam mode | — | Full recent papers with timer and rubric self-check |
 
-**Ученик в работе как можно раньше.** Он проходит учебник сам: ответы проверяются на странице, подсказки отмечаются в его попытке, прогресс хранится в его браузере. Владелец попытки не разбирает (решение 2026-12-05).
+**Involve the student early.** Students work independently. The page checks answers, logs hints per attempt and keeps progress in the browser. The owner does not review attempts (2026-12-05).
 
-## Откуда эти решения
+<a id="откуда-эти-решения"></a>
+## Decision origins
 
-Совет трёх моделей (A, B, C), 2026-12-05. Каждая независимо раскритиковала первый черновик плана. Второй раунд владелец отменил.
+Three-model council (A, B, C), 2026-12-05. Each independently critiqued the first plan. The owner canceled round two.
 
-| Решение | Кто предложил |
+| Decision | Proposed by |
 | --- | --- |
-| Не водопад: ученик работает через 1–2 недели, новая версия каждую неделю | A, B, C |
-| Сначала 2D-модели. Blender отложить, 3D — в 2–3 сценах, где без объёма нельзя | A, B, C (вкус владельца к 3D остаётся в [vision.md](vision.md)) |
-| Разворот-идея и закрытый словарь, сюжет ≠ идея | B, C |
-| Шаги разбора = критерии МГТУ | C |
-| Уровни проработки А / Б / В | C |
-| Пары вариантов: одна задача на разбор, вторая — на самостоятельное решение | C, владелец |
-| Подсказки по запросу, проверка незнакомой задачей без подсказок | B |
-| Сначала проверить полноту архива и финал 2025/26 | C |
-| Проверка физики «слепыми» решениями, sympy и численными моделями | A, B, C |
-| Звуки синтезировать в браузере (Web Audio), без файлов | A, C |
-| «Физический паспорт» задачи для владельца: уравнения, допущения, ответ, сверка с ключом | A |
+| Iterate with students after 1–2 weeks and release weekly | A, B, C |
+| Start in 2D. Defer Blender. Use 3D only in 2–3 scenes requiring depth | A, B, C (owner preference for 3D remains in [vision.md](vision.md)) |
+| One idea per spread, controlled glossary, distinguish scenario from idea | B, C |
+| Match walkthrough steps to BMSTU criteria | C |
+| Three levels of detail, А / Б / В | C |
+| Pair variants for walkthrough and independent work | C, owner |
+| Hints on request, unseen test problem without hints | B |
+| Check archive completeness and the 2025/26 final first | C |
+| Blind solutions, SymPy and numerical models for physics checks | A, B, C |
+| Synthesize sound in the browser using Web Audio, no files | A, C |
+| Owner's physics record per problem with equations, assumptions, answer and key comparison | A |
