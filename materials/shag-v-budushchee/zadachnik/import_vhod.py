@@ -1,8 +1,8 @@
-"""Импорт перенесённых задач из ответов Gemini и ChatGPT (формат — shablon-gemini.md).
+"""Import Gemini and ChatGPT transcriptions in shablon-gemini.md format.
 
-Запуск: python3 materials/shag-v-budushchee/zadachnik/import_vhod.py ФАЙЛ... [--zapis]
-Без --zapis только проверяет и печатает отчёт. С --zapis переписывает site/src/content/zadachi/<id>.md
-и кладёт рисунки в site/public/risunki/. Файлы с tekst: doslovno не трогает, кроме флага --zamenit.
+Usage: python3 materials/shag-v-budushchee/zadachnik/import_vhod.py FILE... [--zapis]
+Default: validate and report. --zapis rewrites site/src/content/zadachi/<id>.md
+and writes diagrams to site/public/risunki/. Preserve tekst: doslovno unless --zamenit is set.
 """
 import re
 import sys
@@ -23,7 +23,7 @@ def blocks(text):
 
 
 def sections(body):
-    """Разделы `@@ ИМЯ[: значение]` по порядку; рисунки и сверки могут повторяться."""
+    """Read @@ NAME[: value] in order. Figures and checks may repeat."""
     out = []
     for m in re.finditer(r'^@@ ([А-ЯЁ]+)(?::? ?([^\n]*))?\n?(.*?)(?=^@@ |\Z)', body, flags=re.M | re.S):
         out.append((m.group(1), (m.group(2) or '').strip(), m.group(3).strip()))
@@ -32,17 +32,17 @@ def sections(body):
 
 def check_svg(code, problems, where):
     if len(code.encode()) > 12 * 1024:
-        problems.append(f'{where}: больше 12 КБ')
+        problems.append(f'{where}: exceeds 12 KB')
     for bad in FORBIDDEN:
         if bad in code:
-            problems.append(f'{where}: запрещено {bad}')
+            problems.append(f'{where}: forbidden {bad}')
     try:
         root = ET.fromstring(code)
     except ET.ParseError as e:
-        problems.append(f'{where}: не разбирается как XML ({e})')
+        problems.append(f'{where}: invalid XML ({e})')
         return
     if root.get('role') != 'img' or not root.get('aria-label') or root.find('{http://www.w3.org/2000/svg}title') is None:
-        problems.append(f'{where}: нужны role="img", aria-label и <title>')
+        problems.append(f'{where}: requires role="img", aria-label and <title>')
 
 
 def parse(tid, body, problems):
@@ -58,7 +58,7 @@ def parse(tid, body, problems):
                 if value == 'из решения':
                     task['otvet_iz_resheniya'] = True
                 else:
-                    problems.append(f'{tid}: после «@@ ОТВЕТ» допустимо только «: из решения»')
+                    problems.append(f'{tid}: invalid answer suffix. Only the solution-derived marker is allowed')
         elif name == 'КРИТЕРИИ':
             task['kriterii'] = []
             for line in text.splitlines() if text != NET else []:
@@ -66,7 +66,7 @@ def parse(tid, body, problems):
                 if len(parts) == 2 and parts[1].isdigit():
                     task['kriterii'].append({'opisanie': parts[0], 'bally': int(parts[1])})
                 elif line.strip():
-                    problems.append(f'{tid}: критерий не по формату: {line[:60]}')
+                    problems.append(f'{tid}: malformed criterion: {line[:60]}')
         elif name == 'ЧИСЛА':
             task['chisla'] = []
             for line in text.splitlines() if text not in ('нет', NET) else []:
@@ -76,17 +76,17 @@ def parse(tid, body, problems):
                     digits = None if parts[3] == '-' else int(parts[3])
                     task['chisla'].append({'vopros': parts[0], 'znachenie': value_, 'edinica': parts[2] or None, 'okruglenie': digits})
                 except (IndexError, ValueError):
-                    problems.append(f'{tid}: число не по формату: {line[:60]}')
+                    problems.append(f'{tid}: malformed number: {line[:60]}')
         elif name == 'РИСУНОК':
             kind = {'условие': 'uslovie', 'решение': 'reshenie'}.get(value)
             if not kind:
-                problems.append(f'{tid}: у рисунка должно быть «условие» или «решение»')
+                problems.append(f'{tid}: specify whether the figure belongs to the statement or solution')
                 continue
-            check_svg(text, problems, f'{tid} рисунок {value}')
+            check_svg(text, problems, f'{tid} figure {value}')
             task['risunki'].append((kind, text))
         elif name == 'СВЕРКА':
             if 'расхождения: нет' not in text:
-                problems.append(f'{tid}: сверка рисунка с расхождениями: {text[-120:]}')
+                problems.append(f'{tid}: diagram check found discrepancies: {text[-120:]}')
         elif name == 'ПОМЕТКИ':
             for line in text.splitlines():
                 line = line.strip()
@@ -95,9 +95,9 @@ def parse(tid, body, problems):
                 elif line and line != 'нет':
                     task['pometki'].append(line)
     if task.get('najdena') not in ('да', 'нет', 'частично'):
-        problems.append(f'{tid}: НАЙДЕНА должно быть да, нет или частично')
+        problems.append(f'{tid}: expected a found, missing or partial status')
     if task.get('najdena') == 'да' and not task.get('УСЛОВИЕ'):
-        problems.append(f'{tid}: найдена, но условие пустое')
+        problems.append(f'{tid}: marked found but statement is empty')
     return task
 
 
@@ -155,10 +155,10 @@ def main(paths, write, replace):
     for path in paths:
         for tid, body in blocks(Path(path).read_text()):
             if tid not in rows or rows[tid]['syuzhet'].startswith('='):
-                problems.append(f'{tid}: нет среди уникальных задач индекса')
+                problems.append(f'{tid}: no matching unique problem in the index')
                 continue
-            tasks[tid] = parse(tid, body, problems)  # более поздний файл заменяет ранний
-    print(f'задач в файлах: {len(tasks)}, найдено: {sum(t.get("najdena") == "да" for t in tasks.values())}')
+            tasks[tid] = parse(tid, body, problems)  # Later files take precedence.
+    print(f'Problems in files: {len(tasks)}, found: {sum(t.get("najdena") == "да" for t in tasks.values())}')
     for p in problems:
         print('  !', p)
     if not write:
@@ -168,10 +168,10 @@ def main(paths, write, replace):
     for tid, task in tasks.items():
         path = OUT / f'{tid}.md'
         if tid in broken:
-            print(f'  не записано {tid}: исправьте замечания выше')
+            print(f'  Skipped {tid}: resolve the issues above')
             continue
         if 'tekst: doslovno' in path.read_text() and not replace:
-            print(f'  пропущено {tid}: уже перенесено')
+            print(f'  Skipped {tid}: already transcribed')
             continue
         files, count = [], defaultdict(int)
         for kind, code in task['risunki']:
@@ -181,7 +181,7 @@ def main(paths, write, replace):
             files.append((name, kind))
         path.write_text(frontmatter(rows[tid], dubli[tid], task, files))
         written += 1
-    print(f'записано задач: {written}')
+    print(f'Problems written: {written}')
 
 
 if __name__ == '__main__':

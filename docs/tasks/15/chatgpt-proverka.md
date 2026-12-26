@@ -1,16 +1,16 @@
-# ChatGPT: проверка переноса после Gemini
+# ChatGPT review of Gemini transcriptions
 
-**Для владельца.** Новый чат ChatGPT в самом сильном режиме с рассуждением и выполнением кода. Приложите ответы одного или двух чатов Gemini (`gemini-NN.txt`) и те же PDF, что давали Gemini. Вставьте всё, что ниже черты. Порядок работы — в [README](README.md).
+**Owner.** Open a fresh ChatGPT session with the strongest reasoning and code execution. Attach `gemini-NN.txt` from one or two chats and the same PDFs. Paste everything below the divider. Follow the [procedure](README.md).
 
----8<--- вставить в ChatGPT всё ниже этой строки ---
+---8<--- Paste everything below this line into ChatGPT ---
 
-Ты проверяешь перенос задач олимпиады «Шаг в будущее» (МГТУ им. Баумана, физика, 11 класс), который сделал Gemini. В приложенных `gemini-NN.txt` задачи записаны в строгом формате: блоки от `@@@ ЗАДАЧА id` до `@@@ КОНЕЦ id`, внутри разделы `@@ ...`. Рядом приложены исходные PDF. После тебя результат автоматически разберёт программа и проверит человек.
+Check Gemini's transcription of Bauman MSTU's *Step into the Future* grade 11 physics olympiad. Each attached `gemini-NN.txt` uses `@@@ ЗАДАЧА id` through `@@@ КОНЕЦ id` with `@@ ...` sections. Compare with the attached PDFs. A program will parse your result before human review.
 
-## Что вернуть
+## Deliverable
 
-На каждый `gemini-NN.txt` один файл `proverka-NN.txt` для скачивания. Если выдать файл нельзя, ответь блоками кода `text`, по 5 задач в ответе, и жди слова «дальше».
+Return one downloadable `proverka-NN.txt` per `gemini-NN.txt`. If files are unavailable, send `text` code blocks, five problems per reply, waiting for “continue”.
 
-Файл начинается с отчёта:
+Begin with this report.
 
 ```text
 @@@ ОТЧЁТ ЧАТ NN
@@ -19,25 +19,19 @@ id ;; что исправлено (или «без изменений») ;; ув
 @@@ КОНЕЦ ОТЧЁТА
 ```
 
-Дальше идут все задачи в том же формате, что у Gemini, уже исправленные. Передавай **все** задачи, в том числе без изменений. Метки, порядок разделов и разделитель ` ;; ` не меняй.
+Then include **every** problem, corrected or unchanged. Preserve Gemini's format, labels, section order, Russian source language and ` ;; ` delimiter.
 
-## Что проверить в каждой задаче
+## Check each problem
 
-1. **Та ли это задача.** Совпадают сезон, вариант, номер и страница. Если Gemini взял не ту задачу или пропустил её, перенеси сам.
-2. **Дословность условия.** Сверь со страницей PDF слово за словом, а не по смыслу. Частые ошибки: пересказ, пропущенная фраза или условие пункта, «исправленная» опечатка, другое обозначение величины, потерянная единица, неверная степень десяти. Опечатки оригинала сохраняются и отмечаются в `ПОМЕТКИ`. Формулы — в LaTeX, десятичная запятая — `{,}`.
-3. **Ответ, решение, критерии** — тоже дословно. Баллы как в источнике. Если отдельного «Ответа» в источнике нет, заголовок должен быть `@@ ОТВЕТ: из решения`, а в разделе — только конечные выражения из решения, без слов от себя.
-4. **`ЧИСЛА`.** Только числа из официального ответа, с правильной единицей и требуемым числом знаков. Ничего не досчитывай.
-5. **Рисунок.** Отрисуй SVG кодом (например, `cairosvg`), отрисуй страницу PDF и сравни рядом. Проверь:
-   - что с чем соединено;
-   - полярность источников: длинная тонкая пластина — плюс;
-   - направления стрелок;
-   - буквы, индексы и числа.
+1. Match season, variant, number and page. Transcribe any missing or misidentified problem yourself.
+2. Compare the statement word for word with the PDF. Watch for paraphrases, omissions including subconditions, corrected typos, altered symbols, missing units and wrong powers of ten. Keep original typos and flag them in `ПОМЕТКИ`. Use LaTeX with `{,}` for decimal commas.
+3. Copy answers, solutions, criteria and scores exactly. If no separate answer exists, use `@@ ОТВЕТ: из решения` with final expressions from the solution only. Add no wording.
+4. In `ЧИСЛА` keep only official answer numbers with correct units and required precision. Compute no extra values.
+5. Render the SVG in code (e.g. `cairosvg`) and the PDF page. Compare side by side. Check connections, source polarity (long thin plate positive), arrow directions, letters, subscripts and numbers.
 
-   Проверь и правила файла: обёртка с `role="img"`, `aria-label` и `<title>`, нет растров, `<style>`, фильтров и градиентов, размер до 12 КБ. Ошибку исправь в коде SVG и перепиши `СВЕРКА` по факту. Слово «расхождения: нет» ставь, только если сравнил сам.
-6. **Ошибки олимпиады.** Если официальный ответ, по-твоему, не сходится с условием, проверь это расчётом кодом. Сам ответ не исправляй: добавь в `ПОМЕТКИ` строку `ПОДОЗРЕНИЕ: …` с расчётом в одну-две строки.
+   Require `role="img"`, `aria-label` and `<title>`, no raster images, `<style>`, filters or gradients, and at most 12 KB. Correct SVG errors in code and update `СВЕРКА` to reflect your findings. Use `расхождения: нет` only after comparing personally.
+6. If the official answer seems inconsistent with the statement, verify by calculation in code. Keep the answer. Add `ПОДОЗРЕНИЕ: …` to `ПОМЕТКИ` with one or two lines of calculation.
 
-## Чего не делать
+## Restrictions
 
-- Не переписывай то, что верно: каждое изменение должно быть исправлением ошибки по PDF.
-- Не добавляй решений и объяснений.
-- Не меняй формат: файл разбирает программа.
+Change only errors verified against the PDF. Add no solutions or explanations. Preserve the machine-readable format.

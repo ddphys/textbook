@@ -1,34 +1,30 @@
-# Перенос всех задач: Gemini → ChatGPT → Claude
+# Transferring all problems from Gemini through ChatGPT to Claude
 
-Часть [задачи 15](../15-chatgpt-zadachnik.md). Заготовки всех 276 уникальных задач индекса уже лежат в `site/src/content/zadachi/`. Задачи 2023/24–2025/26 перенесены раньше, остальные 253 переносятся здесь.
+Part of [task 15](../15-chatgpt-zadachnik.md). All 276 unique index entries have stubs in `site/src/content/zadachi/`. The 2023/24–2025/26 problems are already transcribed. This batch covers the other 253.
 
-## Шаги для владельца
+## Owner steps
 
-1. **Gemini, 9 чатов, можно одновременно.** Для каждого файла `gemini-NN.md`:
-   - откройте новый чат Gemini в самом сильном режиме с рассуждением;
-   - скачайте PDF из списка в начале файла; ZIP распакуйте и приложите только названный PDF;
-   - вставьте текст файла от строки `---8<---` до конца;
-   - Gemini сначала покажет, какие задачи нашёл. Если всё нашлось, напишите «начинай», дальше пишите «дальше», пока не появится `@@@ ВСЁ`.
-2. **Сохраните ответы.** Все ответы одного чата скопируйте подряд в файл `gemini-NN.txt`. Лишний текст между блоками не мешает, программа берёт только блоки задач.
-3. **ChatGPT.** Новый чат на один-два файла Gemini. Приложите `gemini-NN.txt`, те же PDF и текст [chatgpt-proverka.md](chatgpt-proverka.md) от строки `---8<---`. Получите `proverka-NN.txt`.
-4. **Claude.** Пришлите мне файлы `proverka-NN.txt`: вложением в сессию или в ветку `chatgpt/15-perenos` в папку `materials/shag-v-budushchee/zadachnik/vhod/`, PR не сливать. Я разберу их импортёром, проверю выборку по PDF, нарисованные схемы и формат, затем солью.
+1. **Gemini.** Run nine chats, concurrently if convenient. For each `gemini-NN.md` open a fresh chat in the strongest reasoning mode. Attach the listed PDFs, extracting only the specified PDFs from ZIPs. Paste the brief from `---8<---` onward. Check Gemini's list of matches. If complete, send “start”, then “continue” until `@@@ ВСЁ` appears.
+2. **Save replies.** Concatenate each chat's replies in `gemini-NN.txt`. The importer ignores text between problem blocks.
+3. **ChatGPT.** Start a fresh chat per one or two Gemini files. Attach `gemini-NN.txt`, the same PDFs and [the review prompt](chatgpt-proverka.md) from `---8<---` onward. Collect `proverka-NN.txt`.
+4. **Claude.** Attach `proverka-NN.txt` to the session or put the files under `materials/shag-v-budushchee/zadachnik/vhod/` on `chatgpt/15-perenos`. Leave the PR unmerged. Claude will import, check a PDF sample, diagrams and format, then merge.
 
-| Чат | Задачи | Gemini | ChatGPT | Claude |
+| Chat | Problems | Gemini | ChatGPT | Claude |
 | --- | --- | --- | --- | --- |
-| [01](gemini-01.md) | 2014/15, первые 30 | | | |
-| [02](gemini-02.md) | 2014/15, остальные 29 | | | |
-| [03](gemini-03.md) | 2015/16, первые 33 | | | |
-| [04](gemini-04.md) | 2015/16, остальные 33 | | | |
+| [01](gemini-01.md) | 2014/15, first 30 | | | |
+| [02](gemini-02.md) | 2014/15, remaining 29 | | | |
+| [03](gemini-03.md) | 2015/16, first 33 | | | |
+| [04](gemini-04.md) | 2015/16, remaining 33 | | | |
 | [05](gemini-05.md) | 2016/17, 29 | | | |
-| [06](gemini-06.md) | 2018/19 «Профессор Жуковский», 24 | | | |
-| [07](gemini-07.md) | 2018/19 «Техника и технологии» и 2017/18, 28 | | | |
-| [08](gemini-08.md) | 2019/20 и 2020/21, 20 | | | |
+| [06](gemini-06.md) | 2018/19 Professor Zhukovsky, 24 | | | |
+| [07](gemini-07.md) | 2018/19 Engineering and Technology plus 2017/18, 28 | | | |
+| [08](gemini-08.md) | 2019/20 and 2020/21, 20 | | | |
 | [09](gemini-09.md) | 2012/13, 2021/22, 2022/23, 27 | | | |
 
-## Для Claude
+## Claude checks
 
-- `zagotovki.py` создаёт заготовки и задания Gemini из индекса. Готовые файлы он не трогает.
-- `import_vhod.py ФАЙЛЫ` проверяет формат, SVG и сверки. С `--zapis` записывает задачи, у которых нет замечаний.
-- После импорта по каждому чату: сверить 5 случайных задач с PDF, все рисунки отрисовать и сравнить с оригиналом, собрать сайт.
-- Если отдельного «Ответа» в источнике нет, блок идёт с `@@ ОТВЕТ: из решения`, импорт ставит `otvet_iz_resheniya: true`. Слова исполнителя в ответе (подписи, пояснения) убрать в пометки.
-- У второго варианта бывает тот же рисунок, что у первого: тогда ссылка на SVG первого (`TOT_ZHE_RISUNOK` в `zagotovki.py`), но только после сверки с PDF.
+- `zagotovki.py` generates stubs and Gemini briefs from the index, preserving existing problem files.
+- `import_vhod.py FILES` validates format, SVGs and comparisons. Add `--zapis` to write problems without reported issues.
+- After each chat import, check five random problems against the PDF, render and compare every figure to the original and build the site.
+- When no separate answer exists, `@@ ОТВЕТ: из решения` sets `otvet_iz_resheniya: true`. Move transcriber labels and explanations out of the answer into notes.
+- Variant 2 may reuse variant 1's SVG (`TOT_ZHE_RISUNOK` in `zagotovki.py`) only after PDF comparison.

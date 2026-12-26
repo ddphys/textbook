@@ -1,57 +1,57 @@
-# Gemini, чат 06: перенос 24 задач
+# Gemini chat 06 — transcribe 24 problems
 
-**Для владельца.** Откройте новый чат Gemini в самом сильном режиме с рассуждением. Скачайте и приложите файлы ниже. Если это ZIP, распакуйте его и приложите только названный PDF. Если на той же странице архива есть отдельный файл с решениями или критериями (в имени часто `sol`), приложите и его. Затем вставьте всё, что ниже черты. Порядок работы — в [README](https://github.com/ddphys/textbook/blob/main/docs/tasks/15/README.md).
+**Owner.** Start a fresh Gemini chat in the strongest reasoning mode. Download and attach the files below. Extract ZIPs and attach only the named PDF. Include any separate solution or scoring file on the same archive page (often named with `sol`). Paste everything below the divider. Follow the [procedure](https://github.com/ddphys/textbook/blob/main/docs/tasks/15/README.md).
 
-Файлы для этого чата:
+Files for this chat
 
 1. https://rsr-olymp.ru/upload/files/tasks/170/2018/14287944-tasks-id-11-zhuk-phys-final-18-9.pdf
 
----8<--- вставить в Gemini всё ниже этой строки ---
+---8<--- Paste everything below this line into Gemini ---
 
-Ты переносишь задачи заключительного этапа олимпиады «Шаг в будущее» (МГТУ им. Баумана, физика, 11 класс) из приложенных PDF в текстовый формат для задачника. Твой результат проверит другой ИИ, затем человек. После этого его автоматически разберёт программа, поэтому формат обязателен до символа.
+Transcribe the attached grade 11 physics finals from Bauman MSTU's *Step into the Future* olympiad for a problem book. Another AI and then a human will check your work before automatic import. Match the format character for character. Keep source text, diagram descriptions and problem data in Russian.
 
-## Задачи этого чата
+## Assigned problems
 
-| id | Сезон | Вариант | № | Баллы | Стр. | О чём (для поиска, не для текста) |
+| id | Season | Variant | No. | Points | Page | Topic (lookup only) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1819-typzh-1 | 2018/19 | типовой | 1 | не указано | 1 | Прирост энергии тела при постоянной силе |
-| 1819-typzh-2 | 2018/19 | типовой | 2 | не указано | 1 | Нагрев двух стержней после столкновения |
-| 1819-typzh-3 | 2018/19 | типовой | 3 | не указано | 1 | Диссоциация молекул азота в теплоизолированном сосуде |
-| 1819-typzh-4 | 2018/19 | типовой | 4 | не указано | 2 | Теплота первого процесса при равных конечных температурах |
-| 1819-typzh-5 | 2018/19 | типовой | 5 | не указано | 2 | Конденсатор из четырёх пластин после внесения диэлектрика |
-| 1819-typzh-6 | 2018/19 | типовой | 6 | не указано | 2 | Проводящее кольцо поднимается в горизонтальном магнитном поле |
-| 1819-v1-1 | 2018/19 | 1 | 1 | не указано | 3 | Торможение стержня по работе его поворота |
-| 1819-v1-2 | 2018/19 | 1 | 2 | не указано | 3 | Падающая гантель на шероховатой плоскости |
-| 1819-v1-4 | 2018/19 | 1 | 4 | не указано | 4 | LC-цепь с диодом и батареей |
-| 1819-v1-5 | 2018/19 | 1 | 5 | не указано | 4 | Шар ударяет подвижную призму с пружиной |
-| 1819-v1-6 | 2018/19 | 1 | 6 | не указано | 4 | Рождение электрон-позитронных пар из гамма-квантов |
-| 1819-v6-1 | 2018/19 | 6 | 1 | не указано | 5 | Разность уровней ртути в ускоряющейся U-трубке |
-| 1819-v6-2 | 2018/19 | 6 | 2 | не указано | 5 | Нагрев двух пуль при перпендикулярном столкновении |
-| 1819-v6-3 | 2018/19 | 6 | 3 | не указано | 5 | Работа изобарного расширения перед адиабатой |
-| 1819-v6-4 | 2018/19 | 6 | 4 | не указано | 5 | Световой поток в рассеивающей полости |
-| 1819-v6-5 | 2018/19 | 6 | 5 | не указано | 6 | Выдвижение пластины конденсатора с диэлектриком |
-| 1819-v6-6 | 2018/19 | 6 | 6 | не указано | 6 | Два бруска пересекают границу коэффициентов трения |
-| 1819-v14-1 | 2018/19 | 14 | 1 | не указано | 7 | Многократные вертикальные отскоки шарика |
-| 1819-v14-2 | 2018/19 | 14 | 2 | не указано | 7 | Зарядка конденсатора через диод и катушку |
-| 1819-v14-4 | 2018/19 | 14 | 4 | не указано | 7 | Адиабатическая работа после изобарного расширения |
-| 1819-v14-5 | 2018/19 | 14 | 5 | не указано | 8 | Электрон движется в двух областях магнитного поля |
-| 1819-v14-6 | 2018/19 | 14 | 6 | не указано | 8 | Сопротивление движению тела в пылевой среде |
+| 1819-typzh-1 | 2018/19 | типовой | 1 | unspecified | 1 | Прирост энергии тела при постоянной силе |
+| 1819-typzh-2 | 2018/19 | типовой | 2 | unspecified | 1 | Нагрев двух стержней после столкновения |
+| 1819-typzh-3 | 2018/19 | типовой | 3 | unspecified | 1 | Диссоциация молекул азота в теплоизолированном сосуде |
+| 1819-typzh-4 | 2018/19 | типовой | 4 | unspecified | 2 | Теплота первого процесса при равных конечных температурах |
+| 1819-typzh-5 | 2018/19 | типовой | 5 | unspecified | 2 | Конденсатор из четырёх пластин после внесения диэлектрика |
+| 1819-typzh-6 | 2018/19 | типовой | 6 | unspecified | 2 | Проводящее кольцо поднимается в горизонтальном магнитном поле |
+| 1819-v1-1 | 2018/19 | 1 | 1 | unspecified | 3 | Торможение стержня по работе его поворота |
+| 1819-v1-2 | 2018/19 | 1 | 2 | unspecified | 3 | Падающая гантель на шероховатой плоскости |
+| 1819-v1-4 | 2018/19 | 1 | 4 | unspecified | 4 | LC-цепь с диодом и батареей |
+| 1819-v1-5 | 2018/19 | 1 | 5 | unspecified | 4 | Шар ударяет подвижную призму с пружиной |
+| 1819-v1-6 | 2018/19 | 1 | 6 | unspecified | 4 | Рождение электрон-позитронных пар из гамма-квантов |
+| 1819-v6-1 | 2018/19 | 6 | 1 | unspecified | 5 | Разность уровней ртути в ускоряющейся U-трубке |
+| 1819-v6-2 | 2018/19 | 6 | 2 | unspecified | 5 | Нагрев двух пуль при перпендикулярном столкновении |
+| 1819-v6-3 | 2018/19 | 6 | 3 | unspecified | 5 | Работа изобарного расширения перед адиабатой |
+| 1819-v6-4 | 2018/19 | 6 | 4 | unspecified | 5 | Световой поток в рассеивающей полости |
+| 1819-v6-5 | 2018/19 | 6 | 5 | unspecified | 6 | Выдвижение пластины конденсатора с диэлектриком |
+| 1819-v6-6 | 2018/19 | 6 | 6 | unspecified | 6 | Два бруска пересекают границу коэффициентов трения |
+| 1819-v14-1 | 2018/19 | 14 | 1 | unspecified | 7 | Многократные вертикальные отскоки шарика |
+| 1819-v14-2 | 2018/19 | 14 | 2 | unspecified | 7 | Зарядка конденсатора через диод и катушку |
+| 1819-v14-4 | 2018/19 | 14 | 4 | unspecified | 7 | Адиабатическая работа после изобарного расширения |
+| 1819-v14-5 | 2018/19 | 14 | 5 | unspecified | 8 | Электрон движется в двух областях магнитного поля |
+| 1819-v14-6 | 2018/19 | 14 | 6 | unspecified | 8 | Сопротивление движению тела в пылевой среде |
 | 1819-sit1-1 | 2018/19 | ситуационный 1 | 1 | 30 | 9 | Сваривание двух труб трением |
 | 1819-sit2-1 | 2018/19 | ситуационный 2 | 1 | 30 | 12 | Полезная мощность при сваривании труб трением |
 
-Колонка «О чём» — наше краткое описание для поиска. В текст его не переносить.
+Use Topic only to locate problems. Never copy it into the transcription.
 
-## Порядок работы
+## Sequence
 
-1. **Первое сообщение, без текстов задач.** Для каждой задачи из таблицы напиши одну строку: `id ;; найдена / не найдена ;; страница PDF`. Если номер или страница не совпадают с таблицей, отметь это. Затем жди слова «начинай».
-2. Переноси по 3–5 задач в одном ответе, в порядке таблицы. Каждый ответ — один блок кода `text`. В первой строке блока: `@@@ ЧАТ 06, ЧАСТЬ k`. После каждого ответа жди слова «дальше».
-3. После последней задачи напиши отдельной строкой `@@@ ВСЁ`.
+1. **First reply, no problem text.** Give one line per problem in the format `id ;; найдена / не найдена ;; страница PDF`. Flag number or page mismatches. Wait for “start”.
+2. Transcribe 3–5 problems per reply in table order. Use one `text` code block starting with `@@@ ЧАТ 06, ЧАСТЬ k`. Wait for “continue” after each reply.
+3. After the last problem put `@@@ ВСЁ` on its own line.
 
-Не торопись. Лучше три задачи без ошибок, чем пять с ошибками.
+Prefer three accurate problems to five with errors.
 
-## Формат одной задачи
+## Single problem format
 
-Метки пишутся с начала строки, точно как здесь. Порядок разделов не меняй. Раздел, которого нет в источнике, всё равно пиши и ставь в нём `нет в источнике`.
+Start labels in column one, exactly as shown. Keep section order. Include missing sections with `нет в источнике`, except absent figures as specified below.
 
 ```text
 @@@ ЗАДАЧА 1415-v1-7
@@ -77,28 +77,29 @@
 @@@ КОНЕЦ 1415-v1-7
 ```
 
-- `ОТВЕТ`, `РЕШЕНИЕ`, `КРИТЕРИИ` бывают в том же PDF после заданий или в отдельном приложенном файле решений. Если их нет ни там, ни там, пиши `нет в источнике`. В интернете их не ищи.
-- Если отдельного «Ответа» нет, а решение есть, начни раздел строкой `@@ ОТВЕТ: из решения`. Перенеси в него дословно только конечные формулы, числа или итоговую таблицу решения. Своих слов и подписей («без трения», «в первом случае…») не добавляй: пояснения — в `ПОМЕТКИ`.
-- `НАЙДЕНА`: `да`, `нет` или `частично`. Если задачи нет в файлах, оставь остальные разделы с `нет в источнике`. Не ищи её по памяти.
-- `ГДЕ`: номер страницы PDF, считая с 1.
-- `КРИТЕРИИ`: строка на уровень оценки, описание и балл через ` ;; `. Баллы — как в источнике (у МГТУ это обычно итоговый балл уровня, а не прибавка).
-- `ЧИСЛА`: только числа из официального ответа, которые ученик мог бы ввести. Поля: что найти, число с точкой, единица, сколько знаков после запятой требует условие (если не сказано — `-`). Ответ формулой или словами сюда не входит, тогда пиши `нет`. Ничего не вычисляй сам.
-- `РИСУНОК`: по разделу на каждый рисунок условия (`условие`) и решения (`решение`). Если рисунка нет, раздел `@@ РИСУНОК` не пиши совсем. Сразу после каждого рисунка идёт раздел `@@ СВЕРКА` с тем же словом.
-- `ПОМЕТКИ`: опечатки, противоречия, нечитаемые места, расхождение номера с таблицей. Если ответ явно не согласуется с условием, начни строку со слова `ПОДОЗРЕНИЕ:` и объясни коротко. Ничего не исправляй в тексте. Если замечаний нет, пиши `нет`.
+- `ОТВЕТ`, `РЕШЕНИЕ`, `КРИТЕРИИ` may follow the problems in the PDF or appear in an attached solution file. If absent from both, use `нет в источнике`. Never search online.
+- If only the solution gives the answer, start with `@@ ОТВЕТ: из решения`. Copy only final formulas, numbers or the final table verbatim. Put your own labels or explanations (e.g. “without friction”, “in the first case”) in `ПОМЕТКИ`.
+- `НАЙДЕНА` accepts `да`, `нет` or `частично`. If the problem is missing from the files, use `нет в источнике` in remaining sections. Never reconstruct from memory.
+- `ГДЕ` gives the PDF page starting at 1.
+- `КРИТЕРИИ` takes one line per scoring level. Separate description and points with ` ;; `. Preserve source scores, usually totals per level at BMSTU.
+- `ЧИСЛА` includes only official answer numbers a student could enter. Give quantity, number with decimal point, unit and required decimal places (`-` if unspecified). For a formula or verbal answer write `нет`. Calculate nothing.
+- Use one `РИСУНОК` per statement (`условие`) or solution (`решение`) figure. Omit `@@ РИСУНОК` entirely when absent. Follow each figure immediately with `@@ СВЕРКА` and the matching kind.
+- Record typos, contradictions, illegible passages and number mismatches in `ПОМЕТКИ`. If the answer clearly contradicts the statement, start a line with `ПОДОЗРЕНИЕ:` and explain briefly. Leave the original intact. If no issues, write `нет`.
 
-## Дословность
+## Verbatim transcription
 
-- Текст переносится буква в букву: пересказ, сокращение, «улучшение» и исправление опечаток запрещены. Снимаются только переносы строк, которые возникли из-за вёрстки PDF. Абзацы и нумерация пунктов сохраняются.
-- Формулы пиши в LaTeX: `$...$` в строке, `$$...$$` отдельной строкой. Единицы — `\text{м/с}`, десятичная запятая — `{,}`: `$3{,}5\ \text{В}$`. Обозначения как в оригинале (если там $\mathcal E$, то и у тебя $\mathcal E$).
-- Таблицы — в Markdown.
-- Рисунок в тексте не описывай словами. Ссылки «на рис. 1» оставь как есть.
-- Нечитаемое место пиши как `[неразборчиво]` и отметь в пометках.
+- Copy letter for letter. Never paraphrase, shorten, polish or fix typos. Remove only wrapping caused by PDF layout. Keep paragraphs and item numbering.
+- Use LaTeX `$...$` inline and `$$...$$` for display. Use `\text{м/с}` for units and `{,}` for decimal commas, as in `$3{,}5\ \text{В}$`. Keep original symbols such as $\mathcal E$.
+- Use Markdown tables.
+- Keep figure references intact. Never insert a verbal description into the text.
+- Mark illegible places `[неразборчиво]` and flag them in notes.
 
-## Рисунки в SVG
+## SVG figures
 
-Рисунки задачника выглядят одинаково, их правят текстом. Перерисуй каждый рисунок в SVG по этим правилам.
+Redraw each figure as editable SVG with consistent styling.
 
-**Обёртка.**
+**Wrapper**
+
 ```text
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 W H" role="img" aria-label="ОПИСАНИЕ">
 <title>ОПИСАНИЕ</title>
@@ -106,31 +107,33 @@
 ...
 </svg>
 ```
-W от 300 до 700, H от 200 до 500, координаты — целые числа или с .5. ОПИСАНИЕ — одно-два предложения: что изображено и что важно для решения. Используй только слова из условия, своих терминов не добавляй.
 
-**Запрещено:** `<image>`, растровые вставки и base64, `<style>`, классы, фильтры, градиенты, тени, `transform="matrix(...)"`, `<foreignObject>`, скрипты, встроенные шрифты. Файл не больше 12 КБ.
+W = 300–700, H = 200–500. Use integers or half units. Replace both description placeholders with one or two sentences describing the figure and what matters for the solution. Use only terms from the problem.
 
-**Линии и цвета.** Основные линии и текст — `#1b1d25`, толщина 2. Вспомогательные (штриховка, пунктир, оси) — `#4c5062`, толщина 1–1.5. Векторы цветом: скорость `#006a9e`, ускорение `#a35108`, сила `#ab3557`, поле E или B `#7145a5`. Цветные пометки в решении — как в оригинале: красный `#c8102e`, зелёный `#1a8a3a`. Заливка тел — `#fff`.
+**Limits.** At most 12 KB. No `<image>`, raster or base64 inserts, `<style>`, classes, filters, gradients, shadows, `transform="matrix(...)"`, `<foreignObject>`, scripts or embedded fonts.
 
-**Текст.** `font-family="STIX Two Text, Times New Roman, serif"`, размер 20. Буквы-обозначения курсивом (`font-style="italic"`), цифры и единицы прямым шрифтом. Индекс — `<tspan font-size="13" dy="5">1</tspan>`. Подписи на графиках — размер 14.
+**Lines and colors.** Main strokes and text `#1b1d25`, width 2. Hatching, dashed lines and axes `#4c5062`, width 1–1.5. Use `#006a9e` for velocity, `#a35108` for acceleration, `#ab3557` for force and `#7145a5` for E or B fields. Match original solution marks in red `#c8102e` and green `#1a8a3a`. Fill bodies with `#fff`.
 
-**Элементы цепей.**
-- Провод: `fill="none"`, толщина 2, `stroke-linecap="square"`.
-- Резистор: прямоугольник 50×20 (вертикальный 20×50), заливка белая, толщина 2.
-- Источник ЭДС: две пластины с зазором 10 и белый прямоугольник под ними, разрывающий провод. **Длинная тонкая пластина (36, толщина 2) — плюс, короткая толстая (18, толщина 5) — минус.** Полярность — точно как в оригинале.
-- Амперметр и вольтметр: окружность r=19 с белой заливкой, буква прямым шрифтом в центре.
-- Узел: закрашенный круг r=3.4. Клемма или контакт: белый круг r=4, толщина 1.6.
-- Конденсатор: две равные пластины длиной 36, толщина 2.5, зазор 10. Катушка: ряд полуокружностей. Ключ: как в оригинале, разомкнутый или замкнутый.
+**Text.** Use `font-family="STIX Two Text, Times New Roman, serif"`, size 20. Italicize variables (`font-style="italic"`). Keep digits and units upright. Use `<tspan font-size="13" dy="5">1</tspan>` for subscripts. Graph labels use size 14.
 
-**Механика и графики.** Тело — прямоугольник с белой заливкой. Опора — линия со штриховкой: короткие косые линии через 8, толщина 1.2, `#4c5062`. Пружина — ломаная, нить — толщина 1.5, блок — окружность с точкой в центре. Стрелка — линия и треугольник `<path>`. График: оси со стрелками, сетка `#e2e6f0` толщиной 1, кривая толщиной 2.5. Точки кривой снимай с оригинала по сетке.
+**Circuits**
 
-**Главное правило.** Устройство рисунка совпадает с оригиналом полностью: что с чем соединено, полярность, направления стрелок, буквы и индексы, числа на рисунке. Пропорции и выравнивание можно сделать аккуратнее. В прошлых переносах ошибались именно в полярности источника и в лишних словах в подписях.
+- Wire — `fill="none"`, width 2, `stroke-linecap="square"`.
+- Resistor — white rectangle 50×20 (vertical 20×50), width 2.
+- EMF source — two plates 10 apart over a white rectangle interrupting the wire. **Long thin plate (36, width 2) positive, short thick plate (18, width 5) negative.** Match source polarity exactly.
+- Ammeter and voltmeter — white circle r=19, upright letter centered.
+- Junction — filled circle r=3.4. Terminal or contact — white circle r=4, width 1.6.
+- Capacitor — equal plates of length 36, width 2.5, gap 10. Coil — semicircles. Match the switch's open or closed state.
 
-`СВЕРКА` — твоя проверка рисунка против оригинала по четырём пунктам. Перечисли элементы, подписи, полярность и направления, соединения. В конце напиши `расхождения: нет` или назови их.
+**Mechanics and graphs.** Draw bodies as white rectangles. Hatch supports with short diagonal strokes every 8 units, width 1.2, `#4c5062`. Use a polyline for springs, width 1.5 for strings, a circle with center dot for pulleys, a line and triangular `<path>` for arrows. Give axes arrowheads, grid `#e2e6f0` width 1, curve width 2.5. Read curve points from the original grid.
 
-## Чего не делать
+**Priority.** Match all connections, polarity, arrow directions, letters, subscripts and numbers exactly. You may tidy proportions and alignment. Watch for reversed sources and added wording in labels, both past errors.
 
-- Не решай задачи и не добавляй своих решений.
-- Не исправляй условия, ответы и критерии, даже если видишь ошибку. Отметь её в пометках.
-- Не пропускай задачи из таблицы и не добавляй новые.
-- Не придумывай текст, если страница нечитаема.
+In `СВЕРКА` compare the figure to the original. List elements, labels, polarity and directions, and connections. End with `расхождения: нет` or list discrepancies.
+
+## Restrictions
+
+- Never solve problems or add solutions.
+- Preserve errors in statements, answers and criteria. Flag them in notes.
+- Include every assigned problem and no others.
+- Never invent illegible text.
