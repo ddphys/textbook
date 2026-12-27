@@ -1,28 +1,28 @@
-# Карта знаний и маршруты
+# Knowledge map and routes
 
-Запрос владельца от 12 декабря 2026 года. [Принцип для всех курсов](../vision.md#карта-знаний-и-маршруты). Здесь фиксируем одну пробу на двух имеющихся главах. Ученик готовится к письменному туру. Научная работа закончена.
+Owner request, 2026-12-12. Apply the [course-wide principle](../vision.md#карта-знаний-и-маршруты) to one trial using two existing chapters. The student has finished the research project and is preparing for the written round.
 
-**Проверяем одну вещь.** Сможет ли ученик, застряв в задаче, сам найти недостающее звено, получить нужный результат и вернуться к искомому? Считать клики, время на странице и красоту картинки доказательством понимания нельзя.
+**One question.** When stuck, can students find the missing link, get the result they need and resume solving for the target? Clicks, time on page and visual appeal cannot demonstrate understanding.
 
-У [roadmap](https://github.com/ddphys/roadmap/blob/main/docs/dynamics-26.md) берём различие между новым приёмом и ещё одной задачей на него, переход от общего плана к частному и требование объяснять связь. У графа Obsidian полезны видимые соседи. Образ планетной системы относился к вложенности. По уточнению владельца от пространственной декорации отказались. [Разбор первого макета](map-plan.md#пересмотр-после-первого-макета).
+Borrow from [roadmap](https://github.com/ddphys/roadmap/blob/main/docs/dynamics-26.md) the distinction between a new technique and more practice, overview-to-detail navigation and explicit explanations of connections. Borrow visible neighbors from Obsidian's graph. The planetary analogy concerned nesting. Drop spatial decoration per owner clarification. See the [first prototype review](map-plan.md#пересмотр-после-первого-макета).
 
-## Что пробуем
+## Trial
 
-| Приём | Зачем ученику | Текущая проба | Сначала проверить интерфейс | Потом проверить понимание |
+| Technique | Student goal | Current trial | Check interface first | Then check understanding |
 | --- | --- | --- | --- | --- |
-| Вложенные карты | Видеть целое, приближать нужное место и возвращаться | В столбце задачи одной темы. В строке общий вопрос к двум разным задачам. Свободный выбор и три круга | Из задачи про мост найти пример с тремя ветвями и вернуться. Уточнить, электрический ли мост выбрал ученик | Ученик объясняет, что перенёс из примера и почему в электрическом мосте понадобились уже два неизвестных потенциала |
-| Решение от цели | Выяснить, что нужно для ответа, и собрать решение из частичных результатов | Семь блоков одного примера рядом с крупной цепью. Три ветви можно разобрать в любом порядке. Возвращаемся к сумме токов | Попросить начать с приборов, найти недостающие данные, выбрать правую ветвь первой и вернуться к цели. Отметить, где потерялся путь | Закрыть доску. Ученик рисует связи сам и на другой схеме объясняет, какие ветви нужны для расчёта |
-| Потенциал как высота | Предсказать направление тока и отличить потенциал от напряжения | [Отдельная демонстрация](../../site/src/pages/demonstracii/tok.astro). Резистор D–B на схеме поворачивается вместе с подписями. Уклон зависит от напряжения | Попросить показать точку D до и после поворота. Где ток исчезнет? Перенести ноль и проверить предсказание | Убрать модель. Спросить о знаке тока при отрицательных потенциалах и одинаковом сдвиге обоих. Затем спросить, почему нельзя тем же способом найти ток в идеальном проводе |
+| Nested maps | See the whole, zoom in and return | Columns group problems by topic. Rows pose a common question across two different problems. Free choice and three rounds | From the bridge problem, find the three-branch example and return. Check whether the student chose the electrical bridge | Explain what carried over and why the electrical bridge needs two unknown potentials |
+| Work backwards | Identify requirements and combine partial results | Seven blocks beside one large circuit. Analyze three branches in any order, then return to the sum of currents | Start with meters, find missing data, take the right branch first and return to the goal. Note where the route was lost | Close the board. Have the student draw the connections unaided and explain on another circuit which branches the calculation needs |
+| Potential as height | Predict current direction and distinguish potential from voltage | In a [separate demonstration](../../site/src/pages/demonstracii/tok.astro) resistor D–B rotates with its labels. Voltage sets the slope | Identify D before and after rotation. Where will current vanish? Shift zero and check the prediction | Remove the model. Ask about current sign at negative potentials and after shifting both equally. Why does this method fail for an ideal wire? |
 
-### Масштаб на компьютере
+### Desktop scale
 
-[Принцип](../vision.md#масштаб-на-компьютере) и [план второй пробы](map-plan.md#вторая-проба-сравнение-и-смена-представления). На доске попросить выбрать среднюю ветвь, увеличить схему и вернуться к выбору формулы. Отметить, пришлось ли искать выделенную ветвь заново или прокручивать экран, чтобы сверить знак. Если ученик видит всё сразу и ошибается в знаке, выяснить, от какой точки он отсчитывал напряжение.
+See the [principle](../vision.md#масштаб-на-компьютере) and [second trial plan](map-plan.md#вторая-проба-сравнение-и-смена-представления). Ask the student to select the middle branch on the board, enlarge the circuit and return to formula choice. Note whether they had to locate the selection again or scroll to verify a sign. If everything was visible but the sign was wrong, ask which point they used as the voltage reference.
 
-## Как принять решение
+## Decisions
 
-1. Сначала проверяем доску. Карту используем для входа. Опыт предлагаем отдельно после первой попытки. Если менять сразу всё, причину ошибки потеряем.
-2. Если ученик не нашёл нужный блок, не заметил линию или не разобрал подпись, отметить конкретное действие. Исправить одно место и повторить с сопоставимым заданием. Пока это свидетельство об интерфейсе.
-3. Если путь понятен, но ученик угадывает ответы, предложить на другом примере тот же ход с простым рисунком на бумаге. Если затруднение осталось, пересмотреть сам способ объяснения и необходимые исходные знания. Один читатель даёт повод для следующей пробы.
-4. Через 48 часов и 7 дней провести [отложенные пробы](pilot.md) без доски. Записывать раздельно самостоятельный ход, помощь и правильность числа. Обратная связь ученика о том, что понравилось, идёт отдельно.
+1. Test the board first. Enter through the map. Offer the experiment separately after the first attempt. Changing everything at once obscures the cause of errors.
+2. If students miss a block, line or label, record the exact action. Adjust one detail and repeat with a comparable task. This is interface evidence only.
+3. If students can navigate but guess, try the same reasoning on another example with a simple paper drawing. Persistent difficulty calls for reviewing the explanation and prerequisites. One reader informs the next trial.
+4. Run [delayed trials](pilot.md) without the board after 48 hours and 7 days. Record independent reasoning, help, numerical correctness and preferences separately.
 
-**Статус.** Наблюдений пока нет. После пробы для каждого приёма отдельно выбрать одно действие — оставить, переделать конкретную деталь, отложить или повторить на другой задаче. Следующие идеи пока только записываем. Сплошное переоформление всех решений и перенос архива из roadmap в пробу не входят.
+**Status.** No observations yet. After testing, decide separately whether to retain each technique, revise one detail, defer or repeat on another problem. Record further ideas only. Redesigning all solutions and importing the roadmap archive are outside this trial.

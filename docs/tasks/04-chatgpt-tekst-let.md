@@ -21,7 +21,7 @@ Copy statements, solutions and criteria WORD FOR WORD from the PDFs. Never parap
 
 One file per year, in order.
 Redo 2526.md and 2425.md verbatim, keeping your notes. Then 2324.md, 2223.md, 2122.md, 2021.md, 1920.md, 1819.md, 1718.md, 1617.md, 1516.md, 1415.md, 1213.md.
-Split oversized years by variant (1516-1.md, 1516-2.md, etc.). Start each file with the variants covered. Report what remains after each file. I will reply “continue”.
+Split oversized years by variant (1516-1.md, 1516-2.md, etc.). Start each file with the variants covered. Report what remains after each file. I will reply `дальше` (“continue”).
 
 Use this exact Russian record format.
 

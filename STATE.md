@@ -1,6 +1,6 @@
 # Project status
 
-As of 2026-12-26, based on `9ffb250` on `main`. All 23 problems from 2023/24–2025/26 were checked against official PDFs. Text, numbers and figures match. Answers extracted from solutions carry `otvet_iz_resheniya`.
+As of 2026-12-27, based on `f230c1d` on `main`. All 23 problems from 2023/24–2025/26 were checked against official PDFs. Text, numbers and figures match. Answers extracted from solutions carry `otvet_iz_resheniya`.
 
 ## Workstreams
 

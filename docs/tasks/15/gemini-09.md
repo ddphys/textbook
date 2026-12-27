@@ -49,8 +49,8 @@ Use Topic only to locate problems. Never copy it into the transcription.
 
 ## Sequence
 
-1. **First reply, no problem text.** Give one line per problem in the format `id ;; найдена / не найдена ;; страница PDF`. Flag number or page mismatches. Wait for “start”.
-2. Transcribe 3–5 problems per reply in table order. Use one `text` code block starting with `@@@ ЧАТ 09, ЧАСТЬ k`. Wait for “continue” after each reply.
+1. **First reply, no problem text.** Give one line per problem in the format `id ;; найдена / не найдена ;; страница PDF`. Flag number or page mismatches. Wait for `начинай` (“start”).
+2. Transcribe 3–5 problems per reply in table order. Use one `text` code block starting with `@@@ ЧАТ 09, ЧАСТЬ k`. Wait for `дальше` (“continue”) after each reply.
 3. After the last problem put `@@@ ВСЁ` on its own line.
 
 Prefer three accurate problems to five with errors.

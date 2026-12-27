@@ -8,7 +8,7 @@ Check Gemini's transcription of Bauman MSTU's *Step into the Future* grade 11 ph
 
 ## Deliverable
 
-Return one downloadable `proverka-NN.txt` per `gemini-NN.txt`. If files are unavailable, send `text` code blocks, five problems per reply, waiting for “continue”.
+Return one downloadable `proverka-NN.txt` per `gemini-NN.txt`. If files are unavailable, send `text` code blocks, five problems per reply, waiting for `дальше` (“continue”).
 
 Begin with this report.
 

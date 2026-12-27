@@ -10,7 +10,7 @@ Return all Gemini replies to Claude in full and in order. Claude places files, b
 
 ## Gemini prompt (copy through end of file)
 
-```
+~~~
 Redesign the physics textbook site. The owner considers the previous model's work a generic AI site unrelated to the references. Use your judgment for aesthetics and usability within the requirements.
 
 Study references before code.
@@ -93,6 +93,6 @@ You cannot run the build. Another contributor will build and return errors. Take
 ````
 
 Use repository-relative paths and four backticks so ordinary code fences fit inside. Omit unchanged files and package-lock.json.
-3. If needed, stop between files with “To be continued. Remaining files — <list>”. I will reply “continue”.
-4. End the final message with “All files sent” and nothing else.
-```
+3. If needed, stop between files with `Продолжение следует: осталось <список файлов>` (“To be continued. Remaining files — <list>”). I will reply `дальше` (“continue”).
+4. End the final message with `Все файлы отправлены` (“All files sent”) and nothing else.
+~~~
