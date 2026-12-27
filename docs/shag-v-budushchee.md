@@ -1,110 +1,73 @@
-# Учебник «Шаг в будущее»: план
+# Step into the Future textbook plan
 
-Первый учебник проекта. Требования к виду и подаче — в [vision.md](vision.md), референсы — в [references.md](references.md).
+First project title. See [presentation requirements](vision.md) and [references](references.md).
 
-## Для кого и зачем
+## Audience and goal
 
-Ученик владельца, 11 класс, готовится к заключительному этапу олимпиады МГТУ им. Н. Э. Баумана «Шаг в будущее», профиль «Инженерное дело» (физика). **До финала около 3 месяцев** (со слов владельца на 2026-12-05).
+The owner's grade 11 student is preparing for BMSTU's *Step into the Future* Engineering final in physics. **About three months remain** (owner, 2026-12-05).
 
-**Финал 2026/27** (по [ответу ChatGPT](tasks/02-otvet.md#4-финал-202627) и словам владельца):
-- окно по регламенту — 20 января – 15 апреля 2027 года, точная дата не объявлена;
-- академический тур — комплексный билет по пяти предметам, но олимпиаду можно писать по одному из них. Ученик пишет физику, поэтому учебник готовит к туру целиком;
-- устройство физического билета 2026/27 ещё не объявлено. Ориентир — 2025/26: 5 задач, 4 + 8 + 10 + 12 + 16 = 50 баллов;
-- научный тур (рецензия 15 и защита проекта 35 баллов из 100) обязателен для диплома. Учебник его не закрывает, это отдельная подготовка.
-- **Механика:** на уровне ЕГЭ знает неплохо.
-- **Трудности:** МКТ и термодинамика, электродинамика.
+**2026/27 final** per [ChatGPT](tasks/02-otvet.md#4-финал-202627) and the owner.
 
-**Стартовый уровень.** Обычный сильный школьник. МКТ, термодинамику и электродинамику знает на уровне школьной программы и ЕГЭ. Ориентир — [кодификатор ЕГЭ по физике](https://fipi.ru/ege/demoversii-specifikacii-kodifikatory) текущего года:
-- **считаем известным:** всё, что есть в кодификаторе; повторяем коротко, когда нужно в задаче;
-- **учим с нуля:** всё сверх кодификатора — олимпиадные приёмы, нестандартные модели, нужная математика;
-- **упор** — на олимпиадную часть.
+- Regulations give January 20–April 15, 2027. Exact date unannounced.
+- The academic round combines five subjects but permits taking just one. The student chose physics, so the book covers the full academic round.
+- Physics format pending. Use 2025/26 as a guide, five problems worth 4 + 8 + 10 + 12 + 16 = 50 points.
+- A diploma also requires the research round (review 15, defense 35 out of 100). Prepare separately.
+- Mechanics is fairly strong at EGE level. Kinetic theory, thermodynamics and electrodynamics are harder.
 
-Нужно полноценное изучение, а не сборник прошлых лет:
-- вау-эффект и интерактив везде;
-- можно тихо, не спеша разобрать каждую задачу;
-- ученик сначала «впитывает» разобранную задачу: решение раскрывается по шагам, с объяснением каждого;
-- потом сам решает похожую. Если трудно, берёт подсказки, но каждая подсказка отмечается в его попытке;
-- готовое решение целиком не выдаётся.
+Assume a strong school student familiar with these areas at school and EGE level. Treat the current [physics EGE syllabus](https://fipi.ru/ege/demoversii-specifikacii-kodifikatory) as known. Briefly recall material when needed. Teach everything beyond it from scratch, emphasizing olympiad techniques, unusual models and necessary mathematics.
 
-## Тексты задач
+Provide thorough study, striking interactions throughout and time to explore each problem at leisure. First let students absorb a worked example, revealing and explaining one step at a time. Then offer a similar independent problem. Log each requested hint in that attempt. Never give the entire solution at once.
 
-Все найденные задачи 2012/13–2025/26 — в [`materials/shag-v-budushchee/text/`](../materials/shag-v-budushchee/text/README.md): индекс на 411 задач (276 уникальных) и тексты 2025/26 и 2024/25 дословно. Остальные годы ChatGPT переписывает так же ([задача 04](tasks/04-chatgpt-tekst-let.md)).
+<a id="тексты-задач"></a>
+## Problem texts
 
-В официальных материалах МГТУ есть ошибки: незамкнутый цикл, неверные числа, перепутанные формулы. Список — в [README текстов](../materials/shag-v-budushchee/text/README.md#найденные-ошибки-официальных-материалов). Официальный ответ поэтому не эталон: каждая задача перед учебником проходит проверку физики (п. 9 метода). Независимую проверку делает Gemini: для 2024–26 — [задача 05](tasks/05-gemini-fizika-2024-26.md).
+All problems found for 2012/13–2025/26 in [`materials/shag-v-budushchee/text/`](../materials/shag-v-budushchee/text/README.md) include an index of 411 entries (276 unique) and verbatim 2025/26 and 2024/25 texts. ChatGPT is transcribing remaining years ([task 04](tasks/04-chatgpt-tekst-let.md)).
 
-**Уникальные задачи по разделам:** механика 97, электродинамика 91, МКТ и термодинамика 53, оптика 19, квантовая физика 13, другое 3.
+BMSTU materials contain [errors](../materials/shag-v-budushchee/text/README.md#найденные-ошибки-официальных-материалов) including an open cycle, incorrect numbers and mixed-up formulas. Check each problem's physics before inclusion (method 9). Official answers can be wrong. Gemini checks independently ([task 05](tasks/05-gemini-fizika-2024-26.md) for 2024–26).
 
-## Исходник (прежний сборник)
+Unique problems by section — mechanics 97, electrodynamics 91, kinetic theory and thermodynamics 53, optics 19, quantum physics 13, other 3.
 
-Черновой HTML-сборник владельца «Шаг в будущее — полный тренажёр по физике (Инженерное дело, 11 класс, 2012–2025)». Данные из него вынуты в [`materials/shag-v-budushchee/source/`](../materials/shag-v-budushchee/source/README.md): задачи в `problems.json` и 102 картинки. Сам HTML (3 МБ) в репозиторий не кладём.
+## Earlier collection
 
-Всего 46 позиций:
+The owner's draft HTML trainer covered Engineering physics, grade 11, 2012–2025. Extracted data in [`materials/shag-v-budushchee/source/`](../materials/shag-v-budushchee/source/README.md) include `problems.json` and 102 images. Keep the 3 MB HTML outside Git.
 
-| Что | Годы | Сколько | В каком виде |
+| Type | Years | Entries (46 total) | Contents |
 | --- | --- | --- | --- |
-| Задачи текстом | 2022–23, 2023–24, 2024–25, по 2 варианта × 5 задач | 30 | Условие, ответ, решение, критерии баллов МГТУ, чертежи; у большинства числа для проверки ответа |
-| Полные варианты | 2012–2022 | 16 | Сканы билета и авторского решения МГТУ, по 50 баллов |
+| Text problems | 2022–23, 2023–24, 2024–25, each 2 variants × 5 | 30 | Statement, answer, solution, BMSTU scoring criteria, diagrams and usually numeric checks |
+| Complete papers | 2012–2022 | 16 | Scans of papers and BMSTU author solutions, 50 points each |
 
-**Разделы по 30 текстовым задачам:**
+Of 30 text problems, 12 cover electrodynamics, 8 mechanics, 4 optics, 4 thermodynamics and kinetic theory, 2 quantum physics.
 
-| Раздел | Задач |
-| --- | --- |
-| Электродинамика | 12 |
-| Механика | 8 |
-| Оптика | 4 |
-| Термодинамика и МКТ | 4 |
-| Квантовая физика | 2 |
+Papers in 2022–26 award 4, 8, 10, 12 and 16 points. The collection's uniform 10 points in 2024–25 was corrected. Original timer 3 h 55 min matches general 2026/27 regulations.
 
-Варианты 2022–26 весят 4, 8, 10, 12 и 16 баллов. В сборнике у 2024–25 стояло по 10, это исправлено. Таймер в исходнике — 3 ч 55 мин, как в общем регламенте 2026/27.
+- Transcribe the 16 image-only papers before analyzing ideas. They likely contain more kinetic theory, thermodynamics and electrodynamics.
+- Same-year variants pair nearly identical problems with changed numbers. The circuit in 2022–23 variant 1 no. 2 recurs in 2023–24 variant 1 no. 1 (E = 240 V, R = 30 Ω).
+- Check BMSTU PDF and olimpiada.ru links in `sourceUrl` and `archiveLinks`.
+- The collection lacks 2015–16, 2020–21 and 2025–26 and has partial variants elsewhere. Consult the full index. No 2013–14 tasks found anywhere. Include earlier Engineering specializations Technology and Engineering and Professor Zhukovsky.
+- The compiler wrote the 2024–25 solutions. Official solutions and criteria are in `IDPH11.zip` and [2425.md](../materials/shag-v-budushchee/text/2425.md).
+- **2024–25 variant 1 no. 3.** At $V_D = 0{,}1$ m³, the adiabat from C gives ≈211 kPa at D, but D→A is labeled isobaric at 200 kPa. The cycle fails to close. The collection takes $T_D$ from the adiabat and obtains $\eta/\eta_К \approx 0{,}30$. Closing the cycle ($V_D \approx 0{,}104$ m³) gives ≈0.32. The official statement contains the error. BMSTU obtained 0.35 by omitting negative work. Include only with a corrected-statement label.
 
-**Что надо знать про исходник:**
-- **Сканы не разобраны.** Условия 16 полных вариантов есть только картинками. Их нужно прочитать и переписать текстом, чтобы задачи попали в разбор по идеям. Видимо, там больше задач на МКТ, термодинамику и электродинамику.
-- **Повторы.** Варианты одного года — пары почти одинаковых задач с другими числами. Задача 2022–23, вариант 1, № 2 совпадает по схеме с 2023–24, вариант 1, № 1 (E = 240 В, R = 30 Ом).
-- **Проверить ссылки.** Ссылки на официальные PDF МГТУ и olimpiada.ru указаны в `sourceUrl` и `archiveLinks`, их стоит проверить.
-- **Неполный архив.** В сборнике нет годов 2015–16, 2020–21 и 2025–26, а в остальных есть только часть вариантов. Полный список — в индексе. За 2013–14 заданий не нашлось нигде. «Техника и технологии» и «Профессор Жуковский» — прежние специализации «Инженерного дела», их задачи годятся.
-- **Решения 2024–25 в сборнике не официальные:** их написал сборщик. Официальные решения и критерии есть в `IDPH11.zip`, текст — в [2425.md](../materials/shag-v-budushchee/text/2425.md).
-- **Ошибка в данных 2024–25, вариант 1, № 3.** При $V_D = 0{,}1$ м³ давление в D по адиабате из C ≈ 211 кПа, а D→A названа изобарой при 200 кПа: цикл не замыкается. Сборник берёт $T_D$ из адиабаты и получает $\eta/\eta_К \approx 0{,}30$. Если замкнуть цикл ($V_D \approx 0{,}104$ м³), выходит ≈ 0,32. Ошибка есть в официальном условии. Официальный ответ МГТУ — 0,35, и он получен по формуле без отрицательных работ. В учебник задача идёт только с пометкой «условие исправлено».
+<a id="метод"></a>
+## Method
 
-## Метод
+Owner and three-model panel decisions, 2026-12-05 ([plan](plan.md#откуда-эти-решения)).
 
-Решения владельца и совета трёх моделей 2026-12-05 (см. [план](plan.md#откуда-эти-решения)).
+1. **Complete data first.** [Coverage checked](tasks/02-chatgpt-arhiv.md), [index ready](tasks/03-chatgpt-indeks.md), [remaining transcriptions underway](tasks/04-chatgpt-tekst-let.md).
+2. **One spread per transferable idea.** Replace the earlier scenario list with a glossary. A vessel in water or lenses in a medium are scenarios. Techniques include modeling a ring with a tiny gap as a complete ring plus an opposite point charge, using $N = 0$ at separation, and counting only incoming heat in the efficiency denominator.
+3. **Closed glossary.** Draft about 25 ideas from problems for owner approval. Annotators choose only listed ideas and propose additions separately. Mark EGE syllabus items as EGE basics without subdividing them.
+4. Rank by frequency × points × student weakness, weighting recent years more heavily. Expect kinetic theory, thermodynamics and electrodynamics first.
+5. Include a prediction, live model, 3–6 short checked drills, composite problem, olympiad problems where the technique is key, and summary card.
+6. **Pair olympiad problems.** Reveal one walkthrough in place by BMSTU scoring steps (e.g. 2 points for this step). Use the other same-year variant independently with escalating, logged hints. Follow the spread with an unfamiliar problem without hints or a topic label to test unaided model selection.
+7. **Depth.** A — 15–20 full walkthroughs with traps and live models. B — remaining recent problems with scoring steps, hints and answer checks. C — older scans with statement, answer check and author solution by step.
+8. Mark each problem as official (year, variant, number, link) or original.
+9. Check official problems against BMSTU answers. For original problems obtain two blind solutions by different models without the key, plus SymPy and numerical modeling. Record every discrepancy. Never silently correct one.
 
-1. **Сначала полнота данных.** Полнота проверена ([задача 02](tasks/02-chatgpt-arhiv.md)), индекс готов ([задача 03](tasks/03-chatgpt-indeks.md)). Остальные годы переводятся в текст ([задача 04](tasks/04-chatgpt-tekst-let.md)).
-2. **Единица учебника — разворот-идея,** а не тема и не отдельная задача. Идея — переносимый приём, например:
-   - кольцо с малым вырезом = целое кольцо + точечный заряд обратного знака;
-   - условие отрыва $N = 0$;
-   - КПД считается только по полученной теплоте.
+## Stages
 
-   Сюжет («сосуд в воде», «линзы в среде») — это не идея. Прежний список «идей» был списком сюжетов, его заменит словарь.
-3. **Закрытый словарь идей.** Черновик (~25 идей) составляется по задачам и утверждается владельцем. Разметчики выбирают идеи только из словаря, новую предлагают отдельной строкой. Всё, что есть в кодификаторе ЕГЭ, помечается «база ЕГЭ» и не дробится.
-4. **Порядок разворотов:** частота идеи × баллы × слабость ученика, с большим весом свежих лет. Ориентир — МКТ, термодинамика и электродинамика первыми.
-5. **Состав разворота:**
-   - «угадай сейчас»;
-   - живая модель;
-   - 3–6 коротких задач на приём с проверкой;
-   - составная задача;
-   - олимпиадные задачи, где приём ключевой;
-   - карточка-итог.
-6. **Олимпиадная задача — пара.**
-   - Одна задача пары разбирается: шаги совпадают с критериями МГТУ («этот шаг стоит 2 балла»), каждый шаг раскрывается по месту.
-   - Вторая (варианты одного года как раз идут парами) решается самостоятельно; подсказки по нарастающей, каждая отмечается.
-   - После разворота — незнакомая задача без подсказок и без названия темы: так проверяется, выбирает ли ученик модель сам.
-7. **Уровни проработки.**
-   - А — 15–20 задач: полный пошаговый разбор с ловушками и живой моделью.
-   - Б — остальные задачи последних лет: шаги по критериям, подсказки, проверка ответа.
-   - В — старые сканы: условие, проверка ответа, авторское решение по пунктам.
-8. **Происхождение.** У каждой задачи пометка: официальная (год, вариант, номер, ссылка) или авторская.
-9. **Проверка физики по уровням.**
-   - Официальные задачи — сверка с ответом МГТУ.
-   - Авторские — два «слепых» решения разными моделями без эталона, плюс sympy и численная модель.
-   - Расхождения записываются, а не исправляются молча.
+See the shared [plan](plan.md) for stages, assignments and order.
 
-## Этапы
+## Constraints
 
-Этапы, исполнители и порядок задач — в общем [плане](plan.md).
-
-## Ограничения
-
-- Только компьютер (см. [vision.md](vision.md#формат)).
-- Имя ученика, его ответы и фото в репозиторий не записываем.
-- Сканы и картинки — до 300 КБ каждая. Схемы, которые рисуем сами, — SVG или кодом.
+- [Desktop only](vision.md#формат).
+- Never commit student names, answers or photos.
+- Limit scans and images to 300 KB each. Draw our diagrams in SVG or code.
