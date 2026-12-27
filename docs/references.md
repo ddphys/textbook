@@ -1,166 +1,143 @@
-# Референсы
+# References
 
-Что владелец показал как образец и что из этого брать. Собрано 2026-12-05. Выводы — в [vision.md](vision.md).
-Скриншоты лежат в [references/](references/). Сами исходники (HTML-презентации, PDF) в репозиторий не кладём: они крупные, а часть — чужие.
+Examples the owner shared and what to borrow, collected 2026-12-05. See [conclusions](vision.md) and [screenshots](references/). Keep original HTML presentations and PDFs out of Git because of size and third-party ownership.
 
-## Капля с колеса — главный образец подачи
+## A Drop from a Wheel — main teaching model
 
-![Капля с колеса](references/kaplya-s-kolesa.jpg)
+![A Drop from a Wheel](references/kaplya-s-kolesa.jpg)
 
-HTML-урок (исходник у владельца). Это страница с шестью блоками, а не слайды: скорость точки обода → годограф → полёт капли → веер капель → наклон → задача.
-- **Как устроен блок:** шаги переключаются кнопками ◂ ▸ и «все». Есть ползунки («точка A на ободе», «угол наклона») и кнопки «пустить каплю».
-- **Задача в конце:** решение в три пронумерованных строки, ответ в зелёной рамке.
+The owner holds this HTML lesson. Six sections on one page cover rim point velocity → hodograph → droplet flight → spray → slope → problem. Each section offers ◂ ▸ and All controls for steps, sliders for point A on the rim and slope angle, and buttons to release a drop. The final solution takes three numbered lines with a green box around the answer.
 
-Владельцу очень нравится. **Единственная претензия:** всё слишком крупное — стрелки, шрифт, рисунки. Будто презентация боится мелких деталей. Брать как основу, но плотнее и мельче.
+The owner loves this example with one reservation. Arrows, type and drawings are oversized, as if the presentation feared small details. Use a smaller, denser version as the foundation.
 
-## Трение покоя на пределе
+## Limiting static friction
 
-![Трение покоя](references/trenie-pokoya.jpg)
+![Static friction](references/trenie-pokoya.jpg)
 
-HTML-презентация урока для группы (исходник у владельца). Внутри KaTeX и three.js, шрифт Mulish, светлый плоский стиль, у каждого слайда заметки преподавателя.
+The owner holds this group lesson deck. It uses KaTeX, three.js, Mulish, light flat styling and teacher notes per slide.
 
-**Что ценно:**
-- три задачи ЕГЭ на одну идею: стенка, поворот, диск;
-- схема «трение покоя / скольжения» строится по шагам;
-- модели с ползунком и срывом;
-- переключатель покрытия «сухой асфальт / мокрый / снег / лёд»;
-- силы на рисунке появляются по шагам, у каждого шага свой вопрос;
-- слова-маркеры предела («минимальный», «не соскальзывает»);
-- чек-лист «что уже получается» в конце.
+Borrow the three EGE problems on one idea (wall, turn, disk), progressive static versus sliding friction diagram, sliders showing slip onset, surface selector (dry asphalt, wet asphalt, snow, ice), one question per force revealed, clues to limiting conditions (“minimum”, “doesn't slip”) and a final skills checklist. Avoid slides, oversized elements and school styling.
 
-**Что не нравится:** слайды, крупные элементы, школьный вид.
+## Instagram cards (Prayas Concept Classes)
 
-## Карточки из Instagram (Prayas Concept Classes)
+![Cards](references/instagram-cards.jpg)
 
-![Карточки](references/instagram-cards.jpg)
-
-Одна идея на карточку: формула и маленькая анимированная картинка (центростремительное ускорение, маятник, гармонические колебания). Нравятся мягкое свечение, приглушённый тёмный фон и цвета. Подходят для карточек повторения и для настроения тёмной темы.
+One idea per card. Pair a formula with a small animation of centripetal acceleration, a pendulum or harmonic oscillations. The owner likes the soft glow, muted dark background and colors. Useful for review cards and dark theme mood.
 
 ## Newton's Lab — https://newtons-lab.netlify.app/
 
 ![Newton's Lab](references/newtons-lab.jpg)
 
-Учебник с 3D для 12–15 лет (Lesson2Play). Устроен так:
-- 3D-класс со столом и книгами по темам;
-- «книга с объёмными вставками», которая листается в 3D;
-- лаборатория с целью «доведи тележку до датчика ровно за 2,00 с ± 0,10». Есть приборы, таблица попыток, станции и звук.
+Lesson2Play's 3D textbook for ages 12–15 runs locally on a custom WebGL2 engine. A 3D classroom has a desk and topic books. A pop-up book turns pages in 3D. In the lab, get a cart to the sensor in 2.00 s ± 0.10, with instruments, attempt history, stations and sound.
 
-Движок WebGL2 самописный, работает из файла.
+Borrow the goal with tolerance, instruments, attempt table and sense of wonder. Avoid a page-turning book with little to learn, generic emoji, pills and gradient branding, and locked stations.
 
-**Брать:** игровую цель с допуском, приборы, таблицу попыток, общее ощущение «вау».
-**Не брать:**
-- учиться там почти нечем: 3D-книга листается, а содержания мало;
-- оформление местами нейрослоп (эмодзи, «таблетки», градиентный логотип);
-- замки на станции.
+<a id="сайт-ddphysru--главный-образец-вида"></a>
+## ddphys.ru — main visual model
 
-## Сайт ddphys.ru — главный образец вида
+The owner chose the main site (`ddphys/edu`, https://ddphys.ru/) for fonts, palette and controls. Give the textbook its own page composition.
 
-Основной сайт владельца (репозиторий `ddphys/edu`, адрес https://ddphys.ru/). Владелец выбрал этот сайт как отправную точку для шрифтов, палитры и элементов управления. У учебника своя композиция страниц.
+![Catalog](references/edu-katalog.jpg)
+![Course page](references/edu-kurs.jpg)
+![Lesson header](references/edu-urok-shapka.jpg)
+![Homework cover](references/edu-dz-oblozhka.jpg)
+![Homework problems](references/edu-dz-zadachi.jpg)
+![Formula reference](references/edu-formuly.jpg)
 
-![Каталог](references/edu-katalog.jpg)
-![Страница курса](references/edu-kurs.jpg)
-![Шапка урока](references/edu-urok-shapka.jpg)
-![Обложка домашнего задания](references/edu-dz-oblozhka.jpg)
-![Задачи домашнего задания](references/edu-dz-zadachi.jpg)
-![Справочник «Формулы»](references/edu-formuly.jpg)
+Borrow these features.
 
-**Что брать:**
-- **Плакатная шапка.** Насыщенный синий блок во всю ширину окна, крупный заголовок, под ним крупные числа-счётчики с подписями капителью. У урока на фоне — огромный бледный номер.
-- **Шрифты.** Заголовки — Unbounded (широкий, жирный, современный), текст — Manrope или системный гротеск, формулы и буквы на рисунках — STIX Two Text.
-- **Плоские скруглённые плашки** (радиус 12–16 px) на белом листе, светло-голубая заливка, без теней и рамок.
-- **Кнопки-пилюли.** Главная — синяя или белая на синем, вторичные — тихий текст.
-- **Строки-списки** с крупным номером, названием, подписью и тонкой зелёной полосой прогресса.
-- **Цветные величины в справочнике** «Формулы»: одна и та же величина одного цвета в формуле и в тексте, по щелчку — смысл и единица.
-- **Отклик:** зелёный — решено, полосы прогресса дорастают плавно, анимации только прозрачностью и сдвигом.
+- Full-width saturated blue banner with large title, large counters with small-cap labels and a huge pale lesson number in the background.
+- Wide bold modern Unbounded headings, Manrope or system sans serif body, STIX Two Text for formulas and diagram lettering.
+- Flat light blue panels on white with 12–16 px radii, no shadows or borders.
+- Pill buttons, primary blue or white on blue and secondary quiet text.
+- List rows with a large number, title, subtitle and thin green progress bar.
+- Consistent quantity colors in formulas and prose. Click for meaning and units.
+- Green for solved. Fill progress bars smoothly. Animate only opacity and translation.
 
-Код: палитра — `src/styles.css` (блок `:root` и палитра страниц ученика), шапка — `src/components/Poster.jsx`, оформление — `docs/guides/design.md`, справочник — `formuly/`.
+See `src/styles.css` (`:root` and student palette), `src/components/Poster.jsx` for headers, `docs/guides/design.md` and `formuly/` for the reference.
 
-## Отбор образцов (задача 10)
+<a id="отбор-образцов-задача-10"></a>
+## Selecting examples (task 10)
 
-Списки: [ChatGPT](tasks/10-otvet-chatgpt.md), [Gemini](tasks/10-otvet-gemini.md). Почти всё в них владелец назвал «уродским калом».
+The owner dismissed nearly everything on the [ChatGPT](tasks/10-otvet-chatgpt.md) and [Gemini](tasks/10-otvet-gemini.md) lists as ugly crap (“уродским калом”).
 
-**Мерило — оценка владельца (2026-12-05):** Brilliant — хорошо; Фоксфорд — хорош как нейтральный сайт; Red Blob Games — плохо. Значит, нужен продуктовый вид: отполировано, светло, современно. Самодельные академические и любительские страницы не годятся, даже если интерактив в них умный.
+**Owner benchmark, 2026-12-05.** Brilliant is good, Foxford a good neutral site and Red Blob Games poor. Aim for a polished, light, modern product. Avoid homemade academic and hobby pages even with clever interactions.
 
-**Что Claude открыл и снял скриншотами (1440×900):**
+Claude's 1440×900 screenshot survey follows.
 
-| Сайт | Вывод | Что взять |
+| Site | Verdict | Takeaway |
 | --- | --- | --- |
-| brilliant.org | Да, главный образец | Тёплый светлый фон, крупный заголовок с курсивом, задачи — плавающими карточками-экранами, зелёная главная кнопка, много воздуха |
-| apple.com/airpods-pro | Да, по ритму | Чередование: огромный заголовок → предмет крупно на пустом поле → текст двумя колонками; липкая подвкладка разделов |
-| stripe.dev | Да, по типографике | Огромный гротеск, моноширинные метки, тонкие линии, рисунки в рамке «FIG. 1» |
-| play.date | Да, по смелости цвета | Целые экраны одного яркого цвета, крупный продукт, короткие абзацы |
-| quantum.country | Частично | Вопросы-карточки для повторения прямо в тексте и шкала запоминания сбоку; вид обычной книжной страницы |
-| learningsynths.ableton.com | Частично | Первое действие на первом экране («потяни — услышишь»); вид слишком голый |
-| joshwcomeau.com | Частично | Модели в тексте, оглавление справа с текущим разделом, звук; мультяшные иллюстрации не брать |
-| pudding.cool (yard-sale, teenagers) | Частично | Приём «сначала один человек, потом сотня»; вид — журнальный комикс, не наш |
-| eyes.nasa.gov | Только для 3D | Живая 3D-сцена как материал |
-| mathigon.org | Нет | Главная — фракталы и отзывы, курс — малиновая боковая колонка; устарело |
-| ncase.me (trust, polygons), seeing-theory | Нет | Рисованно-любительский или архивный вид |
-| foxford.ru | Не открылся | Сайт закрыт для зарубежных адресов; владелец считает его хорошим нейтральным образцом |
+| brilliant.org | Main model | Warm light background, big heading with italics, floating task screens, green primary button and ample space |
+| apple.com/airpods-pro | Rhythm | Huge title → close-up in empty space → two text columns. Sticky section navigation |
+| stripe.dev | Typography | Huge sans serif, monospace labels, fine rules and framed FIG. 1 drawings |
+| play.date | Bold color | Full screens in one bright color, large product, short paragraphs |
+| quantum.country | Partial | Inline review cards and a side retention scale. Ordinary book layout |
+| learningsynths.ableton.com | Partial | Drag to hear on the first screen. Too bare |
+| joshwcomeau.com | Partial | Inline models, right contents highlighting the current section and sound. Skip cartoons |
+| pudding.cool (yard-sale, teenagers) | Partial | Start with one person, then a hundred. Skip magazine comic styling |
+| eyes.nasa.gov | 3D only | Live scene as subject matter |
+| mathigon.org | No | Dated fractals, testimonials and raspberry course sidebar |
+| ncase.me (trust, polygons), seeing-theory | No | Amateur drawings or dated appearance |
+| foxford.ru | Inaccessible | Blocks foreign addresses. Owner's neutral example |
 
-**Оценки владельца по сайтам, которые Claude не открыл (2026-12-05):**
+**Owner ratings before Claude opened these sites, 2026-12-05**
 
-| Сайт | Оценка | Что брать |
+| Site | Rating | Takeaway |
 | --- | --- | --- |
-| [Quanta — How We Came to Know Earth](https://quantaseries.quantamagazine.org/) | Хорошо, «анимации отличные» | Тот самый вау-эффект. Такие сцены — везде, где уместно, хоть в каждой задаче: затраты не ограничение (владелец 2026-12-05) |
-| [R2D3 — машинное обучение](https://r2d3.us/visual-intro-to-machine-learning-part-1/) | Отлично | Рассказ прокруткой: одна и та же картинка перестраивается шаг за шагом вслед за текстом |
-| [Wooting 80HE](https://wooting.io/wooting-80he) | Понравился | Продуктовая страница |
-| [ABC News — цены на бургеры](https://www.abc.net.au/news/2024-08-05/cost-of-living-interest-rates-burgers/104156654) | Норм, хорошо доносит идею | Объяснение через один знакомый предмет |
-| [The Pudding — карманы](https://pudding.cool/2018/08/pockets/) | Норм, хорошо доносит идею | Сравнение наложением, измерения прямо на предмете |
-| [Getty — Persepolis Reimagined](https://persepolis.getty.edu/) | Без оценки | — |
+| [Quanta — How We Came to Know Earth](https://quantaseries.quantamagazine.org/) | Good, excellent animation (“анимации отличные”) | Use striking scenes wherever helpful, even every problem. Cost is no constraint (owner, 2026-12-05) |
+| [R2D3 — machine learning](https://r2d3.us/visual-intro-to-machine-learning-part-1/) | Excellent | One graphic changes stepwise with scrolling text |
+| [Wooting 80HE](https://wooting.io/wooting-80he) | Liked | Product page |
+| [ABC News — burger prices](https://www.abc.net.au/news/2024-08-05/cost-of-living-interest-rates-burgers/104156654) | Fine, clear | Explain through one familiar object |
+| [The Pudding — pockets](https://pudding.cool/2018/08/pockets/) | Fine, clear | Overlay comparisons, measure directly on the object |
+| [Getty — Persepolis Reimagined](https://persepolis.getty.edu/) | Unrated | — |
 
-**Как сделаны понравившиеся образцы** (Claude открыл их 2026-12-05, пролистал и проверил, какие библиотеки загружены):
+**Implementation survey.** Claude scrolled the examples and checked loaded libraries on 2026-12-05.
 
 ![Quanta](references/quanta.jpg)
 
-- **Quanta — How We Came to Know Earth.** Через весь рассказ проходит один 3D-объект: низкополигональная Земля в центре экрана. При прокрутке он перестраивается по главам: облака и данные на орбите, кубики «модели климата», клетка-микроб, раскалённая Венера, Земля с городами. Модели — отдельные glb-файлы с Draco-сжатием (0,9–4 МБ), сделаны в 3D-редакторе. Слева заголовок главы и короткий текст, справа оглавление с подсветкой текущей главы. Вступление — по одной фразе на экран поверх размытой Земли, ключевые слова оранжевым. Тёмный фон, звёзды, заголовки с засечками. Техника: three.js, GSAP с ScrollTrigger и Flip, плавная прокрутка Lenis, сборка в Webflow.
-  - **Нам:** один сквозной объект на разворот, который меняется вслед за ходом решения: мост → силы на машине → N = 0 → полёт. Это ровно путь из видения: Blender → glTF → three.js.
+**Quanta — How We Came to Know Earth.** A central low-poly Earth transforms by chapter on scroll. Clouds and orbital data, climate model cubes, microbial cell, incandescent Venus and Earth with cities. Separate Draco-compressed GLB models (0.9–4 MB) from a 3D editor. Chapter title and brief text left, contents highlighting the chapter right. Intro phrases appear one per screen over blurred Earth with orange keywords. Dark star field, serif headings. Webflow, three.js, GSAP ScrollTrigger and Flip, Lenis smoothing.
+
+Try one evolving object per spread. Bridge → forces on car → N = 0 → flight. Follow Blender → glTF → three.js.
 
 ![R2D3](references/r2d3.jpg)
 
-- **R2D3 — машинное обучение.** Одни и те же точки данных при прокрутке перестраиваются из картинки в картинку: матрица графиков → один график → гистограмма с порогом → дерево решений → точки стекают по дереву → полосы точности. Текст коротким столбиком чередуется слева и справа, картинка всегда рядом. Белый фон, тонкий гротеск, два цвета. Техника: D3, SVG и Canvas.
-  - **Нам:** одни и те же тела, силы и числа не перерисовываются заново, а переходят из вида в вид. Пример: вектор сил превращается в уравнение, уравнение в график N(v).
+**R2D3 — machine learning.** Scrolling rearranges the same data points from a plot matrix to one plot, threshold histogram, decision tree, points flowing down the tree and accuracy bars. Narrow text switches sides beside the graphic. White background, thin sans serif and two colors. D3, SVG and Canvas.
+
+Carry the same bodies, forces and numbers between views. Transform a force vector into an equation, then an N(v) graph.
 
 ![ABC](references/abc-burger.jpg)
 
-- **ABC — цены на бургеры.** График прилипает к экрану, а поверх него едут текстовые карточки. Каждая карточка что-то добавляет к графику: точку, линию, затенённый период. Знакомый предмет — бургер — служит точкой на графике, его ингредиенты — линиями. Названия в тексте сделаны плашками с иконкой и служат легендой графика прямо в тексте. Техника: Next.js, SVG.
-  - **Нам:** формула или рисунок прилипает к экрану, а шаги разбора едут поверх и по одному добавляют в него силы и подписи. Величины в тексте — плашками того же цвета, что на рисунке, как в справочнике «Формулы» на ddphys.ru.
+**ABC — burger prices.** Text cards scroll over a pinned graph, adding points, lines and shaded periods. A burger marks a point and ingredients become lines. Inline labels with icons double as the legend. Next.js and SVG.
+
+Pin the formula or drawing and add forces and labels one by one as steps scroll over it. Match quantity label colors to the drawing as in the ddphys.ru formula reference.
 
 ![Pudding](references/pudding-pockets.jpg)
 
-- **The Pudding — карманы.** 80 контуров наложены друг на друга полупрозрачно, при прокрутке из них собираются средний женский и средний мужской, потом они совмещаются с размерами. Дальше — «примерь»: выбираешь предмет (телефон, ладонь) и видишь, влезает ли он. Техника: D3, SVG.
-  - **Нам:** наложение многих траекторий или случаев и среднее из них; проверка «влезает ли» как вопрос ученику.
+**The Pudding — pockets.** Scrolling combines 80 translucent outlines into average women's and men's pockets, then overlays dimensions. Choose an object (phone or hand) to see if it fits. D3 and SVG.
+
+Overlay many trajectories or cases and their average. Ask students if something fits.
 
 ![Wooting](references/wooting.jpg)
 
-- **Wooting 80HE.** Продуктовая страница: крупные фото продукта на светло-сером, короткие крупные заголовки, плашки со скруглением, анимации короткими видео (webm), переключатели вариантов («угол 2,8° / 6° / 10°»). Шрифт Figtree. Техника: Next.js.
-  - **Нам:** переключатель условий, который сразу меняет картинку; светлая продуктовая подача.
+**Wooting 80HE.** Large product photos on light gray, short oversized headings, rounded panels, short WebM animations, variant switches (2.8° / 6° / 10°), Figtree and Next.js. Borrow the light product styling and instant visual response to changed conditions.
 
-- **Getty — Persepolis Reimagined.** Кинематографичное вступление: заранее отрендеренные видео с туманом (mp4), по одной фразе на экран, затем крупное название и кнопка «Войти»; есть кнопка звука. Прокрутка перехвачена колёсиком, обычной прокрутки нет.
-  - **Нам:** заранее отрендеренное видео из Blender — дешёвый путь к вау там, где живая 3D-сцена не нужна.
+**Getty — Persepolis Reimagined.** Cinematic intro with pre-rendered MP4 fog, one phrase per screen, large title, Enter and sound buttons. Captures the wheel, disabling standard scrolling. Pre-rendering in Blender can deliver impact cheaply where live 3D adds little.
 
-**Общий вывод.** У всех понравившихся сайтов один приём: **один объект на экране, который меняется, пока ученик листает**, а текст короткими порциями идёт рядом или поверх. Это и есть чередование из видения: порция текста — изменение общей картины.
+**Common pattern.** Keep one changing object on screen while short passages scroll beside or over it. Each passage changes the whole picture.
 
-Не открылись из среды Claude или открылись без картинок: Kontinentalist, OP-1, Framework, Getty, Rijksmuseum, neal.fun. Сайты только из списка ChatGPT Claude не открывал.
+Kontinentalist, OP-1, Framework, Getty, Rijksmuseum and neal.fun failed to open or lacked images in Claude's environment. Claude skipped sites exclusive to ChatGPT's list.
 
-## Тренажёр «Сила трения» на сайте edu
+## Friction trainer on edu
 
-Репозиторий `ddphys/edu`: код в `src/trainers/`, план в `docs/trainer-friction.md`, макеты в `docs/trainer-friction-mockups/`. Владелец считает его прообразом учебника.
+The owner sees this as the prototype. In `ddphys/edu` see `src/trainers/`, `docs/trainer-friction.md` and `docs/trainer-friction-mockups/`.
 
-**Как устроен:**
-- задания собираются из шаблонов, из ~40 шаблонов получаются сотни вариантов;
-- ответ в два шага: тип трения, потом направление;
-- есть ловушки на типичные ошибки, ошибка возвращается позже в зеркальном виде;
-- разбор идёт по одному алгоритму, в нём переключатель «из класса / сидим на доске».
+About 40 templates produce hundreds of variants. Students identify friction type, then direction. Traps expose common errors and mistakes return later in mirror image. One walkthrough procedure includes a switch between classroom and board rider perspectives.
 
-Для сайта выбран макет B2: крупные игровые карточки под телефон. Тёмный «чертёж» (макет C) тогда отклонили. Для учебника под компьютер крупность B2 не нужна. Макет C ближе к личной версии владельца.
+The site chose B2, large game cards for phones, and rejected the dark blueprint C. Desktop textbook pages need less scale than B2. C better suits the owner's personal version.
 
-## Ещё направления (предложение агента)
+## Other directions proposed by the agent
 
-- **Интерактивные статьи Бартоша Цехановского** (ciechanowski.me). Длинный текст с десятками маленьких живых моделей, тонкие линии. Ближе всего к «Капле без страха мелкости».
-- **Энциклопедии DK и «Как это работает» (Маколей).** Разворот, разрезы, выноски. Владелец вспомнил подобные энциклопедии из детства как образец.
-- **Игры:**
-  - Zachtronics: гистограмма решений;
-  - Outer Wilds: журнал открытий вместо полоски прогресса;
-  - разбор шахматной партии: оценка каждого шага решения.
-- **Технический чертёж и измерительные приборы** как визуальный язык.
+- Bartosz Ciechanowski (ciechanowski.me). Long articles, dozens of small live models and fine lines. Closest to *A Drop* without fear of detail.
+- DK encyclopedias and Macaulay's *The Way Things Work*. Spreads, cutaways and callouts. The owner recalled similar childhood encyclopedias.
+- Games. Zachtronics solution histograms, Outer Wilds discovery journal in place of a progress bar and chess game analysis rating each step.
+- Technical drawing and measuring instruments as a visual language.

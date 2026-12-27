@@ -1,119 +1,98 @@
-# Общий учебник: видение и требования
+# Shared textbook vision and requirements
 
-> **2026-12-13: формат изменён.** Владелец решил делать не учебник, а задачник к олимпиаде с картой задач по идеям ([договорённость](../AGENTS.md#договорённости), [задача 15](tasks/15-chatgpt-zadachnik.md)). Разделы ниже о главах, разворотах, «О чём глава» и «Шпаргалке» описывают прежний формат. Требования к виду, карте знаний и масштабу на компьютере остаются в силе.
+> **Format changed on 2026-12-13.** The owner chose an olympiad problem book with a map organized by idea ([agreement](../AGENTS.md#договорённости), [task 15](tasks/15-chatgpt-zadachnik.md)). Chapters, spreads, chapter previews and cheat sheets below describe the earlier format. Visual, knowledge map and desktop scale requirements remain in force.
 
-Решения и предпочтения владельца, собранные 2026-12-05 из разговора с ним. Пометка «предложение агента» означает, что владелец это ещё не утвердил.
-Референсы с картинками — в [references.md](references.md). Первый учебник — [«Шаг в будущее»](shag-v-budushchee.md). Общий план работ и кто что делает — [plan.md](plan.md).
-Личная версия владельца со своими предпочтениями ведётся отдельно, в `ddphys/project1000` (`docs/vision.md`). Отличия — в таблице в конце.
+Owner decisions and preferences from the 2026-12-05 conversation. Agent proposals await owner approval. See [illustrated references](references.md), [Step into the Future](shag-v-budushchee.md), our first title, and the [plan and responsibilities](plan.md). The owner's personal version lives in `ddphys/project1000` (`docs/vision.md`). See the comparison below.
 
-## Суть
+## Purpose
 
-Интерактивный HTML-учебник для учеников владельца. Это не слайды и не сборник задач с готовыми решениями, а учебник, который приятно открыть, изучать и в котором приятно решать: вау-эффект, интерактив везде, материал раскрывается постепенно.
+Give the owner's grade 10–11 students preparing for the Unified State Exam (EGE) or olympiads an interactive HTML textbook they enjoy opening, studying and solving problems in. Surprise them, let them interact throughout and reveal material gradually. Aim for a mature look. Avoid slide decks, collections of ready-made solutions and childish school styling.
 
-Читатель — ученик 10–11 класса, который готовится к ЕГЭ или олимпиаде. Подача взрослая, без «детского» и «школьного» вида.
+<a id="карта-знаний-и-маршруты"></a>
+## Knowledge map and routes
 
-## Карта знаний и маршруты
+Owner requirement for all courses, December 12, 2026. Show key topics and connections on the first screen. Zoom into a topic to see techniques, problems and experiments. Within a walkthrough, show which results support a conclusion. Let students work back from a question to missing data and return. At every level show location, connections and the way back up.
 
-Требование владельца от 12 декабря 2026 года для всех курсов. Ученик с первого экрана видит ключевые темы и связи. При входе в тему меняется масштаб. Становятся видны приёмы, задачи и опыты. Внутри разбора можно увидеть, из каких результатов следует нужный вывод, пойти от вопроса к недостающим данным и вернуться. На каждом уровне должно быть понятно, где я, что здесь связано и как подняться обратно.
+Knowledge forms a network. On one map students can explore a topic in depth, circle through several topics and revisit them, or follow a linear route. Change the task on each return. Recall the method unaided, apply it in new conditions or test its limits. Each connection must represent a specific skill useful elsewhere.
 
-Знания образуют сеть. По одной и той же карте ученик вправе пройти тему вглубь или обойти несколько тем и вернуться к ним на следующем круге. При возвращении меняется задание — вспомнить ход без подсказок, применить его в новых условиях, проверить границу применимости. Последовательный путь остаётся доступным по выбору. Основание для связи — конкретное умение, которое пригодится в другом месте.
+Center the lesson on a problem. Explain and visualize where questions arise. Let content dictate form. A board can show lines of reasoning converging. An experiment can test a prediction by varying one condition. One drawing may suffice for a short derivation.
 
-В центре занятия стоит задача. Объяснение и визуализация нужны в той точке решения, где у ученика появляется вопрос. Форму выбираем по содержанию. Например, на доске уместно показать сходящиеся ветви рассуждения, в опыте — дать изменить одно условие и проверить предсказание. Для короткого вывода может хватить одного рисунка.
+[First trial and criteria](nodes/experiment.md). Nesting means changing the level of detail. Planets were an analogy. The overview should already show older students the problem and how it develops a previous idea. Avoid rearranging a conventional table of contents into geometric shapes. Try a block board only where solution structure conveys information. For each idea record its name, student difficulty, smallest trial and evidence of benefit. Distinguish interface errors from limitations of the technique.
 
-[Первая проба и критерии проверки](nodes/experiment.md). Вложенность означает возможность менять уровень детализации. Планеты были аналогией. Для старшеклассника уже из обзора должны быть видны постановка задачи и то, как развивается предыдущая идея. Не дублировать обычное оглавление геометрической раскладкой. Доску с блоками пробуем только там, где сама структура решения несёт информацию. Для каждой новой идеи записываем её название, трудность ученика, минимальную пробу и признак пользы. Отдельно разбираем ошибки интерфейса и ограничения самого приёма.
+<a id="масштаб-на-компьютере"></a>
+### Desktop scale
 
-### Масштаб на компьютере
+Owner requirement, December 12, 2026. Use the available width for the problem. Enlarge the circuit when details matter. Keep steps beside the drawing for comparison. Let students fill the window to focus, then return to the same place with work intact. Set text line length and illustration size independently.
 
-Требование владельца от 12 декабря 2026 года. На широком экране задействовать доступную площадь для работы с задачей. Если важны подробности цепи, увеличить саму цепь. Если нужно сопоставлять шаги, держать их рядом с чертежом. Для сосредоточенной работы дать возможность занять всё окно и вернуться к тому же месту без потери сделанного. Длина строки пояснения и размер иллюстрации выбираются независимо.
+<a id="формат"></a>
+## Format
 
-## Формат
+- **Desktop only for now.** No mobile version or work on one until the owner asks students about need and decides. Keep future adaptation possible.
+- **Vary the pace** (owner, 2026-12-05). Alternate short passages, live models, questions, exercises and summaries. Build toward the big picture. Alternate quiet and busy areas on the page.
+- **Assemble a wide spread** after the short sections. Surround a central illustration or 3D scene with callouts as in children's encyclopedias (DK, *How Things Work*).
+- **Use a continuous page.** Embed interactions in the text as in *A Drop from a Wheel*. Reveal steps in place. Avoid slide navigation.
 
-- **Только компьютер.** Мобильной версии сейчас нет и не делаем. Адаптация под телефон возможна позже и только по решению владельца: он сначала спросит учеников, нужно ли им это. Пока не закладывать в вёрстку то, что потом помешает адаптации, но и не тратить на неё силы.
-- **Чередование, а не один режим** (владелец, 2026-12-05). Материал идёт небольшими порциями, потом собирается общая картина. Порции разные: короткий текст, живая модель, вопрос, задание, итог — и чередуются. Страница тоже не однородна: спокойные места чередуются с насыщенными.
-- **Общая картина — как разворот.** Когда порции пройдены, тема собирается целиком на широком экране, как в детских энциклопедиях (DK, «Как это работает»): в центре иллюстрация или 3D-сцена, вокруг выноски.
-- **Страница, а не слайды.** Никаких «следующий слайд». Интерактив встроен прямо в текст, как в референсе «Капля с колеса». Шаги внутри блока раскрываются по месту.
+<a id="визуал"></a>
+## Visual design
 
-## Визуал
+- Vary scale and density to suit the content. The owner disliked the oversized arrows, type and drawings in *A Drop from a Wheel*. Avoid making everything tiny and dense too.
+- Start from [ddphys.ru](references.md#сайт-ddphysru--главный-образец-вида) (owner, 2026-12-05). Aim for a modern, polished look. Avoid boxy layouts and imitation vintage textbooks. Select elements from the main site such as bold blue banners, Unbounded headings, flat rounded panels without shadows, pill buttons and large numbers. Arrange each spread around the experiment, questions and analysis.
+- Avoid generic AI design. No ubiquitous shadows and borders, frosted glass, emoji icons, candy gradients, rounded-square logos, uniform grids of icons with headings and two lines each, or everything centered and equally sized.
+- Experiment with infographics, journalistic scroll narratives, games and instrument scales rarely seen in textbooks.
+- Draw velocity, acceleration and force vectors directly on photographs of shuttles, snowboarders, billiards and Ferris wheels. That contrast is missing from Russian textbooks. Use stroboscopic shots showing motion in one frame and familiar scenes such as Spider-Man saving a train.
+- Aim for Blender quality in 3D. Students rotate, run and solve on the scene itself. Avoid decorative page turning as in Newton's Lab. For interaction the agent proposes Blender modeling and lighting, soft shadows baked into textures and glTF export for three.js. For static spreads overlay Blender renders with SVG vectors and labels.
+- **Small illustrations** (owner, 2026-12-07). Any idea can be pictured. Where useful place a small drawing or animation beside a paragraph with `Ryadom`. Start animations on Show to avoid distracting loops. Use either side, keeping consecutive similar blocks on the same side. Alternate only when helpful. Skip paragraphs that need no illustration.
+- **Chapter preview and cheat sheet** (owner, 2026-12-08). Start each chapter with a `Karta` infographic showing the main question in a drawing, familiar school material, new content, route, time, olympiad appearances and a shortcut to problems for experienced readers. End with a `Shpargalka` poster answering the same drawing, covering all analogous cases where applicable, method steps with formulas and pitfalls. Print only the poster on one page via Print. The opening sets scope. The ending generalizes.
+- **Manim** (3Blue1Brown's engine) suits transformations such as adding vectors, rearranging formulas or plotting a graph. Pre-render video for on-demand playback. The trial took 213 KB for 10 seconds at 720p. Install LaTeX when formulas need it. Use light, sharp, text-editable SVG for small illustrations.
+- Use [Quanta-quality scenes](references.md#отбор-образцов-задача-10) that unfold on scroll wherever they aid understanding, even in every problem. Production cost is no constraint (owner, 2026-12-05). Avoid decoration alone.
+- Borrow softness, colors and gentle glow from the Instagram cards. Use sparingly in diagrams and accents. Keep one vector color code throughout. Colors remain undecided.
+- Use short, quiet, optional sounds throughout for actions, correct and incorrect answers, model starts and slipping. Avoid game fanfares. Synthesize directly in the browser with Web Audio, without sound files ([model panel decision](plan.md)).
 
-- **Без «детской» крупности.** В «Капле с колеса» владельцу не понравились крупные стрелки, шрифт и рисунки. Это не требование «всё мелко и плотно»: размер и плотность меняются по месту, ради чередования.
-- **ddphys.ru — отправная точка для оформления** (решение владельца 2026-12-05, [референс](references.md#сайт-ddphysru--главный-образец-вида)): современный, представительный, не «квадратный» и не под старый бумажный учебник. Плакатные синие шапки, Unbounded в заголовках, плоские скруглённые плашки без теней, кнопки-пилюли, крупные числа. Из основного сайта берём отдельные элементы. Композиция разворота подчинена опыту, вопросам и разбору.
-- **Не нейрослоп.** Явные признаки, которых не должно быть:
-  - тени и рамки на каждом блоке, стекло с размытием;
-  - эмодзи вместо иконок;
-  - градиенты-«конфетки» и логотип в скруглённом квадрате;
-  - сетки «иконка + заголовок + две строки»;
-  - всё по центру и одного размера.
-- **Принципиально новое.** Экспериментировать и брать приёмы из других областей, которые учебники почему-то не берут: инфографика, рассказ прокруткой из журналистики, игры, шкалы приборов.
-- **Физика прямо на картинке из жизни.** Фото (шаттл, сноубордист, бильярд, колесо обозрения), а векторы скорости, ускорения и сил нарисованы прямо на нём. В российских учебниках такого контраста нет. Сюда же стробоскопическая съёмка, где движение видно в одном кадре, и узнаваемые сюжеты (Человек-паук спасает поезд).
-- **3D не бояться, и оно должно выглядеть «как в Blender».** Это не 3D ради 3D, как в Newton's Lab, где книга листается, а содержания нет. 3D-сцена здесь и есть материал: её крутят, запускают, на ней решают.
-  - Путь для интерактива (предложение агента): модели и свет делаются в Blender, мягкие тени запекаются в текстуры, сцена экспортируется в glTF и показывается через three.js.
-  - Для статичных разворотов: рендер из Blender, поверх него векторы и подписи в SVG.
-- **Мелкие иллюстрации к абзацам** (решение владельца 2026-12-07): каждую идею можно показать картинкой. Где уместно, рядом с абзацем стоит небольшая иллюстрация или анимация, компонент `Ryadom`. Анимация запускается кнопкой «Показать»: если крутится всё время, она отвлекает. Рисунок может стоять справа или слева. Однородные блоки подряд — на одной стороне; чередовать стороны, только если это помогает. Не к каждому абзацу.
-- **«О чём глава» и «Шпаргалка»** (решение владельца 2026-12-08): у каждой главы в начале инфографика, в конце плакат. Ученик что-то уже знает, поэтому в начале он видит главный вопрос главы рисунком, что знакомо из школы и что будет нового, маршрут главы, время и где тема была на олимпиаде; если тема знакома — ссылка сразу к задачам. Компонент `Karta`. В конце — `Shpargalka`: тот же рисунок, но уже с ответом (и, где есть, со всеми похожими случаями), шаги приёма с формулами и ловушки; кнопка «Распечатать» печатает только плакат на одну страницу. Начало и конец связаны рисунком, но не совпадают: начало — вопрос и объём, конец — ответ и обобщение.
-- **Manim** (движок роликов 3Blue1Brown) — для моментов, где что-то превращается: векторы складываются, формула перестраивается, строится график. Ролик рендерится заранее и стоит на странице видео по кнопке; проба — 10 секунд 720p, 213 КБ. Мелкие иллюстрации — SVG: они легче, чётче и правятся текстом. Формулы в Manim требуют LaTeX — его ставят, когда до них дойдёт.
-- **Вау-анимации уровня Quanta** ([референс](references.md#отбор-образцов-задача-10)): живые сцены, которые сами разворачиваются при прокрутке. Ставить везде, где они помогают понять идею, хоть в каждой задаче. Затраты на их создание не ограничение (решение владельца 2026-12-05). Не ставить ради украшения.
-- **Мягкое свечение.** Из Instagram-карточек нравятся лёгкое свечение, мягкость и цвета. Применять дозированно: в схемах и на акцентах.
-- **Единая цветовая кодировка векторов** во всём учебнике. Конкретные цвета ещё не выбраны.
-- **Звуки.** Везде минималистичные простые звуки: отклик на действие, верный и неверный ответ, запуск модели, срыв. Тихие, короткие, не игровые «фанфары». Звук можно выключить. Синтезировать прямо в браузере (Web Audio), без звуковых файлов: так решил совет моделей, см. [план](plan.md).
+## Teaching approach
 
-## Как учит
+First write each spread as a textbook chapter without interaction. Add the following only where useful (owner, 2026-12-05, [sequence](plan.md#порядок)). Prepare readers in the text before asking questions.
 
-Сначала разворот пишется как глава учебника, без интерактива; всё ниже добавляется потом и только там, где помогает понять мысль (решение владельца 2026-12-05, см. [план](plan.md#порядок)). Вопрос ученику задаётся, когда текст к нему подготовил, а не в лоб.
+1. Open with a multiple-choice prediction and return to it at the end.
+2. Embed live models. Try a slider showing when slipping begins, a launch button, ice versus asphalt or switching frames of reference (watching from the classroom versus riding the board, as in the `edu` friction trainer).
+3. Reveal forces one at a time, asking a question before each step.
+4. Never give the entire solution at once. Each step asks a question, invites an attempt, then explains what worked and where the error lies. Offer a direct explanation button for stuck students. Assemble the worked solution from revealed steps.
+5. Identify recurring ideas. Teach each in a short course with simple problems. Combine them into a complex problem whose parts students already understand.
+6. Follow the friction trainer in `ddphys/edu` (`src/trainers/`, `docs/trainer-friction.md`). Randomize reflections, angles and numbers in templates. Include traps for common mistakes, revisit mistakes later in altered form and use a consistent walkthrough procedure.
+7. Show official scoring criteria for exam and olympiad problems. Label official problems with sources and identify original exercises.
+8. Connect to life. What if it rains? Take the same turn on wet asphalt and ice.
+9. Offer low-pressure review without a demanding queue. Each Instagram-style card pairs one idea's formula with a small live illustration.
 
+## Avoid
 
-1. **«Угадай сейчас».** Тема начинается с вопроса с вариантами ответа, к нему возвращаемся в конце.
-2. **Живые модели в тексте:**
-   - ползунок с моментом срыва;
-   - кнопка «запусти»;
-   - переключение условий (лёд / асфальт);
-   - смена системы отсчёта («из класса / сидим на доске», как в тренажёре трения на сайте `edu`).
-3. **Постепенно, а не сразу.** Силы на рисунке появляются по одной, каждому шагу предшествует вопрос.
-4. **Решение никогда не выдаётся целиком.** Каждый шаг: вопрос → попытка ученика → объяснение, что сработало и где ошибка. Есть кнопка «объясни прямо» для тех, кто застрял. Разобранное решение собирается из открытых шагов.
-5. **От идей к задаче.** Сначала выделяем идеи, которые встречаются во многих задачах. По каждой — короткий обучающий курс и простые задачки. Затем из простых задач собирается сложная, и ученик уже понимает каждый её кусок.
-6. **Механика тренажёра** (прообраз — тренажёр трения в `ddphys/edu`, `src/trainers/`, план `docs/trainer-friction.md`):
-   - задания собираются из шаблонов со случайными вариантами (зеркало, угол, числа);
-   - есть ловушки на типичные ошибки;
-   - ошибка возвращается позже в изменённом виде;
-   - разбор идёт по одному алгоритму.
-7. **Официальные критерии.** Для экзаменационных и олимпиадных задач показываем, за что ставятся баллы. Происхождение задачи помечаем: официальная (с источником) или авторская.
-8. **Связь с жизнью.** Например, «а если дождь»: тот же поворот на мокром асфальте и на льду.
-9. **Карточки «одна идея»** для повторения: формула плюс маленькая живая картинка, как в Instagram-карточках. Для учеников повторение мягкое, без давящей очереди.
+Slides, presentation navigation, oversized childlike elements, school virtual lab styling, full solutions upfront, decorative 3D shells, topics locked behind prerequisites and mobile adaptation before the owner decides.
 
-## Чего не делать
+## Owner decision pending
 
-- Слайды и навигацию «как презентация».
-- Крупные «детские» элементы, «школьную виртуальную лабораторию».
-- Выдачу готового решения одним куском.
-- 3D как обёртку без содержания.
-- Замки на темы («пройди предыдущее, чтобы открыть»).
-- Мобильную адаптацию до решения владельца.
+Claude proposes vector colors on the first spread. The owner approves.
 
-## Не решено (решает владелец)
+<a id="технология"></a>
+## Technology
 
-- Цветовая кодировка векторов. Claude предлагает на первом развороте, владелец утверждает.
+On 2026-12-05 the owner chose a light background, GitHub Pages and independent study without owner feedback. Claude selects the technology.
 
-## Технология
+- Publish a static Astro build from this repository via GitHub Actions to GitHub Pages. No server or database. Anyone with the link can view the pages even from a private repository, which requires paid GitHub Pro for Pages.
+- Write spreads in MDX (Markdown with components) so ChatGPT and Gemini can follow a template.
+- Use KaTeX for formulas, TypeScript with SVG and Canvas for 2D, three.js with Draco-compressed glTF models from Blender where depth helps, and Web Audio for sound.
+- For scroll animation use GSAP with ScrollTrigger (free throughout, used by Quanta). Pin the scene with short text beside or over it. Use Lenis smoothing where useful and pre-render video where live interaction adds nothing. See [references](references.md#отбор-образцов-задача-10).
+- Keep progress, answers and hint records in the student's browser `localStorage`. Send nothing to the owner or a server. No connection to the `edu` gradebook.
+- Share components across the book for revealable steps, answer checks, logged hints, live models and summary cards.
 
-Решения владельца 2026-12-05: светлая основа, сайт на GitHub Pages, ученик проходит сам без обратной связи. Технологию владелец поручил выбрать Claude.
+## Shared and personal versions
 
-- **Сайт:** Astro, статическая сборка, публикация на GitHub Pages из этого репозитория через GitHub Actions. Сервера и базы нет. Страницы Pages открыты всем, у кого есть ссылка, даже из закрытого репозитория; Pages для закрытого репозитория требует платного GitHub Pro.
-- **Материал — текстом:** разворот пишется в MDX (Markdown с компонентами), поэтому его могут писать ChatGPT и Gemini по шаблону.
-- **Формулы:** KaTeX. **2D-модели:** SVG и Canvas на TypeScript. **3D:** three.js, модели из Blender в glTF с Draco-сжатием — там, где объём помогает понять. **Звук:** Web Audio.
-- **Анимации по прокрутке:** GSAP с ScrollTrigger (бесплатен целиком, на нём сделан Quanta), закреплённая сцена и текст порциями рядом или поверх. Плавная прокрутка (Lenis) — по месту. Где живая сцена не нужна — заранее отрендеренное видео. Приём разобран в [референсах](references.md#отбор-образцов-задача-10).
-- **Прогресс, ответы и отметки подсказок** — в `localStorage` браузера ученика. Владельцу и на сервер ничего не уходит; связи с журналом `edu` нет.
-- **Общий движок:** одни компоненты на весь учебник — шаг с раскрытием, проверка ответа, подсказка с отметкой, живая модель, карточка-итог.
-
-## Общий учебник и личная версия владельца
-
-| Что | Общий учебник | Личная версия (`project1000`) |
+| Feature | Shared textbook | Owner's version (`project1000`) |
 | --- | --- | --- |
-| Устройства | Сначала компьютер, телефон — позже, по решению владельца | Только компьютер, окончательно |
-| Плотность | Разная: чередование порций и общей картины | Максимально плотно, мелко |
-| Векторы на фото и рендерах, «угадай сейчас» | Да, главная фишка | Да |
-| Интерактив в тексте, решение по шагам | Да | Да |
-| Шаблоны заданий, ловушки, возврат ошибок | Да | Да, плюс поток без конца и личные рекорды |
-| Тёмная игровая эстетика, «чертёж», свечение | Свечение — дозированно | Основа оформления |
-| Карточки и повторение | Мягко, без давящей очереди | Полноценно, это удовольствие |
-| Сложность | По уровню ученика | Сразу высокая, без страха трудностей |
-| Звуки | Минималистичные, везде | Минималистичные, везде |
-| Предметы | Сначала физика (олимпиада, ЕГЭ) | Все предметы ЕГЭ и отступления за пределы экзамена |
+| Devices | Desktop first. Owner may add phones later | Desktop only, permanently |
+| Density | Alternate short sections and overviews | Maximum density, small elements |
+| Vectors on photos and renders, predictions | Key features | Yes |
+| Inline interactions and stepwise solutions | Yes | Yes |
+| Templates, traps and revisiting mistakes | Yes | Also endless practice and personal records |
+| Dark gaming look, blueprints, glow | Restrained glow | Core design |
+| Cards and review | Gentle, no queue pressure | Full experience for enjoyment |
+| Difficulty | Match the student | High from the start, embrace difficulty |
+| Sounds | Minimal throughout | Minimal throughout |
+| Subjects | Physics first (olympiad, EGE) | All EGE subjects and excursions beyond the exam |
