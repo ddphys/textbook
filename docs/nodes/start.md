@@ -1,48 +1,49 @@
-# До следующего занятия
+# Before the next lesson
 
-11 класс, «Инженерное дело» · 12 декабря 2026 · [Календарь подготовки](../review/ROADMAP.md#рабочий-календарь-ученика)
+Grade 11, Engineering · 2026-12-12 · [Preparation calendar](../review/ROADMAP.md#рабочий-календарь-ученика)
 
-**Текущая подготовка.** Научная работа завершена. Перейдите к [письменной диагностике](#отдельная-письменная-диагностика-на-40-минут). Материал о проекте ниже оставлен для справки.
+**Current preparation.** Research complete. Proceed to the [written diagnostic](#отдельная-письменная-диагностика-на-40-минут). Keep the project material below for reference.
 
-## Сроки по проекту
+## Project deadlines
 
-Сверьте в [кабинете](https://profile.bmstu.ru/) свой профиль, секцию и допуск. Запишите у себя три даты по уведомлениям секции — сдача работы на рецензию ___, защита ___, письменный тур ___. Если срока нет, запишите, у кого и когда уточните. Подтверждение отправки оставьте у себя. Ничего личного в репозиторий не переносите.
+Check your track, section and eligibility in [your account](https://profile.bmstu.ru/). From section notifications record three dates privately — submission for review ___, defense ___, written round ___. For missing dates note whom to ask and when. Keep submission confirmation yourself. Put no personal information in the repository.
 
-Если видеовизитка принята, переходите к работе для рецензента. Если она ещё требуется по вашему основанию участия, на [странице профиля](https://olymp.bmstu.ru/ru/engeneering-olymp) указан срок **до 10 января 2027**. Цель для себя — 7 января. Проверьте согласованную тему, аннотацию, сведения о руководителе при наличии. Предел записи 5 минут, с демонстрацией практической части 6. Это требование отбора. Для допуска к научному туру финала отдельно требуется вовремя сдать саму работу на рецензию.
+If your video introduction was accepted, prepare the paper for review. If your entry route still requires a video, the [track page](https://olymp.bmstu.ru/ru/engeneering-olymp) gives **January 10, 2027** as the deadline. Aim for January 7. Check the agreed topic, abstract and supervisor details if applicable. Limit the recording to 5 minutes, or 6 with a practical demonstration. This is a selection requirement. Admission to the final research round separately requires timely submission of the paper for review.
 
-### За 75 минут приготовьте один результат для рецензента
+### Prepare one result for review in 75 minutes
 
-[Распечатать лист на 75 минут](https://ddphys.github.io/textbook/listy/proekt/). Выберите один результат из своей работы. График, расчёты и записи остаются у вас.
+[Print the 75-minute sheet](https://ddphys.github.io/textbook/listy/proekt/). Choose one result from your work. Keep your graph, calculations and notes.
 
-1. За 10 минут допишите фразу «Я проверяю, как ___ зависит от ___ при неизменных ___». Для разработки вместо зависимости укажите свойство изделия, способ испытания и с чем сравните. Назовите результат, который заставил бы отказаться от вывода.
-2. За 15 минут найдите ближайший известный результат, запишите источник и одно отличие своей работы. Какие данные получены вами? Какую часть помог выполнить руководитель?
-3. За 30 минут возьмите один опыт или расчёт. Приложите исходные данные, единицы, условия, способ повторить, оценку точности. Постройте один график с подписями осей либо таблицу сравнения в одинаковых условиях. Если данных нет, спланируйте и согласуйте ближайшую проверку. Не выдавайте план за результат.
-4. За 15 минут напишите подпись, из которой ясно, что сравнивали, насколько различаются результаты и можно ли отличить эту разницу от погрешности. Назовите хотя бы одно другое объяснение и способ его проверить.
-5. За 5 минут укажите страницы будущей работы, где рецензент найдёт цель, метод и причину его выбора, собственный результат, ссылки, ограничения и применение. Проверьте единицы, номера рисунков и опечатки.
+1. **10 minutes.** Complete “I am testing how ___ depends on ___ while holding ___ constant.” For a design project specify the product property, test and comparison. What result would overturn your conclusion?
+2. **15 minutes.** Find the closest known result, cite it and note one difference. Which data did you obtain yourself? Where did your supervisor help?
+3. **30 minutes.** Choose one experiment or calculation. Include raw data, units, conditions, replication steps and a precision estimate. Draw one graph with labeled axes or compare under identical conditions in a table. If you lack data, plan and agree on the next test. Distinguish plans from results.
+4. **15 minutes.** Write a caption stating what you compared, by how much the results differ and whether the difference exceeds uncertainty. Suggest another explanation and how to test it.
+5. **5 minutes.** Identify pages where reviewers will find the aim, method and rationale, your result, references, limitations and application. Check units, figure numbers and typos.
 
-### На второй встрече проведите защиту с вопросами
+### Rehearse a defense with questions at meeting two
 
-Обменяйтесь с наставником только готовым черновиком. Пусть он попробует восстановить одну точку графика. Запишите, чего ему не хватило. Подготовьте исправленный рисунок и отметьте, меняется ли вывод. Для каждой рекомендации эксперта запишите у себя «замечание → что проверил → что изменил → страница».
+Share only the completed draft with your mentor. Ask them to reconstruct one graph point. Record missing details, revise the figure and note whether the conclusion changes. Privately track expert feedback as “comment → check → change → page”.
 
-Пробный доклад на 6 минут. Первая минута — проблема и цель, вторая — известное решение и выбор метода, следующие две — свои данные и оценка точности, пятая — личный вклад, шестая — ограничения и применение. Затем попросите выбрать два вопроса.
+Rehearse a 6-minute talk. Spend minute 1 on problem and aim, minute 2 on prior work and method choice, minutes 3–4 on your data and precision, minute 5 on personal contribution and minute 6 on limits and application. Ask your mentor to choose two questions.
 
-- С какой величины на графике вы начали бы проверку и почему?
-- Что произойдёт, если изменить одно из зафиксированных условий?
-- Как повторить сравнение без вашей установки или программы?
-- Какое ваше решение сильнее всего повлияло на результат? Чем это подтверждается?
+- Which plotted quantity would you check first and why?
+- What changes if you vary one fixed condition?
+- How could someone repeat the comparison without your apparatus or program?
+- Which decision most affected the result? What evidence supports that?
 
-По [регламенту от 19.11.2026](https://olymp.bmstu.ru/sites/default/files/olymp2026-27/documents/Регламент.pdf), §§7.6, 10.9, 14.1–14.2, 14.7–14.9, рецензия даёт до 15 баллов, защита до 35. Всего на защиту до 12 минут, на доклад до 7, с демонстрационными материалами до 10. Распределение времени выше тренировочное. На 12 декабря в [календаре](https://olymp.bmstu.ru/ru/calendar) виден отбор, на странице профиля обещают уточнить структуру билета. Нельзя заранее рассчитывать на 50 баллов только за физику.
+The [2026-11-19 regulations](https://olymp.bmstu.ru/sites/default/files/olymp2026-27/documents/Регламент.pdf), §§7.6, 10.9, 14.1–14.2 and 14.7–14.9, allow up to 15 points for review and 35 for defense. Defense lasts up to 12 minutes total. The talk may take up to 7 minutes, or 10 with demonstration materials. The schedule above is for practice. On December 12 the [calendar](https://olymp.bmstu.ru/ru/calendar) showed selection. The track page promised further details on paper structure. Do not assume physics alone will carry 50 points.
 
-## Отдельная письменная диагностика на 40 минут
+<a id="отдельная-письменная-диагностика-на-40-минут"></a>
+## Separate 40-minute written diagnostic
 
-Для ведущего. [Распечатать лист 01 без ответов](https://ddphys.github.io/textbook/listy/01/). Выдайте его и чистую бумагу. На листе даны три задачи по подборкам И. В. Яковлева в нашей формулировке, схемы начерчены заново. Ссылки на оригиналы ниже оставьте для разбора. Условия пилота сюда не входят. Если постановка знакома, отметьте узнавание и не делайте вывода о выборе способа.
+**Facilitator.** [Print sheet 01 without answers](https://ddphys.github.io/textbook/listy/01/) and give it with blank paper. It contains three problems adapted from I. V. Yakovlev with redrawn diagrams. Keep original links below for review. Pilot problems are separate. Log familiarity and draw no conclusions about method selection for a recognized setup.
 
-Дайте 3 минуты просмотреть всё, три раза по 10 минут начать решение и 7 минут проверить. Общая инструкция — «С чего вы начнёте? Покажите это на рисунке и запишите первое уравнение. Объясните, почему оно здесь годится. Если останется время, доведите решение до конца. До проверки пометьте, в какой строке сомневаетесь».
+Allow 3 minutes to preview, 10 minutes to start each of three problems and 7 minutes to check. Say “Where would you start? Show it on the diagram, write the first equation and explain why it applies. Finish if time permits. Before checking, mark any line you doubt.”
 
-| № и место в PDF | Признак осмысленного начала | Что повторить при остановке |
+| No. and PDF location | Evidence of a reasoned start | If stuck |
 | --- | --- | --- |
-| 1 · [«Электрические цепи», с. 4, №11](https://mathus.ru/phys/elcirc.pdf#page=4) | Отмечены оба щупа. Через вольтметр ток не идёт. Параллельны R и пара 2R. Годится и запись уравнений по точкам. | Если вольтметр соединяет точки в одну, вернуться к §41 Пёрышкина и нарисовать подключение приборов. |
-| 2 · [«Вес тела», с. 2, №6](https://mathus.ru/phys/ves.pdf#page=2) | На бруске отдельно показаны сила пружины и трение. При равномерном движении $k(l_1-l_0)=μmg$, в подвесе $k(l_2-l_0)=mg$. | При подстановке полной длины сначала обозначить длину ненагруженной пружины. Если пропущена сила, назвать тело, которое действует на брусок. |
-| 3 · [«Изопроцессы», с. 2, №6](https://mathus.ru/phys/isopr.pdf#page=2) | Различены прямая и изотерма. Установлено $p_3V_0=p_0·3V_0$, затем для A нужны уравнения обеих линий. | При смешении координат сначала подписать оси и составить таблицу четырёх состояний. |
+| 1 · [Electric Circuits, p. 4, no. 11](https://mathus.ru/phys/elcirc.pdf#page=4) | Both probes marked. No current through the voltmeter. R is parallel to the pair of 2R resistors. Node equations also work. | If the voltmeter merges points, revisit Peryshkin §41 and draw meter connections. |
+| 2 · [Body Weight, p. 2, no. 6](https://mathus.ru/phys/ves.pdf#page=2) | Show spring force and friction separately on the block. Uniform motion $k(l_1-l_0)=μmg$, suspended $k(l_2-l_0)=mg$. | If using full length, mark unloaded length first. For a missing force, identify the body acting on the block. |
+| 3 · [Isoprocesses, p. 2, no. 6](https://mathus.ru/phys/isopr.pdf#page=2) | Distinguish straight line from isotherm. Establish $p_3V_0=p_0·3V_0$. Find A using equations for both curves. | If coordinates are confused, label axes and tabulate the four states first. |
 
-Смотрите оригиналы подборок при подготовке. Это учебные ориентиры, без пересчёта в баллы МГТУ. По каждому началу отдельно отметьте рисунок, обоснованное уравнение, помощь, уверенность и число. При двух затруднениях начните с того, которое мешает записать закон. Если все три начала уверенные, дайте больше времени проекту и письменному чистовику. Назначьте новую короткую проверку через 48 часов. [Порядок наблюдения за главой](../review/ROADMAP.md#проверка-на-живом-ученике) ведётся отдельно.
+Consult the originals when preparing. Use these as teaching indicators without converting to BMSTU points. Record diagram, justified equation, help, confidence and numerical result separately for each start. If two difficulties occur, first address whichever blocks stating the law. If all starts are confident, allow more time for the project and final written solution. Schedule a brief retest in 48 hours. Keep [chapter observation](../review/ROADMAP.md#проверка-на-живом-ученике) separate.

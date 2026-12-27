@@ -44,7 +44,7 @@ Use short Latin codes prefixed M- mechanics, T- molecular kinetic theory and the
 
 For each, give the code and rationale (frequency × points × weak sections × recency), a pair of official problems for walkthrough and independent work (same year, different variants) and an unfamiliar problem testing the same idea without hints.
 
-Message 2 (after “continue”)
+Message 2 (after `дальше` (“continue”))
 
 ## Matrix
 

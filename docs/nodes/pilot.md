@@ -1,66 +1,66 @@
-# Первый читатель. Лист ведущего
+# First reader — facilitator sheet
 
-**До встречи.** Участник ещё не приглашён. Физические расчёты ниже — открытая редакционная сверка с указанным изданием и моделью. [Независимых сдач](../review/BACKLOG.md#где-проходит-граница-независимости) они не заменяют. До допуска используйте материал для обсуждения ясности рисунков и текста. Для вывода о самостоятельном решении завершите проверку выбранных условий и получите согласие. Задание 14 и реестр к этой пробе не присоединять.
+**Before meeting.** No participant invited yet. The calculations below are open editorial checks against the cited edition and model. [Independent submissions](../review/BACKLOG.md#где-проходит-граница-независимости) are still required. Until clearance, discuss only the clarity of diagrams and text. Before assessing independent performance, finish checking the selected statements and obtain consent. Keep task 14 and its register separate.
 
-## Что приготовить отдельно
+## Prepare separately
 
-- [Входную диагностику по трём темам](start.md) проведите в другой день. Для неё есть отдельный лист 01.
-- [В главе](https://ddphys.github.io/textbook/razvoroty/potencialy-uzlov/#какой-ток-идёт-по-шине) нажмите «Распечатать задание». Плакат с ответом печатается отдельно в конце главы. До пересказа оставьте его у себя. Если печатать нельзя, перерисуйте схему из условия без стрелок и численных токов.
-- Распечатайте листы по одному, без колонтитулов браузера, с одной стороны листа А4. Ниже даны открытые ссылки. В оглавлении учебника их нет. Ученику выдайте только текущий лист. Ответы и заметки ведущего оставьте у себя.
-- Используйте пустой профиль браузера. Тетрадь остаётся у ученика. Спросите о добровольном участии и возможности остановиться, для несовершеннолетнего требуется согласование с законным представителем. Без аудио, видео, снимков экрана и передачи истории. Все заметки временные, вне Git. Удалите их после разбора.
+- Run the [three-topic diagnostic](start.md) on another day with sheet 01.
+- In the [chapter](https://ddphys.github.io/textbook/razvoroty/potencialy-uzlov/#какой-ток-идёт-по-шине), select `Распечатать задание` (Print task). Print the answer poster separately at chapter end and withhold it until after the retelling. Without a printer redraw the given circuit without arrows or numerical currents.
+- Print one sheet at a time, single-sided A4, without browser headers or footers. The public links below are absent from the contents. Give students only their current sheet. Keep answers and facilitator notes.
+- Use a blank browser profile. Students retain notebooks. Confirm voluntary participation and freedom to stop. Minors require guardian agreement. No recordings, screenshots or history transfer. Keep temporary notes outside Git and delete them after review.
 
-### Что выдать ученику
+### Student sheets
 
-| Когда | Лист без ответов | Если схема знакома |
+| When | Answer-free sheet | If familiar |
 | --- | --- | --- |
-| До чтения, 5 минут | [17](https://ddphys.github.io/textbook/listy/17/) · только начало решения | [64](https://ddphys.github.io/textbook/listy/64/) · впишите 5 минут, попросите только начать |
-| Через 48 часов, 15 минут | [42](https://ddphys.github.io/textbook/listy/42/) · три задачи | [46](https://ddphys.github.io/textbook/listy/46/) · те же две соседние задачи, вместо второй схема 64 |
-| Через 7 дней, 12 минут | [31](https://ddphys.github.io/textbook/listy/31/) · решение с направлением тока | [64](https://ddphys.github.io/textbook/listy/64/) · впишите 12 минут, спросите также направление тока в амперметре |
-| Сразу после сдачи предыдущего листа, 5 минут | [53](https://ddphys.github.io/textbook/listy/53/) · два вопроса | Отметьте, если пример уже встречался |
+| Before reading, 5 minutes | [17](https://ddphys.github.io/textbook/listy/17/), start only | [64](https://ddphys.github.io/textbook/listy/64/), write in 5 minutes, ask only for a start |
+| After 48 hours, 15 minutes | [42](https://ddphys.github.io/textbook/listy/42/), three problems | [46](https://ddphys.github.io/textbook/listy/46/), same outer problems, circuit 64 in the middle |
+| After 7 days, 12 minutes | [31](https://ddphys.github.io/textbook/listy/31/), solve including current direction | [64](https://ddphys.github.io/textbook/listy/64/), write in 12 minutes and ask for ammeter current direction too |
+| Immediately after submission, 5 minutes | [53](https://ddphys.github.io/textbook/listy/53/), two questions | Record any previous exposure |
 
-Спросите про узнавание до начала отсчёта времени. Запасная схема одна на все три встречи. После 46 нельзя выдавать 64 и наоборот. Если запас исчерпан или замена тоже знакома, отложите оценку самостоятельности. Отметьте замену в своих записях.
+Ask about recognition before timing. One spare circuit covers all three meetings. Never use 64 after 46 or vice versa. Use the spare once if unfamiliar. Defer assessing independence if a replacement is needed and no spare remains, or if the replacement is also familiar. Log substitutions.
 
-### Карточки для ведущего
+### Facilitator cards
 
-И. В. Яковлев, [«Электрические цепи»](https://mathus.ru/phys/elcirc.pdf), просмотр 12.12.2026. SHA-256 файла `6a9a0b4e4daa978161f65012d004c73e6333bba7cb964840e0cc90bd9670464e`. Если редакция изменилась, сверить условия и рисунки заново. Историческую атрибуцию приводим по сборнику. На листах задачи пересказаны, рисунки выполнены заново. На 31 для вопроса о направлении подписаны полюса. В разбор главы эти четыре схемы не входят.
+I. V. Yakovlev, [Electric Circuits](https://mathus.ru/phys/elcirc.pdf), accessed 2026-12-12. SHA-256 `6a9a0b4e4daa978161f65012d004c73e6333bba7cb964840e0cc90bd9670464e`. Recheck statements and diagrams if the edition changes. Historical credits follow the collection. Sheets rephrase problems and redraw diagrams. Sheet 31 labels poles for the direction question. The chapter walkthrough uses none of these four circuits.
 
-| Лист | Какая задача | Что различает способы до числа | Что может скрыть число |
+| Sheet | Problem | Evidence before arithmetic | What numbers can hide |
 | --- | --- | --- | --- |
-| 17 · начало | с. 2, №5, «Курчатов», 2018 | Сохранено место контакта двух средних концов с проводом амперметра. После объединения концов прибора два правых резистора параллельны. | Можно сложить токи всех трёх горизонтальных резисторов или взять весь ток источника. Попросить указать, через какой контакт проходит каждый ток. |
-| 42 · через 48 часов | с. 3, №10, МОШ, 2017 | Показаны две разные пары соединённых точек. Средний резистор проходится в противоположную сторону по сравнению с крайними. | Два равных сопротивления могут скрыть подмену ветви. Попросить прочитать путь через каждый прибор на исходной схеме. |
-| 31 · через неделю | с. 3, №8, МОШ, 2018 | Питание подведено к середине среднего ряда и правому краю. Прибор соединяет середины **других** рядов. Показан ток по одной стороне прибора. | Модуль разности двух токов не даёт направления. Попросить назвать направление при явно выбранной положительной клемме. |
-| 64 · запас | с. 3, №9, МОШ, 2019 | Слева один резистор зашунтирован. Прослежены обе клеммы вольтметра. | Токи одинаковых верхних резисторов равны. Уточнить, какой из них проходит через прибор. Этот лист проще 31, результат замены описать отдельно. |
+| 17, entry | p. 2 no. 5, Kurchatov 2018 | Keeps the contact between the two middle ends and ammeter wire. Merging meter terminals puts the two right resistors in parallel. | A student may add all three horizontal currents or use total source current. Ask which contact each traverses. |
+| 42, 48 hours | p. 3 no. 10, Moscow Olympiad 2017 | Identifies two distinct connected pairs. Traverses the middle resistor opposite to the outer ones. | Equal resistances can hide a branch swap. Trace the path through each meter on the original diagram. |
+| 31, one week | p. 3 no. 8, Moscow Olympiad 2018 | Supply connects middle row midpoint and right edge. Meter joins midpoints of the **other** rows. Shows current on one side of the meter. | Absolute current difference hides direction. Ask for direction with an explicit positive terminal. |
+| 64, spare | p. 3 no. 9, Moscow Olympiad 2019 | One left resistor is bypassed. Both voltmeter terminals traced. | Equal top resistors carry equal currents. Ask which passes through the instrument. Easier than 31. Report substitutions separately. |
 
-Допустимы уравнения по узлам или контурам, эквивалентные сопротивления с возвратом к исходному рисунку и другие обоснованные способы. Не требуйте наших букв. Четыре задачи различаются связями, по трудности не калиброваны. Сравнивайте первую запись и обоснование, не скорость вычислений.
+Accept justified node or loop equations, equivalent resistance with a return to the original drawing, or other sound methods. Allow any notation. Connections vary and difficulty is uncalibrated. Compare first steps and reasoning rather than calculation speed.
 
-## Три встречи
+## Three meetings
 
-**День 0, 40 минут.** Скажите «Проверяем, где учебник требует лишнего объяснения. Можно в любой момент остановиться». На 17 дайте пять минут только начать. Спросите «Что вы сейчас пытаетесь сделать?» Уберите лист. На [доске](https://ddphys.github.io/textbook/razvoroty/potencialy-uzlov/#board) дайте 15 минут на разбор. Сначала пусть ученик выберет путь сам. При повторной пробе используйте [план проверки интерфейса](experiment.md). Перед чистовиком предложите скрыть формулы. В чистовике попросите объяснить минус и найти показания в двух местах. Сначала дать 10 минут на бумаге. Если застрял, отметьте место и предложите обвести провод до отвода. Затем откройте «Сверить по рисунку». Ещё 5 минут на проверку и 5 на рассказ при закрытой странице. Попросите показать, что потерялось на втором чертеже с A и B. Запишите, на каком шаге появилось ощущение, что всё понятно. Плакат выдайте после пересказа.
+**Day 0, 40 minutes.** Say “We are checking where the book needs extra explanation. You can stop at any time.” Give five minutes to start 17. Ask “What are you trying to do now?” Remove the sheet. Allow 15 minutes on the [board](https://ddphys.github.io/textbook/razvoroty/potencialy-uzlov/#board). Let the student choose a path first. For a repeat use the [interface plan](experiment.md). Offer to hide formulas before the final write-up. Ask for an explanation of the minus sign and readings at two positions. Allow 10 minutes on paper first. If stuck, note where and suggest circling the wire before the tap. Then open `Сверить по рисунку` (Check against the diagram). Allow 5 minutes to check and 5 to retell with the page closed. Ask what disappeared in the second drawing with A and B. Record when everything first felt clear. Release the poster after retelling.
 
-**Через 48 часов, 15 минут.** На листе 42 по краям стоят задания по [№3 на с. 1](https://mathus.ru/phys/ves.pdf) и [№1 на с. 1](https://mathus.ru/phys/isopr.pdf). Три минуты выбрать порядок и неизвестные, девять минут на первые строки и вычисления, три на проверку. Никаких названий методов. Нейтральный вопрос «Чем это можно проверить?» После сдачи можно помочь.
+**After 48 hours, 15 minutes.** Sheet 42 places [p. 1 no. 3](https://mathus.ru/phys/ves.pdf) and [p. 1 no. 1](https://mathus.ru/phys/isopr.pdf) around the circuit. Give three minutes to choose order and unknowns, nine for first lines and calculations, three to check. Name no methods. Ask “How could you check that?” Help after submission.
 
-**Через 7 дней, 20 минут.** Сначала 31 на 12 минут. Уберите решение. На листе 53 попросите нарисовать два случая, когда вольтметр на концах провода показывает одно и то же, а токи различны. Спросите, достаточно ли знания общего тока для двух параллельных идеальных проводов, и почему. Последние три минуты — что восстановил по памяти, что пришлось вывести заново. До завершения не произносите «узел», «баланс», «стрелка».
+**After 7 days, 20 minutes.** Allow 12 minutes for 31. Remove the solution. For 53 ask for two drawings where a voltmeter across a wire reads the same while currents differ. Ask whether total current suffices for two parallel ideal wires and why. Spend the last three minutes discussing what came from memory and what required new derivation. Avoid “node”, “balance” and “arrow” until finished.
 
-### Пустая форма для временных отметок
+### Temporary observation form
 
-| Когда | Секунды до первого шага | Способ и первая ошибка | Первая помощь и момент | Уверенность до проверки | Уровень | Число отдельно |
+| When | Seconds to first step | Method and first error | First help and timing | Confidence before checking | Level | Number separately |
 | --- | --- | --- | --- | --- | --- | --- |
-| Вход | | | | | | |
-| После чтения | | | | | | |
-| 48 часов | | | | | | |
-| 7 дней | | | | | | |
+| Entry | | | | | | |
+| After reading | | | | | | |
+| 48 hours | | | | | | |
+| 7 days | | | | | | |
 
-0 — нет согласованной модели. 1 — есть рисунок или неизвестное. 2 — есть обоснованная модель и первое верное уравнение со знаками. 3 — есть решение, проверка и граница применимости. Подсказка сохраняется отдельным признаком. Если без содержательной помощи не обойтись, помогите и продолжайте как обучение.
+0 means no coherent model. 1 means a drawing or unknown. 2 requires a justified model and first correct signed equation. 3 requires solution, check and limits of applicability. Record hints separately. If substantive help is necessary, give it and continue as instruction.
 
-Если ответ верный при уровне 0–1, попросите восстановить путь на чистом рисунке. Если распознаёт провод, но складывает модули, вернитесь к направлениям. Если при переносе амперметра теряет один отвод, сравните два неподвижных рисунка. Только при сохранении этой трудности пробуйте обратимое сворачивание шины. Успех после показа второй картинки не доказывает преимущество экрана. На следующую тему переходите при уровне от 2 без помощи в обеих отложенных пробах и содержательном контрпримере. При уровне 3 уже на входе нужно более трудное семейство. [Ограничения выводов по одному наблюдению](../review/ROADMAP.md#проверка-на-живом-ученике).
+For a correct answer at 0–1, ask for reconstruction on a clean drawing. If the student identifies the wire but adds magnitudes, revisit directions. If moving the ammeter makes them lose a tap, compare two static drawings. Try reversible rail collapse only if this persists. Success after a second image cannot establish a screen advantage. Advance with unaided level 2 or higher on both delayed trials plus a meaningful counterexample. Entry level 3 calls for a harder family. See [single-observation limits](../review/ROADMAP.md#проверка-на-живом-ученике).
 
-## Сверка после сдачи
+## Checks after submission
 
-Не показывать решателю до завершения первой попытки. В [расчёте](check.py) идеальный амперметр дополнительно заменён малым сопротивлением. Проверяются две величины сопротивления, а в примере также точный баланс по обе стороны прибора. Для №10 проверяется обычное школьное приближение идеальных приборов, без попытки вывести точные токи для неназванных конечных сопротивлений.
+Withhold until the first attempt is complete. The [calculation](check.py) also substitutes small resistance for the ideal ammeter. It checks two resistance values and, for the example, exact balance on both sides of the meter. For no. 10 it tests the usual ideal approximation without deriving exact currents for unspecified finite resistances.
 
-- **17.** При отсчёте от минуса источника потенциал точки между вторым и третьим резисторами 20 В. В приборе складываются 3 и 1 А. Ток через источник больше.
-- **42.** Все три резистора под 12 В. Через верхнюю связь проходят 12 и 6 А, через нижнюю дважды по 6 А. Сумма двух показаний не равна току батареи.
-- **31.** При плюсе на средней клемме через 1 Ом идёт 3 А. Слева ток делится на 1 и 2 А, справа — поровну. Недостающие верхней ветви 0,5 А идут из нижней через прибор.
-- **64.** Сопротивление цепи 4,5 Ом. Вольтметр на 4 Ом показывает 8 В. Через амперметр идёт 1 А.
+- **17.** Relative to source negative, the point between resistors two and three is at 20 V. The instrument carries 3 A plus 1 A. Source current is higher.
+- **42.** Each resistor has 12 V across it. The upper link carries 12 and 6 A. The lower carries 6 A twice. Adding the readings does not yield battery current.
+- **31.** With positive at the middle terminal, 3 A flows through 1 Ω. It splits into 1 and 2 A on the left and equally on the right. The lower branch supplies the upper branch's missing 0.5 A through the meter.
+- **64.** Total resistance 4.5 Ω. The voltmeter across 4 Ω reads 8 V. Ammeter current 1 A.
 
-Числа совпали с ответами сборника. Ключ №17 относится к нейтральному листу 17, не к номеру задания в PDF. Участие ученика и проверку разных моделей это не удостоверяет.
+Numbers agree with the collection. Key 17 refers to neutral sheet 17, independently of PDF problem numbering. This establishes neither student participation nor independent model review.

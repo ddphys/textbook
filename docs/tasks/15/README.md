@@ -4,7 +4,7 @@ Part of [task 15](../15-chatgpt-zadachnik.md). All 276 unique index entries have
 
 ## Owner steps
 
-1. **Gemini.** Run nine chats, concurrently if convenient. For each `gemini-NN.md` open a fresh chat in the strongest reasoning mode. Attach the listed PDFs, extracting only the specified PDFs from ZIPs. Paste the brief from `---8<---` onward. Check Gemini's list of matches. If complete, send “start”, then “continue” until `@@@ ВСЁ` appears.
+1. **Gemini.** Run nine chats, concurrently if convenient. For each `gemini-NN.md` open a fresh chat in the strongest reasoning mode. Attach the listed PDFs, extracting only the specified PDFs from ZIPs. Paste the brief from `---8<---` onward. Check Gemini's list of matches. If complete, send `начинай` (“start”), then `дальше` (“continue”) until `@@@ ВСЁ` appears.
 2. **Save replies.** Concatenate each chat's replies in `gemini-NN.txt`. The importer ignores text between problem blocks.
 3. **ChatGPT.** Start a fresh chat per one or two Gemini files. Attach `gemini-NN.txt`, the same PDFs and [the review prompt](chatgpt-proverka.md) from `---8<---` onward. Collect `proverka-NN.txt`.
 4. **Claude.** Attach `proverka-NN.txt` to the session or put the files under `materials/shag-v-budushchee/zadachnik/vhod/` on `chatgpt/15-perenos`. Leave the PR unmerged. Claude will import, check a PDF sample, diagrams and format, then merge.
