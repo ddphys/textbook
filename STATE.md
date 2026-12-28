@@ -1,4 +1,6 @@
-# Project status
+# Состояние проекта
+
+Правила языка проверены 28.12.2026 относительно `main` на `794c3b24`. См. [инструкции](AGENTS.md).
 
 As of 2026-12-27, based on `473d755` on `main`. All 23 problems from 2023/24–2025/26 were checked against official PDFs. Text, numbers and figures match. Answers extracted from solutions carry `otvet_iz_resheniya`.
 

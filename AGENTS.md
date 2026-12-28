@@ -1,90 +1,99 @@
-# AI instructions for textbook
+# Учебник · инструкции для агентов
 
-<!-- Shared block. Keep identical across repositories. Change only in all at once. -->
-## Scope
+## Язык проекта · RU
 
-Apply these rules to repository file work. In conversation or consultation, simply answer. A request for explanation does not authorize edits.
+Принимайте запросы на любом языке. Ведите проект по-русски. Это правило охватывает инструкции, работу и переписку агентов, исследования, документацию, комментарии к коду, задачи, коммиты, PR и ревью. Владельцу всегда отвечайте по-русски, включая вопросы, согласования, отчёты, HTML и подписи инфографики.
 
-## Start
+Сохраняйте местные названия, адреса и термины в исходном написании даже при поиске. Не переводите их и не заменяйте транслитерацией. Не меняйте цитаты, оригинальные работы и ошибки учеников, пути, команды, идентификаторы, форматы данных и локализацию. Пишите кратко. Сохраняйте смысл, полномочия, условия, исключения, точные значения, источники, неопределённость, проверки и условия остановки.
 
-1. Read `STATE.md` and “About this project”.
-2. Read the relevant workstream plan if one exists in `docs/`.
-3. Preserve others' unfinished edits. Consult `docs/archive/` and long histories only for specific questions.
+<!-- Общие правила. Синхронизируйте смысл во всех копиях при изменении правил. -->
+<a id="scope"></a>
+## Область действия
 
-## Project status (STATE.md)
+Эти правила относятся к работе с файлами. Если просят совета или объяснения, ответьте без правок.
 
-Always keep a brief `STATE.md` at the root, even when work is idle.
+<a id="start"></a>
+<a id="start-a-task"></a>
+## Начало работы
 
-**At the start**, compare the “As of” commit with recent `main` commits. Reconcile later changes before relying on the summary. Tell the user if it disagrees with files, branches or PRs.
+1. Прочитайте `STATE.md` и раздел «О проекте».
+2. Найдите план своего направления в `docs/`, если он есть.
+3. Сохраните чужие незавершённые изменения. Обращайтесь к `docs/archive/` и подробной истории только по конкретному вопросу.
 
-**At session end**, if anything changed, update `STATE.md` in the same PR. Edit only your workstream’s lines to avoid parallel conflicts. Update “As of”.
+<a id="project-status-statemd"></a>
+<a id="project-state"></a>
+## Состояние проекта
 
-**Format**
-- Keep to about 40 lines. Give status, next action and link. Put details in the workstream plan.
-- Use only `in progress`, `awaiting decision`, `awaiting external input` (server, data, access) or `deferred`. Remove completed items. Git and the plan retain history.
-- Under “Unfinished Git work”, list open PRs and branches with unmerged work. Omit merged branches.
+Всегда храните краткий `STATE.md` в корне, даже во время паузы. В начале сопоставьте указанную ревизию с последними коммитами `main`. Учтите последующие изменения и сообщите владельцу о расхождениях с файлами, ветками или PR.
 
-## Preferences and constraints
+Если что-либо изменилось, в конце работы обновите дату и ревизию в том же PR. Редактируйте только строки своего направления. Ориентир — до 40 строк. Укажите статус, следующий шаг и ссылку на подробный план. Допустимые статусы — `in progress`, `awaiting decision`, `awaiting external input` (сервер, данные, доступ) и `deferred`. Завершённое удаляйте из сводки, история остаётся в Git и планах. В разделе незавершённой работы перечислите открытые PR и ветки с невлитыми изменениями, исключите влитые.
 
-Make a preference permanent only on explicit user instruction. Keep one-off requests within their original scope. Record the scope and review trigger of temporary constraints. When an old rule materially restricts a current choice, show the user the rule and excluded option at decision time. Record permanent owner decisions under “Agreements” in “About this project”.
+<a id="preferences-and-constraints"></a>
+## Договорённости и ограничения
 
-## Prevent recurring mistakes
+Закрепляйте постоянные предпочтения только по прямому указанию владельца в таблице «Договорённости» раздела «О проекте». Не расширяйте разовые просьбы. У временных ограничений укажите область и повод для пересмотра. Если прежнее правило существенно сужает выбор, при принятии решения покажите владельцу правило и исключённый вариант.
 
-Check the intended outcome. An explanation can give the correct answer yet omit a step students need for similar problems. Catch that on the first example.
+<a id="prevent-repeat-mistakes"></a>
+<a id="prevent-repeated-mistakes"></a>
+<a id="prevent-recurring-mistakes"></a>
+## Предотвращение повторных ошибок
 
-For repeatable errors, find and change the cause, whether method, explanation order, task wording, diagram or code. Record useful lessons where they will guide future work. Refine ineffective rules. One-off fixes need no new rule.
+На первом примере проверьте цель. Даже верное объяснение может пропустить шаг, нужный для самостоятельного решения похожей задачи. Если ошибка повторяема, исправьте её причину в методе, порядке объяснения, условии, рисунке или коде. Запишите вывод там, где он пригодится. Уточните неработающее правило. Для разового исправления новое правило не нужно.
 
-## Git, checks and merging
+<a id="git-checks-and-merging"></a>
+<a id="git-checks-and-merges"></a>
+## Git, проверки и слияние
 
-- Branch from current `main`, commit and open a PR to `main`. Never push directly to `main`.
-- Open the PR without waiting for a separate request. This is a standing owner instruction.
-- For code or data changes, run the checks in “About this project”. For docs alone, check changed links and run `git diff --check`.
-- Once checks pass, including CI if present, the agent merges the PR.
-- Exception — only the owner merges changes to `AGENTS.md`, `CLAUDE.md`, `docs/prompts/` or owner decisions listed in “Agreements”. Leave those PRs open and report them.
-- Report if merging publishes the site.
-- Distinguish saved files, commits and GitHub updates (branch or `main`). If writing files fails, provide text for manual transfer.
+- Создайте ветку от актуальной `main`, сделайте коммит и самостоятельно откройте PR в `main`. Владелец разрешил это заранее. Не отправляйте изменения напрямую в `main`.
+- Для кода и данных выполните проверки раздела «О проекте». Для документации проверьте изменённые ссылки и выполните `git diff --check`.
+- После успешных проверок, включая настроенный CI, самостоятельно влейте свой PR. Это касается и `AGENTS.md`, `CLAUDE.md`, `docs/prompts/`. Учитывайте исключения ниже.
+- По общему правилу изменения инструкций и решений владельца вливает только владелец. Оставляйте такие PR открытыми и сообщайте о них, если в «Договорённостях» нет явного исключения. Для этого проекта действует особое правило о Claude.
+- Сообщите, если слияние публикует сайт. Различайте сохранённые файлы, локальные коммиты и изменения на GitHub в ветке или `main`. Если запись файлов недоступна, дайте текст для переноса.
 
-## Personal data
+<a id="personal-data"></a>
+## Личные данные
 
-Keep student names, responses, photos and secrets out of files, commits and PRs.
+Не помещайте в файлы, коммиты и PR имена учеников, их ответы, фотографии и секреты.
 
-## Files
+<a id="files"></a>
+## Файлы
 
-Git history retains everything committed.
+Git хранит историю коммитов. Пишите материалы в Markdown, схемы и графики делайте в SVG или кодом. Сжимайте фотографии до 300 КБ. PDF, сканы, видео и другие крупные файлы храните на Google Диске владельца, в Git добавляйте только ссылки. Генерируйте производные файлы из исходников и не коммитьте их. Исключение — перечисленные в разделе «О проекте» страницы, публикуемые прямо из репозитория. Не перемещайте крупные файлы и не удаляйте их из истории без решения владельца.
 
-- Store material as Markdown and diagrams and graphs as SVG or code.
-- Compress photos to at most 300 KB.
-- Keep PDFs, scans, videos and other large files on the owner's Google Drive. Commit links only.
-- Build derived files such as PDFs from source. Commit only those generated pages published directly from the repository and named in “About this project”.
-- Never move existing large files or purge them from history without an owner decision.
-## Commands
+<a id="commands"></a>
+## Команды
 
-These commands and aliases work with any AI assistant. If it skips instructions, ask it to open `AGENTS.md` on GitHub.
+Команды доступны любому ИИ-помощнику. Если он не прочитал инструкции автоматически, попросите открыть `AGENTS.md` на GitHub. Сохраняйте прежние варианты команд.
 
-- **Project review** (`Ревизия проекта`) — run the [review](docs/prompts/project-review.md).
-- **Hand off context** (`Передача контекста`) — use “Send” in the [handoff instructions](docs/prompts/handoff.md).
-- **Accept context** (`Принять контекст`) — use “Receive” in the [same instructions](docs/prompts/handoff.md).
-<!-- End shared block -->
-## About this project
+- **Ревизия проекта** (`Project review`, `Review project`) — проведите [ревизию](docs/prompts/project-review.md).
+- **Передача контекста** (`Hand off context`, `Send context`) — выполните раздел отправки в [инструкции](docs/prompts/handoff.md).
+- **Принять контекст** (`Accept context`) — выполните раздел получения в [той же инструкции](docs/prompts/handoff.md).
+<!-- Конец общих правил -->
 
-Shared textbook for the owner's students in Unified State Exam subjects. Do not tailor it to one reader.
-The owner's personal textbook is in `ddphys/project1000`. The physics education site is `ddphys/edu`.
-Public since 2026-12-05. Keep all personal and secret information out.
-The first title, *Step into the Future* (Bauman Moscow State Technical University, or BMSTU, grade 11 physics olympiad), became an interactive desktop problem book on 2026-12-13. See [technology](docs/vision.md#технология), [vision](docs/vision.md) and [plan and AI roles](docs/plan.md). Store problems, ideas and clusters in `site/src/content/` per `site/src/content.config.ts` and [task 15](docs/tasks/15-chatgpt-zadachnik.md). Claude coordinates ChatGPT and Gemini via `docs/tasks/` and checks their work. Claude writes pages only on express owner instruction. For documents, check changed links and run `git diff --check`. For `site/` changes also run `npm ci` and `npm run build` in `site/`. Merging `site/` changes into `main` triggers `.github/workflows/pages.yml` to publish https://ddphys.github.io/textbook/ on GitHub Pages.
+<a id="this-project"></a>
+<a id="about-this-project"></a>
+## О проекте
 
+Это общий учебник по предметам ЕГЭ для учеников владельца. Не подстраивайте его под одного читателя. Личный учебник находится в `ddphys/project1000`, образовательная платформа — в `ddphys/edu`. С 05.12.2026 репозиторий публичный. Не публикуйте личные данные и секреты.
+
+Первое издание «Шаг в будущее» по физике для 11 класса (олимпиада МГТУ им. Н. Э. Баумана) с 13.12.2026 развивается как интерактивный задачник для компьютера. См. [технологию](docs/vision.md#технология), [замысел](docs/vision.md) и [план с ролями ИИ](docs/plan.md). Храните задачи, идеи и кластеры в `site/src/content/` по схеме `site/src/content.config.ts` и [заданию 15](docs/tasks/15-chatgpt-zadachnik.md). Claude координирует ChatGPT и Gemini через `docs/tasks/`, проверяет их работу и пишет страницы только по прямому поручению владельца.
+
+Для документов проверьте изменённые ссылки и выполните `git diff --check`. Для изменений в `site/` дополнительно выполните там `npm ci` и `npm run build`. После слияния изменений `site/` в `main` процесс `.github/workflows/pages.yml` публикует сайт на https://ddphys.github.io/textbook/.
+
+<a id="agreements"></a>
 <a id="договорённости"></a>
-### Agreements
+### Договорённости
 
-| Rule | Scope | Revisit |
+| Правило | Где действует | Пересмотр |
 | --- | --- | --- |
-| *Step into the Future* is an olympiad problem book. The home screen maps section → cluster → idea → problem. Each solution step has an idea. Always specify provenance (BMSTU, similar with source and changes, practice ladder rung or supplementary). Limit theory to brief prerequisites. The owner explains ideas in lessons and external materials linked from each idea. | *Step into the Future* | Owner decision |
-| Desktop first. Defer mobile while keeping the layout adaptable. | All shared textbook pages | Owner decision after surveying students |
-| Never reveal a complete solution upfront. Students first work through a problem with explanations revealed step by step. They solve a similar one independently. Log each requested hint in that attempt. | All olympiad and exam problems | Owner decision |
-| Use a light background. | All shared textbook pages | Owner decision |
-| Host on GitHub Pages. Claude chooses technology against the vision requirements. | Shared textbook | When the technology no longer meets requirements |
-| Students work independently without owner feedback. Keep answers, hints and progress in their browser. Never transmit them. | Shared textbook | Owner decision |
-| Claude merges all PRs, including edits to `AGENTS.md`, `CLAUDE.md`, `docs/prompts/` and owner decisions. Report such edits. This overrides the exception under “Git, checks and merging”. | This repository | Owner decision |
-| Contributors follow the [style guide](docs/stil-teksta.md). Claude does the final language edit. All models, including Claude, can sound artificial. Use the guide's human writing samples as the benchmark. The owner judges. | All spreads and site labels | Owner decision |
-| Confirm an error in official material only after independent blind checks by at least two different models, preferably three (Claude, Gemini, ChatGPT in their strongest modes). Record every suspected error in the problem notes and [register](materials/shag-v-budushchee/text/README.md#найденные-ошибки-официальных-материалов). | All olympiad materials and textbook problems | Owner decision |
-| Use GitHub for [ChatGPT tasks](docs/tasks/README.md). Claude commits the brief under `docs/tasks/` and merges it into `main`. ChatGPT reads the brief and repository, submits a branch and PR, and merges it. Claude checks after merge and fixes issues in a separate PR. | ChatGPT tasks | Without write access, return files via the owner |
-| Consult [past cases](docs/lessons.md). Separate new teaching insights from student observations. | Textbook development. Exclude error history and hints from blind tasks. | When student observations arrive |
+| «Шаг в будущее» — олимпиадный задачник. На главной странице путь от раздела через кластер и идею к задаче. У каждого шага решения есть идея. Всегда указывайте происхождение задачи (МГТУ, аналог с источником и изменениями, ступень тренировки или дополнительная задача). Из теории давайте только краткие предпосылки. Владелец объясняет идеи на уроках и во внешних материалах. Ссылайтесь на них из каждой идеи. | «Шаг в будущее» | Решение владельца |
+| Сначала делайте версию для компьютера. Отложите мобильную, сохранив возможность адаптации. | Все страницы общего учебника | Владелец решит после опроса учеников |
+| Не показывайте полное решение сразу. Ученик сначала разбирает задачу, открывая пояснения по шагам, затем самостоятельно решает аналог. Записывайте каждый запрос подсказки в текущую попытку. | Все задачи олимпиад и экзаменов | Решение владельца |
+| Используйте светлый фон. | Все страницы общего учебника | Решение владельца |
+| Публикуйте через GitHub Pages. Технологию по требованиям замысла выбирает Claude. | Общий учебник | Когда технология перестанет соответствовать требованиям |
+| Ученики работают самостоятельно без обратной связи владельца. Храните ответы, подсказки и прогресс в их браузере. Никогда не передавайте эти данные. | Общий учебник | Решение владельца |
+| Claude вливает все PR, включая правки `AGENTS.md`, `CLAUDE.md`, `docs/prompts/` и решений владельца. Сообщайте о таких изменениях. Это правило отменяет исключение в разделе «Git, проверки и слияние». | Репозиторий | Решение владельца |
+| Следуйте [руководству по стилю](docs/stil-teksta.md). Финальную языковую правку делает Claude. Любая модель, включая Claude, может писать неестественно. Сверяйтесь с образцами человеческого текста в руководстве. Оценивает владелец. | Все развороты и подписи сайта | Решение владельца |
+| Подтверждайте ошибку в официальном материале только после независимой слепой проверки минимум двумя разными моделями, лучше тремя (Claude, Gemini, ChatGPT в самых сильных режимах). Каждое подозрение заносите в заметки задачи и [реестр](materials/shag-v-budushchee/text/README.md#найденные-ошибки-официальных-материалов). | Все олимпиадные материалы и задачи учебника | Решение владельца |
+| [Задания для ChatGPT](docs/tasks/README.md) передавайте через GitHub. Claude фиксирует задание в `docs/tasks/` и вливает в `main`. ChatGPT читает задание и репозиторий, отправляет ветку, открывает PR и вливает его. Claude проверяет результат после слияния и исправляет недочёты отдельным PR. | Задания ChatGPT | Без доступа на запись верните файлы через владельца |
+| Учитывайте [прошлые случаи](docs/lessons.md). Разделяйте методические выводы и наблюдения за учениками. | Разработка учебника. Не включайте историю ошибок и подсказки в слепые задания. | При поступлении наблюдений за учениками |
