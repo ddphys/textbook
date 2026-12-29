@@ -88,3 +88,7 @@ The first title, *Step into the Future* (Bauman Moscow State Technical Universit
 | Confirm an error in official material only after independent blind checks by at least two different models, preferably three (Claude, Gemini, ChatGPT in their strongest modes). Record every suspected error in the problem notes and [register](materials/shag-v-budushchee/text/README.md#найденные-ошибки-официальных-материалов). | All olympiad materials and textbook problems | Owner decision |
 | Use GitHub for [ChatGPT tasks](docs/tasks/README.md). Claude commits the brief under `docs/tasks/` and merges it into `main`. ChatGPT reads the brief and repository, submits a branch and PR, and merges it. Claude checks after merge and fixes issues in a separate PR. | ChatGPT tasks | Without write access, return files via the owner |
 | Consult [past cases](docs/lessons.md). Separate new teaching insights from student observations. | Textbook development. Exclude error history and hints from blind tasks. | When student observations arrive |
+
+## Поиск по коду и передача дел
+
+Для простого поиска используйте текст. Когда это окупится, [запускайте](.agents/NAV.md) Serena для точных ссылок или Graphify для связей модулей. При риске потери контекста или смене этапа подготовьте по той же инструкции передачу дел и предложите переход. Переносите работу только с явного согласия владельца.
