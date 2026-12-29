@@ -1,31 +1,36 @@
-# Project status
+# Состояние проекта
 
-As of 2026-12-27, based on `473d755` on `main`. All 23 problems from 2023/24–2025/26 were checked against official PDFs. Text, numbers and figures match. Answers extracted from solutions carry `otvet_iz_resheniya`.
+29.12.2026 — Владелец поручил текущему агенту [проверять и вливать свои PR](AGENTS.md#git-checks-and-merging), включая изменения инструкций. Основа — `c52ac142`, в неё вошли правила продолжения работы и [запуск инструментов](.agents/NAV.md) из № 66 и № 67. Даты предметных проверок ниже не менялись.
 
-## Workstreams
+На 27.12.2026 по состоянию `473d755` в `main` все 23 задачи за 2023/24–2025/26 сверены с официальными PDF. Текст, числа и рисунки совпадают. Ответы, извлечённые из решений, помечены `otvet_iz_resheniya`.
 
-| Workstream | Status | Next step | Details |
-| --- | --- | --- | --- |
-| *Step into the Future*, grade 11, Engineering | in progress | Prioritize written final physics. Run the [entry diagnostic](docs/nodes/start.md#отдельная-письменная-диагностика-на-40-минут). | [Schedule and preparation](docs/review/ROADMAP.md), [book plan](docs/shag-v-budushchee.md) |
-| Problem bank and idea map | awaiting external input | The owner started transferring 253 problems from 2012/13–2022/23 in a separate chat. ChatGPT checks next, then Claude imports. Stage 2 can run concurrently. Define the idea glossary and classify all 276 problems. Claude builds the map after stage 2. | [Task 15](docs/tasks/15-chatgpt-zadachnik.md), [transfer](docs/tasks/15/README.md) |
-| Independent physics review | awaiting external input | Separate inputs ready for task 14 and the chapter. Obtain first submissions from different models in clean sessions. Withhold STATE, repository and keys. | [Coordinator](docs/tasks/blind/README.md), [protocol](docs/review/BACKLOG.md#где-проходит-граница-независимости) |
+<a id="workstreams"></a>
+## Направления
 
-## Outstanding tasks
+- **«Шаг в будущее», 11 класс, инженерное направление** — `in progress`. В приоритете письменный финал по физике. Провести [входную диагностику](docs/nodes/start.md#отдельная-письменная-диагностика-на-40-минут). См. [сроки и подготовку](docs/review/ROADMAP.md) и [план книги](docs/shag-v-budushchee.md).
+- **Банк задач и карта идей** — `awaiting external input`. Владелец начал перенос 253 задач за 2012/13–2022/23 в отдельном чате. Затем ChatGPT проверяет, Claude импортирует. Этап 2 можно вести параллельно. Составить словарь идей и классифицировать все 276 задач. После этапа 2 Claude строит карту. См. [задание 15](docs/tasks/15-chatgpt-zadachnik.md) и [перенос](docs/tasks/15/README.md).
+- **Независимая проверка физики** — `awaiting external input`. Для задания 14 и главы готовы раздельные материалы. Получить первые независимые ответы разных моделей в чистых сеансах. Не давать им STATE, репозиторий или ключи. См. [инструкции координатора](docs/tasks/blind/README.md) и [границы независимости](docs/review/BACKLOG.md#где-проходит-граница-независимости).
 
-1. The site has one topic, [Node Potentials](https://ddphys.github.io/textbook/razvoroty/potencialy-uzlov/), in the old chapter format. After task 15 stage 2, use the approved glossary to convert it to ideas, walkthrough, ladder and BMSTU problems.
-2. Task 14 remains open. Both variants of 2526 problem 3 are disputed in the [register](materials/shag-v-budushchee/text/README.md#найденные-ошибки-официальных-материалов).
-3. Earlier seasons ([task 04](docs/tasks/04-chatgpt-tekst-let.md)) now fall under task 15 transfer.
+<a id="outstanding-tasks"></a>
+## Открытые задачи
 
-## Unfinished Git work
+1. На сайте одна тема, [«Потенциалы узлов»](https://ddphys.github.io/textbook/razvoroty/potencialy-uzlov/), в старом формате главы. После этапа 2 задания 15 преобразовать её по утверждённому словарю в идеи, разбор, тренировочную лестницу и задачи МГТУ.
+2. Задание 14 открыто. Оба варианта задачи 3 сезона 2526 спорные. См. [реестр](materials/shag-v-budushchee/text/README.md#найденные-ошибки-официальных-материалов).
+3. Прежние сезоны из [задания 04](docs/tasks/04-chatgpt-tekst-let.md) теперь входят в перенос по заданию 15.
 
-- `claude/slovar-idej` is outside main history, but `06-otvet.md` already matches. No repeat merge needed.
+<a id="unfinished-git-work"></a>
+## Незавершённая работа в Git
 
-## Awaiting owner decision
+Ветка `claude/slovar-idej` вне истории `main`, но `06-otvet.md` уже совпадает. Повторное слияние не требуется.
 
-- Approve idea glossary v2 after task 15 stage 2.
-- [Remaining decisions D2–D9](docs/review/BACKLOG.md#решения-владельца), including vector palette, prepublication review, separate verification and old branches.
+<a id="awaiting-owner-decision"></a>
+## Решения владельца
 
-## Next step
+- Утвердить словарь идей версии 2 после этапа 2 задания 15.
+- [Решения D2–D9](docs/review/BACKLOG.md#решения-владельца), в том числе палитра векторов, проверка перед публикацией, раздельная верификация и старые ветки.
 
-1. Accept the transfer per the [import procedure](docs/tasks/15/README.md).
-2. Run the [diagnostic](docs/nodes/start.md#отдельная-письменная-диагностика-на-40-минут) with a student.
+<a id="next-step"></a>
+## Следующие шаги
+
+1. Принять материалы по [процедуре импорта](docs/tasks/15/README.md).
+2. Провести [диагностику](docs/nodes/start.md#отдельная-письменная-диагностика-на-40-минут) с учеником.

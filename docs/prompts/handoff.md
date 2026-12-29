@@ -1,14 +1,23 @@
-# Session handoff
+# Передача контекста
 
-## Send
+<a id="send"></a>
+<a id="sending"></a>
+<a id="send-context"></a>
+<a id="hand-off"></a>
+## Отправка
 
-1. Follow `AGENTS.md`. Update the “As of” line, your workstream, “Unfinished Git work” and “Next step” in `STATE.md`. For open questions, identify the obstacle, changes tried and how to tell whether they helped.
-2. Commit and push to the working branch. Verify the commit on GitHub. List any unpushed local edits and explain how to transfer them.
-3. End with a message for the new chat. “Accept context. Repository <owner/repository>, branch <branch>, STATE.md <link>. Next step — <action>.” If you could not write to GitHub, include the summary itself.
+1. По запросу на передачу сверьте `STATE.md` по `AGENTS.md`. Обновите дату, ревизию, свои строки, незавершённое в Git и следующий шаг. При затруднении укажите место, правку и способ проверки.
+2. Закоммитьте и отправьте свои изменения в рабочую ветку. Проверьте коммит на GitHub. Если изменений нет, проверьте существующий. Укажите, какие правки остались только на компьютере и как их передать.
+3. Дайте одно сообщение со ссылкой на проверенную версию. Если запись недоступна, включите полную сводку. Не выдавайте `main` за локальные правки.
 
-## Receive
+   > Принять контекст. Репозиторий `<owner/repo>`, ветка `<branch>`, файл STATE.md по ссылке `<link>`. Следующий шаг — `<action>`.
 
-1. Read `AGENTS.md` and `STATE.md` on the specified branch.
-2. Check “As of” against Git history and verify the branches and PRs in “Unfinished Git work”.
-3. Report whether you can resume from “Next step”, what changed since handoff and which file, edit or check is missing.
-4. Resume only at the user's request. First verify completed work and remaining uncertainties.
+<a id="receive"></a>
+<a id="receiving"></a>
+<a id="accept-context"></a>
+<a id="accept"></a>
+## Получение
+
+1. По указанной ветке и ревизии проверьте `AGENTS.md`, `STATE.md`, историю, невлитые ветки и PR. Убедитесь, что доступны сами изменения.
+2. Укажите, что сделано, что изменилось, можно ли продолжить, чего не хватает и что не проверено.
+3. Возобновляйте работу только по просьбе пользователя.

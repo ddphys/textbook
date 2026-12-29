@@ -1,11 +1,11 @@
-# Project review
+# Ревизия проекта
 
-Ensure the next session's documents reflect the actual project.
+Только по запросу. Используйте уже проверенные данные той же ревизии.
 
-1. Read `AGENTS.md`, `CLAUDE.md`, `README.md`, `STATE.md` and plans under `docs/` except `docs/archive/`.
-2. Check `STATE.md` against open PRs, branches outside `main`, recent commits, planned stage status and implementation. Identify omitted branches with unmerged work.
-3. Compare the shared `AGENTS.md` block and `docs/prompts/` with `ddphys/edu` on `main`. Report differences. Never fix them in one repository alone. Change the shared block across all repositories together.
-4. For each constraint or preference affecting a current choice, verify its source, scope, rationale and whether its original phase ended. Distinguish explicit user requirements from agent assumptions. Age alone proves nothing. For disputed rules, tabulate the rule and location, excluded option, grounds for review and recommendation to keep, narrow or remove.
-5. For a recurring mistake, examine one instance. What prevented success? Where could we have caught it earlier? Propose one preventive change.
-6. Without further approval you may repair a broken link with a known target, combine equivalent duplicates and remove completed items from `STATE.md` and plans when files or checks confirm completion. Submit other proposals for approval.
-7. End with changes and outstanding owner decisions. One line suffices if nothing is disputed. Keep no separate review log.
+1. Сверьте `AGENTS.md`, `CLAUDE.md`, `README.md`, `STATE.md` и планы в `docs/`, кроме `docs/archive/`. Сопоставьте этапы с реализацией.
+2. Проверьте сводку по последним коммитам, всем открытым PR и невлитым веткам. Найдите неучтённую работу относительно `main`. Сравните содержимое с учётом слияний одним коммитом. Укажите пробелы доступа.
+3. Сравните общие правила и `docs/prompts/` по смыслу с `main` в `ddphys/edu`. Сохраните язык, команды, договорённости и местные исключения. Сообщите о расхождениях. Общие правила меняйте во всех копиях вместе.
+4. У ограничений, влияющих на выбор, проверьте источник, область, причину и завершение этапа. Отличайте решения владельца от предположений. Давность ничего не доказывает. В таблицу включите только спорные правила, их место, исключённый вариант, повод для пересмотра и рекомендацию (оставить, сузить или снять).
+5. Для повторяющейся ошибки покажите на одном примере причину, момент раннего обнаружения и способ профилактики.
+6. Самостоятельно исправляйте ссылки с известной целью, объединяйте равнозначные повторы и убирайте из `STATE.md` и планов завершённое, подтверждённое файлами или проверками. Остальное предложите на согласование.
+7. Сообщите об изменениях и решениях, ожидаемых от владельца. Без спорных пунктов хватит строки. Отдельный журнал не нужен.
